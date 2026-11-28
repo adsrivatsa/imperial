@@ -58,6 +58,12 @@ func (s *Server) Run() {
 	r.HandleFunc("/anon", s.getAnonymousJWT).Methods("GET", "POST")
 	r.HandleFunc("/verify", s.verifyUser).Methods("GET")
 	r.HandleFunc("/register", s.registerUser).Methods("POST")
+	r.HandleFunc("/api/servers", s.handleAPIServers).Methods("GET")
+	r.HandleFunc("/api/games", s.handleAPIGames).Methods("GET")
+	r.HandleFunc("/api/games/{id}", s.handleAPIGameByID).Methods("GET")
+	r.HandleFunc("/api/maps", s.handleAPIMaps).Methods("GET", "POST")
+	r.HandleFunc("/api/maps/{name}", s.handleAPIMapByName).Methods("GET")
+	r.HandleFunc("/api/users/{id}", s.handleAPIUserByID).Methods("GET")
 
 	http.Handle("/", r)
 

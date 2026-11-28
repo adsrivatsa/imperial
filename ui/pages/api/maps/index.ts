@@ -1,48 +1,37 @@
-// Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getUserIdFromEmail, mapsList, setMap } from "../../../utils/db";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "../auth/[...nextauth]";
+import { getToken } from "next-auth/jwt";
+import { getBackendUrl } from "../../../utils/backend";
 
-type Data = {
-    maps?: any;
-    error?: string;
-};
-
-async function handler(req: NextApiRequest, res: NextApiResponse<Data>) {
-    const session = await getServerSession(req, res, authOptions);
-    const uId = session?.user?.email
-        ? await getUserIdFromEmail(session.user.email)
-        : "";
+async function handler(req: NextApiRequest, res: NextApiResponse) {
+    const token = await getToken({ req, raw: true });
+    const headers: Record<string, string> = {};
+    if (token) {
+        headers.Authorization = token;
+    }
 
     if (req.method === "GET") {
-        try {
-            const result = await mapsList(uId);
-            res.status(200).json({ maps: result });
-        } catch (e) {
-            res.status(403).json({ error: (e as Error).message });
-        }
+        const upstream = await fetch(`${getBackendUrl()}/api/maps`, {
+            headers,
+        });
+        const data = await upstream.json();
+        res.status(upstream.status).json(data);
     } else if (req.method === "POST") {
-        if (!session?.user?.email) {
+        if (!token) {
             res.status(403).json({ error: "Cannot do this unless logged in" });
             return;
         }
-
-        if (!uId) {
-            res.status(403).json({ error: "User not found" });
-            return;
-        }
-
-        try {
-            await setMap(req.body.name, uId, req.body);
-        } catch (err) {
-            res.status(403).json({ error: (err as Error).message });
-            return;
-        }
-
-        res.status(200).json({});
+        const upstream = await fetch(`${getBackendUrl()}/api/maps`, {
+            method: "POST",
+            headers: {
+                ...headers,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(req.body),
+        });
+        const data = await upstream.json();
+        res.status(upstream.status).json(data);
     } else {
-        res.status(405);
+        res.status(405).end();
     }
 }
 

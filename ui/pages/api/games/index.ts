@@ -1,19 +1,16 @@
-// Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import { gamesList } from "../../../utils/db";
+import { getBackendUrl } from "../../../utils/backend";
 
-type Data = {
-    games: any;
-};
-
-async function handler(req: NextApiRequest, res: NextApiResponse<Data>) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
     if (req.method === "GET") {
-        const result = await gamesList(
-            req.query.stage ? (req.query.stage as string) : "all",
+        const stage = req.query.stage ? (req.query.stage as string) : "all";
+        const upstream = await fetch(
+            `${getBackendUrl()}/api/games?stage=${encodeURIComponent(stage)}`,
         );
-        res.status(200).json({ games: result });
+        const data = await upstream.json();
+        res.status(upstream.status).json(data);
     } else {
-        res.status(405);
+        res.status(405).end();
     }
 }
 
