@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import { FONT_DISPLAY } from "./fonts";
 import * as assets from "./assets";
 import * as canvas from "./canvas";
 import * as chat from "./chat";
@@ -109,9 +110,10 @@ function intialize(commandHub: CommandHub) {
     pendingActionContainer.visible = false;
 
     pendingActionText = new PIXI.Text("", {
-        fontFamily: "sans-serif",
-        fontSize: 20,
-        fill: 0x000000,
+        fontFamily: FONT_DISPLAY,
+        fontSize: 19,
+        fontWeight: "600",
+        fill: 0x0f2342,
         align: "left",
     });
     pendingActionText.x = 10;
@@ -279,9 +281,10 @@ export function renderGameState(gs: GameState, commandHub: CommandHub) {
                 imgc.addChild(img);
 
                 const text = new PIXI.Text(``, {
-                    fontFamily: "sans-serif",
-                    fontSize: 16,
-                    fill: 0x000000,
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 15,
+                    fontWeight: "600",
+                    fill: 0x0f2342,
                     align: "left",
                 });
                 text.x = 25;
@@ -293,11 +296,11 @@ export function renderGameState(gs: GameState, commandHub: CommandHub) {
 
             // User name
             spriteset.name = new PIXI.Text(state.Username, {
-                fontFamily: "sans-serif",
-                fontSize: 13,
-                fill: 0x000000,
+                fontFamily: FONT_DISPLAY,
+                fontSize: 13.5,
+                fill: 0x0f2342,
                 align: "left",
-                fontWeight: "bold",
+                fontWeight: "600",
             });
             spriteset.name.x = 72;
             spriteset.name.y = 12 + offset;
@@ -727,8 +730,9 @@ export function renderTimers() {
         const timeString = `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
 
         const text = new PIXI.Text(timeString, {
-            fontSize: 120,
-            fontWeight: "bold",
+            fontFamily: FONT_DISPLAY,
+            fontSize: 118,
+            fontWeight: "700",
             fill: 0xffffff,
         });
         text.anchor.x = 0.5;
@@ -809,7 +813,9 @@ function renderBarbarian(gs: GameState) {
 
     {
         const style = new PIXI.TextStyle({
+            fontFamily: FONT_DISPLAY,
             fontSize: 13,
+            fontWeight: "700",
             fill: 0xffffff,
             align: "center",
         });
@@ -883,7 +889,10 @@ export function renderSpectators(list: string[]) {
             text: new PIXI.Text(
                 "",
                 new PIXI.TextStyle({
-                    fontSize: 20,
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 19,
+                    fontWeight: "600",
+                    fill: 0x0f2342,
                 }),
             ),
             tooltip: new windows.TooltipHandler(container, ""),

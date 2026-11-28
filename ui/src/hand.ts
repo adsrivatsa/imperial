@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import { FONT_DISPLAY } from "./fonts";
 import * as assets from "./assets";
 import * as trade from "./trade";
 import * as canvas from "./canvas";
@@ -380,8 +381,9 @@ export class HandWindow {
         );
 
         const text = new PIXI.Text(`${ratio}:1`, {
-            fontSize: 13,
-            fontWeight: "bold",
+            fontFamily: FONT_DISPLAY,
+            fontSize: 12.5,
+            fontWeight: "700",
             fill: 0xffffff,
         });
         text.x = 48 - text.width / 2 - 25 / 2;

@@ -2,6 +2,7 @@ import * as PIXI from "pixi.js";
 import * as board from "./board";
 import * as buttons from "./buttons";
 import { loadAssets } from "./assets";
+import { ensureFontsLoaded } from "./fonts";
 import { ICoordinate } from "../tsg";
 import { toggleFullscreen } from "../utils";
 
@@ -153,7 +154,7 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
     div.appendChild(app.view as HTMLCanvasElement);
     app.stage.sortableChildren = true;
     resize();
-    await loadAssets();
+    await Promise.all([loadAssets(), ensureFontsLoaded()]);
     if (
         app !== (newApp as any) ||
         !newApp.renderer ||

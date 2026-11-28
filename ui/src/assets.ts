@@ -1,5 +1,6 @@
 import * as PIXI from "pixi.js";
 import * as canvas from "./canvas";
+import { FONT_DISPLAY } from "./fonts";
 import * as windows from "./windows";
 import { ButtonType } from "./buttons";
 import { sound } from "@pixi/sound";
@@ -710,10 +711,10 @@ function addProgressBar() {
     progressContainer.addChild(progressBg);
 
     const title = new PIXI.Text("Loading Assets ...", {
-        fill: 0x000000,
-        fontWeight: "bold",
-        fontFamily: "serif",
-        fontSize: 36,
+        fill: 0x0f2342,
+        fontWeight: "700",
+        fontFamily: FONT_DISPLAY,
+        fontSize: 34,
     });
     title.anchor.x = 0.5;
     title.x = w / 2 + 20;

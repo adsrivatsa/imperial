@@ -1,5 +1,6 @@
 import * as hand from "./hand";
 import * as PIXI from "pixi.js";
+import { FONT_DISPLAY } from "./fonts";
 import * as canvas from "./canvas";
 import * as actions from "./actions";
 import * as state from "./state";
@@ -364,18 +365,20 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
 
     {
         const plus = new PIXI.Text("+", {
+            fontFamily: FONT_DISPLAY,
             fontSize: 40,
-            fontWeight: "bold",
-            fill: 0x00aa00,
+            fontWeight: "700",
+            fill: 0x15803d,
         });
         plus.x = 263;
         plus.y = -8;
         plus.pivot.x = 40;
 
         const minus = new PIXI.Text("-", {
+            fontFamily: FONT_DISPLAY,
             fontSize: 50,
-            fontWeight: "bold",
-            fill: 0xaa0000,
+            fontWeight: "700",
+            fill: 0xb91c1c,
         });
         minus.x = 260;
         minus.y = -20;

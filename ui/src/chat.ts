@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import { FONT_BODY } from "./fonts";
 import * as canvas from "./canvas";
 import * as windows from "./windows";
 import * as ws from "./ws";
@@ -156,10 +157,11 @@ function renderMessages() {
     }
 
     const style = new PIXI.TextStyle({
-        fontSize: 14,
+        fontSize: 13.5,
+        fontWeight: "500",
         wordWrap: true,
         wordWrapWidth: 230,
-        fontFamily: "'Dekko', monospace",
+        fontFamily: FONT_BODY,
     });
 
     [...windowSprite.children].forEach((c: any) => {
@@ -177,7 +179,8 @@ function renderMessages() {
         for (let i = messages.length - 1; i >= 0; i--) {
             const m = messages[i];
             const newStyle = style.clone();
-            newStyle.fill = m.color;
+            newStyle.fill =
+                m.color?.toLowerCase() === "#ffffff" ? "#4B5563" : m.color;
 
             const measure = PIXI.TextMetrics.measureText(m.text, style);
             let rendered = false;
@@ -240,10 +243,11 @@ export function chatMessage(msg: Message) {
         msg.color?.toLowerCase() === "#ffffff" ? "#4B5563" : msg.color;
     const style = new PIXI.TextStyle({
         fill: chatFill,
-        fontSize: 15,
+        fontSize: 14,
+        fontWeight: "500",
         wordWrap: true,
         wordWrapWidth: 300,
-        fontFamily: "'Dekko', monospace",
+        fontFamily: FONT_BODY,
     });
     const measure = PIXI.TextMetrics.measureText(msg.text, style);
 
