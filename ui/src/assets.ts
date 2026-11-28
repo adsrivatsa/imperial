@@ -272,10 +272,25 @@ export const metropolis: { [key: number]: StaticImageData } = {
     8: metro8,
 };
 
-/******************************* Other ********************************/
+/******************************* City Walls ***************************/
 
-import wallS from "../public/assets/city/w.png";
-export const wall = wallS;
+import wallRed from "../public/assets/city/wall-red.svg";
+import wallBlue from "../public/assets/city/wall-blue.svg";
+import wallGreen from "../public/assets/city/wall-green.svg";
+import wallYellow from "../public/assets/city/wall-yellow.svg";
+import wallPlum from "../public/assets/city/wall-plum.svg";
+import wallCyan from "../public/assets/city/wall-cyan.svg";
+
+export const wall: { [key: string]: StaticImageData } = {
+    red: wallRed,
+    blue: wallBlue,
+    green: wallGreen,
+    yellow: wallYellow,
+    plum: wallPlum,
+    cyan: wallCyan,
+};
+
+/******************************* Other ********************************/
 
 import robberS from "../public/assets/robber.svg";
 export const robber = robberS;

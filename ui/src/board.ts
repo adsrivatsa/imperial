@@ -440,17 +440,29 @@ export function renderVertexPlacement(vp: IVertexPlacement, removed = false) {
             sprite.scale.set(50 / sprite.width);
             break;
 
-        case VertexPlacementType.City:
-            assets.assignTexture(sprite, assets.city[urlColor]);
-            sprite.scale.set(50 / sprite.width);
+        case VertexPlacementType.City: {
+            const cityAsset = assets.city[urlColor];
+            sprite.scale.set(50 / cityAsset.width);
 
             if (vp.Wall) {
                 const wallSprite = new PIXI.Sprite();
-                assets.assignTexture(wallSprite, assets.wall);
+                assets.assignTexture(
+                    wallSprite,
+                    assets.wall[urlColor] || assets.wall.red,
+                );
                 wallSprite.anchor.x = sprite.anchor.x;
                 wallSprite.anchor.y = sprite.anchor.y;
+                wallSprite.x = 0;
+                wallSprite.y = 45;
+                wallSprite.scale.set(1.1);
                 sprite.addChild(wallSprite);
             }
+
+            const citySprite = new PIXI.Sprite();
+            assets.assignTexture(citySprite, cityAsset);
+            citySprite.anchor.x = sprite.anchor.x;
+            citySprite.anchor.y = sprite.anchor.y;
+            sprite.addChild(citySprite);
 
             if (vp.Metropolis) {
                 const metroSprite = new PIXI.Sprite();
@@ -466,6 +478,7 @@ export function renderVertexPlacement(vp: IVertexPlacement, removed = false) {
             }
 
             break;
+        }
 
         case VertexPlacementType.Knight1:
             drawKnight(1);
