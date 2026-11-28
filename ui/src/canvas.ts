@@ -154,6 +154,13 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
     app.stage.sortableChildren = true;
     resize();
     await loadAssets();
+    if (
+        app !== (newApp as any) ||
+        !newApp.renderer ||
+        !newApp.renderer.events?.domElement
+    ) {
+        return;
+    }
     startup(done);
 }
 

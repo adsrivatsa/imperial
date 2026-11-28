@@ -155,7 +155,7 @@ const UserProfile: FunctionComponent = () => {
             <Header />
 
             <div className="relative z-10 flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6 pt-5 pb-6 min-h-0">
-                <div className="flex-1 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                <div className="flex-1 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                     <Tab.Group defaultIndex={0}>
                         <div className="px-5 pt-4 pb-3 border-b border-[#0F2342]/5 flex items-center justify-between gap-4">
                             <Tab.List className="inline-flex p-1 rounded-xl bg-[#EEF4FA] gap-1">

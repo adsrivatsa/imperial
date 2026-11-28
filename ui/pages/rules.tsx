@@ -27,48 +27,48 @@ import cards5 from "../public/assets/cards/5.svg";
 import cards6 from "../public/assets/cards/6.svg";
 import cards7 from "../public/assets/cards/7.svg";
 import cards8 from "../public/assets/cards/8.svg";
-import cards101 from "../public/assets/cards/101.jpg";
-import cards102 from "../public/assets/cards/102.jpg";
-import cards103 from "../public/assets/cards/103.jpg";
-import cards104 from "../public/assets/cards/104.jpg";
-import cards105 from "../public/assets/cards/105.jpg";
-import cards106 from "../public/assets/cards/106.jpg";
-import cards107 from "../public/assets/cards/107.jpg";
-import cards108 from "../public/assets/cards/108.jpg";
-import cards109 from "../public/assets/cards/109.jpg";
-import cards110 from "../public/assets/cards/110.jpg";
-import cards111 from "../public/assets/cards/111.jpg";
-import cards112 from "../public/assets/cards/112.jpg";
-import cards113 from "../public/assets/cards/113.jpg";
-import cards114 from "../public/assets/cards/114.jpg";
-import cards115 from "../public/assets/cards/115.jpg";
-import cards116 from "../public/assets/cards/116.jpg";
-import cards117 from "../public/assets/cards/117.jpg";
-import cards118 from "../public/assets/cards/118.jpg";
-import cards119 from "../public/assets/cards/119.jpg";
-import cards120 from "../public/assets/cards/120.jpg";
-import cards121 from "../public/assets/cards/121.jpg";
-import cards122 from "../public/assets/cards/122.jpg";
-import cards123 from "../public/assets/cards/123.jpg";
-import cards124 from "../public/assets/cards/124.jpg";
-import cards125 from "../public/assets/cards/125.jpg";
-import cards126 from "../public/assets/cards/126.jpg";
-import cards127 from "../public/assets/cards/127.jpg";
-import cards128 from "../public/assets/cards/128.jpg";
-import cards129 from "../public/assets/cards/129.jpg";
-import cards130 from "../public/assets/cards/130.jpg";
-import cards204 from "../public/assets/cards/204.jpg";
-import cards205 from "../public/assets/cards/205.jpg";
-import cards206 from "../public/assets/cards/206.jpg";
-import cards207 from "../public/assets/cards/207.jpg";
-import cards208 from "../public/assets/cards/208.jpg";
-import cards209 from "../public/assets/cards/209.jpg";
-import cards210 from "../public/assets/cards/210.jpg";
-import cards211 from "../public/assets/cards/211.jpg";
-import cards212 from "../public/assets/cards/212.jpg";
-import cards213 from "../public/assets/cards/213.jpg";
-import cards214 from "../public/assets/cards/214.jpg";
-import cards215 from "../public/assets/cards/215.jpg";
+import cards101 from "../public/assets/cards/101.svg";
+import cards102 from "../public/assets/cards/102.svg";
+import cards103 from "../public/assets/cards/103.svg";
+import cards104 from "../public/assets/cards/104.svg";
+import cards105 from "../public/assets/cards/105.svg";
+import cards106 from "../public/assets/cards/106.svg";
+import cards107 from "../public/assets/cards/107.svg";
+import cards108 from "../public/assets/cards/108.svg";
+import cards109 from "../public/assets/cards/109.svg";
+import cards110 from "../public/assets/cards/110.svg";
+import cards111 from "../public/assets/cards/111.svg";
+import cards112 from "../public/assets/cards/112.svg";
+import cards113 from "../public/assets/cards/113.svg";
+import cards114 from "../public/assets/cards/114.svg";
+import cards115 from "../public/assets/cards/115.svg";
+import cards116 from "../public/assets/cards/116.svg";
+import cards117 from "../public/assets/cards/117.svg";
+import cards118 from "../public/assets/cards/118.svg";
+import cards119 from "../public/assets/cards/119.svg";
+import cards120 from "../public/assets/cards/120.svg";
+import cards121 from "../public/assets/cards/121.svg";
+import cards122 from "../public/assets/cards/122.svg";
+import cards123 from "../public/assets/cards/123.svg";
+import cards124 from "../public/assets/cards/124.svg";
+import cards125 from "../public/assets/cards/125.svg";
+import cards126 from "../public/assets/cards/126.svg";
+import cards127 from "../public/assets/cards/127.svg";
+import cards128 from "../public/assets/cards/128.svg";
+import cards129 from "../public/assets/cards/129.svg";
+import cards130 from "../public/assets/cards/130.svg";
+import cards204 from "../public/assets/cards/204.svg";
+import cards205 from "../public/assets/cards/205.svg";
+import cards206 from "../public/assets/cards/206.svg";
+import cards207 from "../public/assets/cards/207.svg";
+import cards208 from "../public/assets/cards/208.svg";
+import cards209 from "../public/assets/cards/209.svg";
+import cards210 from "../public/assets/cards/210.svg";
+import cards211 from "../public/assets/cards/211.svg";
+import cards212 from "../public/assets/cards/212.svg";
+import cards213 from "../public/assets/cards/213.svg";
+import cards214 from "../public/assets/cards/214.svg";
+import cards215 from "../public/assets/cards/215.svg";
 
 type RulesMode = "basic" | "ww";
 
@@ -244,7 +244,7 @@ const Rules: NextPage = () => {
                 {/* Sidebar TOC + Scrollable Content */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0">
                     {/* Left TOC */}
-                    <aside className="hidden lg:flex lg:col-span-3 flex-col rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] p-4 h-fit">
+                    <aside className="hidden lg:flex lg:col-span-3 flex-col rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] p-4 h-fit">
                         <div className="text-xs font-bold uppercase tracking-wider text-[#475D7A] px-3 pb-2">
                             Sections
                         </div>
@@ -263,7 +263,7 @@ const Rules: NextPage = () => {
                     </aside>
 
                     {/* Main Rulebook Reader */}
-                    <article className="lg:col-span-9 flex flex-col min-h-0 rounded-3xl bg-white/88 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <article className="lg:col-span-9 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-10">
                             {mode === "basic" ? (
                                 <>
