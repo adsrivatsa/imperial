@@ -460,6 +460,8 @@ export function renderVertexPlacement(vp: IVertexPlacement, removed = false) {
                 );
                 metroSprite.anchor.x = sprite.anchor.x;
                 metroSprite.anchor.y = sprite.anchor.y;
+                metroSprite.x = 37;
+                metroSprite.y = 0;
                 sprite.addChild(metroSprite);
             }
 
