@@ -1,7 +1,7 @@
 import {
-    CheckCircleIcon,
+    CheckIcon,
     PencilSquareIcon,
-    XCircleIcon,
+    XMarkIcon,
 } from "@heroicons/react/24/solid";
 import {
     FunctionComponent,
@@ -21,7 +21,6 @@ import {
 } from "../src/sock";
 import { getIdFromToken, getUsernameFromToken } from "../utils";
 import { getServers } from "../utils/game";
-import { classNames } from "../utils/styles";
 
 const EditUser: FunctionComponent<{
     socket?: MutableRefObject<ReconnectingWebSocket | null>;
@@ -34,7 +33,9 @@ const EditUser: FunctionComponent<{
     const [error, setError] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
 
-    const currentToken = token || localStorage.getItem("auth");
+    const currentToken =
+        token ||
+        (typeof window !== "undefined" ? localStorage.getItem("auth") : null);
     const currentUsername = getUsernameFromToken(currentToken) || "";
 
     useEffect(() => {
@@ -57,8 +58,12 @@ const EditUser: FunctionComponent<{
 
     const submitUsername = async () => {
         const trimmed = draft.trim();
-        if (trimmed.length < 3 || trimmed.length >= 20 || !/^[a-zA-Z0-9]+$/.test(trimmed)) {
-            setError("Username must be 3–19 letters or numbers (no spaces).");
+        if (
+            trimmed.length < 3 ||
+            trimmed.length >= 20 ||
+            !/^[a-zA-Z0-9]+$/.test(trimmed)
+        ) {
+            setError("Username must be 3-19 letters or numbers (no spaces).");
             return;
         }
         if (trimmed === currentUsername) {
@@ -79,16 +84,28 @@ const EditUser: FunctionComponent<{
                 return;
             }
 
-            const res = await fetch(`${servers[0]}/anon`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    id: getIdFromToken(activeToken),
-                    username: trimmed,
-                }),
-            });
+            let res: Response | null = null;
+            for (const server of servers) {
+                try {
+                    res = await fetch(`${server}/anon`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            id: getIdFromToken(activeToken),
+                            username: trimmed,
+                        }),
+                    });
+                    break;
+                } catch {
+                    // Try next server
+                }
+            }
+            if (!res) {
+                setError("Could not reach any game server.");
+                return;
+            }
             const data = await res.json();
 
             if (!res.ok || data.error) {
@@ -132,20 +149,23 @@ const EditUser: FunctionComponent<{
     };
 
     return (
-        <div className="text-black">
+        <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
                 {!editing ? (
                     <>
-                        <p className={classNames("text-xl font-medium truncate")}>
-                            {currentUsername}
-                        </p>
+                        <div className="min-w-0 flex-1 px-3.5 py-2.5 rounded-xl bg-[#F4F8FD] border border-[#0F2342]/10">
+                            <p className="text-base font-bold text-[#0F2342] truncate">
+                                {currentUsername}
+                            </p>
+                        </div>
                         <button
                             type="button"
                             aria-label="Edit username"
                             onClick={startEditing}
-                            className="text-gray-700 hover:text-black"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#1E529B] hover:bg-[#174484] text-white text-sm font-bold border-b-2 border-[#0F2D5C] transition-colors"
                         >
-                            <PencilSquareIcon className="w-6 h-6" />
+                            <PencilSquareIcon className="w-4 h-4" />
+                            Change
                         </button>
                     </>
                 ) : (
@@ -156,33 +176,35 @@ const EditUser: FunctionComponent<{
                             disabled={submitting}
                             onChange={(e) => setDraft(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            className="bg-white text-black border border-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium flex-1 h-8 px-2 text-lg rounded-lg"
+                            className="flex-1 min-w-0 px-3.5 py-2 text-base font-semibold text-[#0F2342] bg-[#F4F8FD] border border-[#1E529B] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E529B]/20"
                         />
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1.5 shrink-0">
                             <button
                                 type="button"
                                 aria-label="Save username"
                                 disabled={submitting}
                                 onClick={submitUsername}
-                                className="text-green-600 hover:text-green-800 disabled:opacity-50"
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#2F8F4E] hover:bg-[#277A42] disabled:opacity-50 text-white border-b-2 border-[#1F6335] transition-colors"
                             >
-                                <CheckCircleIcon className="w-6 h-6" />
+                                <CheckIcon className="w-5 h-5" />
                             </button>
                             <button
                                 type="button"
                                 aria-label="Cancel editing"
                                 disabled={submitting}
                                 onClick={cancelEditing}
-                                className="text-red-600 hover:text-red-800 disabled:opacity-50"
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4FA] hover:bg-red-50 text-[#475D7A] hover:text-[#B82D1A] transition-colors"
                             >
-                                <XCircleIcon className="w-6 h-6" />
+                                <XMarkIcon className="w-5 h-5" />
                             </button>
                         </div>
                     </>
                 )}
             </div>
             {error && (
-                <p className="mt-2 text-sm text-red-600">{error}</p>
+                <p className="text-xs font-semibold text-[#B82D1A] bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+                    {error}
+                </p>
             )}
         </div>
     );

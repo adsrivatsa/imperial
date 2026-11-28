@@ -10,7 +10,13 @@ import { signIn, useSession } from "next-auth/react";
 import { Combobox, Transition } from "@headlessui/react";
 import { useAnonymousAuth } from "../hooks/auth";
 import { basicFetcher } from "../utils";
-import { CheckIcon, ChevronUpDownIcon } from "@heroicons/react/24/solid";
+import {
+    CheckIcon,
+    ChevronUpDownIcon,
+    MinusIcon,
+    PlusIcon,
+    SparklesIcon,
+} from "@heroicons/react/24/solid";
 
 type IEdgeCoordinate = { C1: ICoordinate; C2: ICoordinate };
 
@@ -24,23 +30,7 @@ type Map = {
     map: number[][];
 };
 
-let initMap: Map = {
-    name: "My Amazing Map",
-    order: [],
-    ports: [],
-    port_coordinates: [],
-    numbers: [],
-    tiles: [],
-    map: [
-        [1, 2, 3, 4, 5],
-        [6, 6, 8, 9, 6],
-        [6, 1, 1, 21, 6],
-        [6, 0, 1, 8, 6],
-        [6, 6, 1, 8, 6],
-    ],
-};
-
-initMap = JSON.parse(
+const initMap: Map = JSON.parse(
     `{"name":"Base","order":[false,true,false,true,false],
       "ports":[6,6,6,6,1,2,3,4,5],
       "port_coordinates":[{"C1":{"X":2,"Y":8},"C2":{"X":2,"Y":6}},{"C1":{"X":4,"Y":2},"C2":{"X":6,"Y":0}},{"C1":{"X":10,"Y":0},"C2":{"X":12,"Y":2}},{"C1":{"X":16,"Y":4},"C2":{"X":18,"Y":6}},{"C1":{"X":20,"Y":10},"C2":{"X":20,"Y":12}},{"C1":{"X":18,"Y":16},"C2":{"X":16,"Y":18}},{"C1":{"X":12,"Y":20},"C2":{"X":10,"Y":22}},{"C1":{"X":6,"Y":22},"C2":{"X":4,"Y":20}},{"C1":{"X":2,"Y":16},"C2":{"X":2,"Y":14}}],
@@ -50,61 +40,142 @@ initMap = JSON.parse(
      }`,
 );
 
-const TileTypeToClass = {
+const TileTypeToClass: Record<number, [string, string, string, string]> = {
     [TileType.Desert]: [
-        "bg-orange-100",
-        "border-b-orange-100",
-        "border-t-orange-100",
+        "bg-[#EAD9B7]",
+        "border-b-[#EAD9B7]",
+        "border-t-[#EAD9B7]",
+        "text-[#5C4523]",
     ],
     [TileType.Wood]: [
-        "bg-green-800",
-        "border-b-green-800",
-        "border-t-green-800",
+        "bg-[#2F8F4E]",
+        "border-b-[#2F8F4E]",
+        "border-t-[#2F8F4E]",
+        "text-white",
     ],
-    [TileType.Ore]: ["bg-gray-600", "border-b-gray-600", "border-t-gray-600"],
-    // [TileType.Sea]: ["bg-blue-600", "border-b-blue-600", "border-t-blue-600"],
+    [TileType.Ore]: [
+        "bg-[#7A8A99]",
+        "border-b-[#7A8A99]",
+        "border-t-[#7A8A99]",
+        "text-white",
+    ],
     [TileType.Brick]: [
-        "bg-amber-800",
-        "border-b-amber-800",
-        "border-t-amber-800",
+        "bg-[#E5612A]",
+        "border-b-[#E5612A]",
+        "border-t-[#E5612A]",
+        "text-white",
     ],
     [TileType.Wheat]: [
-        "bg-amber-400",
-        "border-b-amber-400",
-        "border-t-amber-400",
+        "bg-[#F6C748]",
+        "border-b-[#F6C748]",
+        "border-t-[#F6C748]",
+        "text-[#5C3D00]",
     ],
     [TileType.Wool]: [
-        "bg-green-400",
-        "border-b-green-400",
-        "border-t-green-400",
+        "bg-[#97CC4E]",
+        "border-b-[#97CC4E]",
+        "border-t-[#97CC4E]",
+        "text-[#1E4614]",
     ],
-    [TileType.Fog]: ["bg-gray-300", "border-b-gray-300", "border-t-gray-300"],
-    [TileType.None]: ["bg-blue-400", "border-b-blue-400", "border-t-blue-400"],
+    [TileType.Fog]: [
+        "bg-[#CBD5E1]",
+        "border-b-[#CBD5E1]",
+        "border-t-[#CBD5E1]",
+        "text-[#334155]",
+    ],
+    [TileType.None]: [
+        "bg-[#A7D1F8]",
+        "border-b-[#A7D1F8]",
+        "border-t-[#A7D1F8]",
+        "text-[#1E529B]/50",
+    ],
     [TileType.Gold]: [
-        "bg-purple-700",
-        "border-b-purple-700",
-        "border-t-purple-700",
+        "bg-[#D97706]",
+        "border-b-[#D97706]",
+        "border-t-[#D97706]",
+        "text-white",
     ],
     [TileType.Random]: [
-        "bg-pink-300",
-        "border-b-pink-300",
-        "border-t-pink-300",
+        "bg-[#8B7CF6]",
+        "border-b-[#8B7CF6]",
+        "border-t-[#8B7CF6]",
+        "text-white",
     ],
 };
 
-const Index: NextPage = () => {
-    const [map, setMap] = useState(initMap);
+type InspectorTab = "numbers" | "tiles" | "ports";
+
+const MapsPage: NextPage = () => {
+    const [map, setMap] = useState<Map>(initMap);
     const [token] = useAnonymousAuth();
     const { data } = useSWR([`/api/maps`, token ?? null], basicFetcher);
-    const [selectedMap, setSelectedMap] = useState(initMap);
-    // check if user is logged in
+    const [selectedMap, setSelectedMap] = useState<Map>(initMap);
+    const [activeTab, setActiveTab] = useState<InspectorTab>("numbers");
+    const [statusMsg, setStatusMsg] = useState<{
+        type: "success" | "error";
+        text: string;
+    } | null>(null);
+    const [saving, setSaving] = useState(false);
     const session = useSession();
 
-    if (global.window !== undefined) {
+    if (typeof window !== "undefined") {
         (window as any).setMap = setMap;
     }
 
-    // Fetch map on change of selected map
+    const getInitNum = (m: Map) => {
+        const nums: Record<number, number> = {
+            2: 0,
+            3: 0,
+            4: 0,
+            5: 0,
+            6: 0,
+            8: 0,
+            9: 0,
+            10: 0,
+            11: 0,
+            12: 0,
+        };
+        m.numbers.forEach((num) => {
+            nums[num] += 1;
+        });
+        return nums;
+    };
+
+    const getInitTiles = (m: Map) => {
+        const t: Record<number, number> = {
+            [TileType.Desert]: 0,
+            [TileType.Wood]: 0,
+            [TileType.Brick]: 0,
+            [TileType.Wool]: 0,
+            [TileType.Wheat]: 0,
+            [TileType.Ore]: 0,
+            [TileType.Gold]: 0,
+        };
+        m.tiles.forEach((tile) => {
+            t[tile] += 1;
+        });
+        return t;
+    };
+
+    const getInitPorts = (m: Map) => {
+        const p: Record<number, number> = {
+            [PortType.Wood]: 0,
+            [PortType.Brick]: 0,
+            [PortType.Wool]: 0,
+            [PortType.Wheat]: 0,
+            [PortType.Ore]: 0,
+            [PortType.Any]: 0,
+        };
+        m.ports.forEach((port) => {
+            p[port] += 1;
+        });
+        return p;
+    };
+
+    const [numbers, setNumbers] = useState(getInitNum(map));
+    const [tiles, setTiles] = useState(getInitTiles(map));
+    const [ports, setPorts] = useState(getInitPorts(map));
+
     useEffect(() => {
         if (token) {
             (async () => {
@@ -117,60 +188,48 @@ const Index: NextPage = () => {
                     setNumbers(getInitNum(res.map.map));
                     setTiles(getInitTiles(res.map.map));
                     setPorts(getInitPorts(res.map.map));
+                    setStatusMsg(null);
                 }
             })();
         }
     }, [selectedMap, token]);
 
     const [mapQuery, setMapQuery] = useState("");
+    const nonEmptyMaps: Map[] = (data?.maps || []).filter(
+        (n: Map) => n.name && n.name.trim() !== "",
+    );
     const filteredMaps =
-        (mapQuery === ""
-            ? data?.maps
-            : data?.maps?.filter((n: Map) =>
-                  n.name
-                      .toLowerCase()
-                      .replace(/\s+/g, "")
-                      .includes(mapQuery.toLowerCase().replace(/\s+/g, "")),
-              )) || [];
+        mapQuery === ""
+            ? nonEmptyMaps
+            : nonEmptyMaps.filter(
+                  (n: Map) =>
+                      !n.name.startsWith("---") &&
+                      n.name
+                          .toLowerCase()
+                          .replace(/\s+/g, "")
+                          .includes(
+                              mapQuery.toLowerCase().replace(/\s+/g, ""),
+                          ),
+              );
 
     const cycleTileType = (y: number, x: number, force?: TileType) => {
-        if (force) {
+        if (force !== undefined) {
             map.map[y][x] = force;
         } else {
             const tileType = map.map[y][x];
-            const tileTypes = Object.keys(TileTypeToClass).map((x) =>
-                Number(x),
+            const tileTypes = Object.keys(TileTypeToClass).map((k) =>
+                Number(k),
             );
             const newTileType: number =
-                (tileTypes.findIndex((x) => Number(x) === tileType) + 1) %
+                (tileTypes.findIndex((k) => Number(k) === tileType) + 1) %
                 tileTypes.length;
             map.map[y][x] = tileTypes[newTileType] as TileType;
         }
         setMap({ ...map });
     };
 
-    const getInitNum = (map: Map) => {
-        const nums = {
-            2: 0,
-            3: 0,
-            4: 0,
-            5: 0,
-            6: 0,
-            8: 0,
-            9: 0,
-            10: 0,
-            11: 0,
-            12: 0,
-        };
-        map.numbers.forEach((num) => {
-            (nums as any)[num] += 1;
-        });
-        return nums;
-    };
-    const [numbers, setNumbers] = useState(getInitNum(map));
-
-    const changeNumber = (e: any, number: number) => {
-        (numbers as any)[number] = Number(e.target.value);
+    const changeNumber = (val: number, number: number) => {
+        numbers[number] = val;
         setNumbers({ ...numbers });
     };
 
@@ -189,32 +248,14 @@ const Index: NextPage = () => {
             }),
         );
         res -= tiles[TileType.Desert];
-        return res;
+        return Math.max(0, res);
     };
 
-    const numNumbers = () => {
-        return Object.values(numbers).reduce((a, b) => a + b, 0);
-    };
+    const numNumbers = () =>
+        Object.values(numbers).reduce((a, b) => a + b, 0);
 
-    const getInitTiles = (map: Map) => {
-        const tiles = {
-            [TileType.Desert]: 0,
-            [TileType.Wood]: 0,
-            [TileType.Brick]: 0,
-            [TileType.Wool]: 0,
-            [TileType.Wheat]: 0,
-            [TileType.Ore]: 0,
-            [TileType.Gold]: 0,
-        };
-        map.tiles.forEach((tile) => {
-            (tiles as any)[tile] += 1;
-        });
-        return tiles;
-    };
-    const [tiles, setTiles] = useState(getInitTiles(map));
-
-    const changeTile = (e: any, tile: number) => {
-        (tiles as any)[tile] = Number(e.target.value);
+    const changeTile = (val: number, tile: number) => {
+        tiles[tile] = val;
         setTiles({ ...tiles });
     };
 
@@ -230,34 +271,16 @@ const Index: NextPage = () => {
         return res;
     };
 
-    const numRandomTilesSelected = () => {
-        return Object.values(tiles).reduce((a, b) => a + b, 0);
-    };
+    const numRandomTilesSelected = () =>
+        Object.values(tiles).reduce((a, b) => a + b, 0);
 
-    const getInitPorts = (map: Map) => {
-        const ports = {
-            [PortType.Wood]: 0,
-            [PortType.Brick]: 0,
-            [PortType.Wool]: 0,
-            [PortType.Wheat]: 0,
-            [PortType.Ore]: 0,
-            [PortType.Any]: 0,
-        };
-        map.ports.forEach((port) => {
-            (ports as any)[port] += 1;
-        });
-        return ports;
-    };
-    const [ports, setPorts] = useState(getInitPorts(map));
-
-    const changePort = (e: any, port: number) => {
-        (ports as any)[port] = Number(e.target.value);
+    const changePort = (val: number, port: number) => {
+        ports[port] = val;
         setPorts({ ...ports });
     };
 
-    const numPortsSelected = () => {
-        return Object.values(ports).reduce((a, b) => a + b, 0);
-    };
+    const numPortsSelected = () =>
+        Object.values(ports).reduce((a, b) => a + b, 0);
 
     const addRow = () => {
         map.map.push(new Array(map.map[0].length).fill(TileType.None));
@@ -270,34 +293,51 @@ const Index: NextPage = () => {
     };
 
     const delRow = () => {
+        if (map.map.length <= 1) return;
         map.map.pop();
         setMap({ ...map });
     };
 
     const delCol = () => {
+        if (map.map[0].length <= 1) return;
         map.map.forEach((row) => row.pop());
         setMap({ ...map });
     };
 
-    const generateJSON = () => {
-        // validate
+    const generateJSON = async () => {
+        setStatusMsg(null);
         if (numNumbers() != numTilesThatNeedNumber()) {
-            alert("Incorrect number distribution");
+            setStatusMsg({
+                type: "error",
+                text: `Numbers total (${numNumbers()}) must match tiles needing numbers (${numTilesThatNeedNumber()}).`,
+            });
+            setActiveTab("numbers");
             return;
         }
 
         if (numRandomTilesSelected() != numRandomTiles()) {
-            alert("Incorrect random tiles distribution");
+            setStatusMsg({
+                type: "error",
+                text: `Random tiles total (${numRandomTilesSelected()}) must match Random/Fog hexes (${numRandomTiles()}).`,
+            });
+            setActiveTab("tiles");
             return;
         }
 
         if (numPortsSelected() > 15) {
-            alert("Too many ports");
+            setStatusMsg({
+                type: "error",
+                text: "Maximum 15 ports allowed.",
+            });
+            setActiveTab("ports");
             return;
         }
 
         if (map.map.flat().length <= 5) {
-            alert("Too few hex tiles");
+            setStatusMsg({
+                type: "error",
+                text: "Map needs more than 5 hex tiles.",
+            });
             return;
         }
 
@@ -305,54 +345,53 @@ const Index: NextPage = () => {
         map.tiles = [];
         map.ports = [];
 
-        // Iterate over numbers and append each value as many times to map.numbers
         Object.keys(numbers).forEach((key) => {
-            for (let i = 0; i < (numbers as any)[Number(key)]; i++) {
+            for (let i = 0; i < numbers[Number(key)]; i++) {
                 map.numbers.push(Number(key));
             }
         });
 
-        // Iterate over tiles and append each value as many times to map.tiles
         Object.keys(tiles).forEach((key) => {
-            for (let i = 0; i < (tiles as any)[Number(key)]; i++) {
+            for (let i = 0; i < tiles[Number(key)]; i++) {
                 map.tiles.push(Number(key));
             }
         });
 
-        // Iterate over ports and append each value as many times to map.ports
         Object.keys(ports).forEach((key) => {
-            for (let i = 0; i < (ports as any)[Number(key)]; i++) {
+            for (let i = 0; i < ports[Number(key)]; i++) {
                 map.ports.push(Number(key));
             }
         });
 
-        // assign false/true alternatively to map.order for map.map.length times
         map.order = [];
         for (let i = 0; i < map.map.length; i++) {
             map.order.push(i % 2 === 1);
         }
 
-        console.log(JSON.stringify(map));
-
-        fetch("/api/maps", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(map),
-        })
-            .then((res) => res.json())
-            .then((data) => {
-                if (data.error) {
-                    alert(data.error);
-                } else {
-                    alert("Successfully saved map");
-                }
+        setSaving(true);
+        try {
+            const res = await fetch("/api/maps", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(map),
             });
+            const resp = await res.json();
+            if (resp.error) {
+                setStatusMsg({ type: "error", text: resp.error });
+            } else {
+                setStatusMsg({
+                    type: "success",
+                    text: `Saved map "${map.name}".`,
+                });
+            }
+        } catch (err) {
+            setStatusMsg({ type: "error", text: "Failed to save map." });
+        } finally {
+            setSaving(false);
+        }
     };
 
     const autoNumbers = () => {
-        // Auto distribute numbers
         const numToDistribute = numTilesThatNeedNumber();
         numbers[2] = Math.floor((1 / 18) * numToDistribute);
         numbers[3] = Math.floor((2 / 18) * numToDistribute);
@@ -371,13 +410,11 @@ const Index: NextPage = () => {
                 numbers[10] += 1;
                 continue;
             }
-
             if (numbers[5] < numbers[6]) {
                 numbers[5] += 1;
                 numbers[9] += 1;
                 continue;
             }
-
             numbers[6] += 1;
             numbers[8] += 1;
         }
@@ -386,7 +423,6 @@ const Index: NextPage = () => {
     };
 
     const autoTiles = () => {
-        // auto distribute tiles
         const numToDistribute = numRandomTiles();
         tiles[TileType.Desert] = Math.floor((1 / 19) * numToDistribute);
         tiles[TileType.Wood] = Math.floor((4 / 19) * numToDistribute);
@@ -399,13 +435,11 @@ const Index: NextPage = () => {
             if (tiles[TileType.Desert] < tiles[TileType.Wood] / 2) {
                 tiles[TileType.Desert] += 1;
             }
-
             if (tiles[TileType.Brick] < tiles[TileType.Wood]) {
                 tiles[TileType.Brick]++;
                 tiles[TileType.Ore]++;
                 continue;
             }
-
             tiles[TileType.Wood]++;
             tiles[TileType.Wool]++;
             tiles[TileType.Wheat]++;
@@ -414,12 +448,10 @@ const Index: NextPage = () => {
         setTiles({ ...tiles });
     };
 
-    const getTileCoordinate = (y: number, x: number) => {
-        return {
-            X: 2 + 4 * x + (y % 2 === 0 ? 0 : 2),
-            Y: 3 + 4 * y,
-        };
-    };
+    const getTileCoordinate = (y: number, x: number) => ({
+        X: 2 + 4 * x + (y % 2 === 0 ? 0 : 2),
+        Y: 3 + 4 * y,
+    });
 
     const getVertexCoordinates = (c: ICoordinate) => {
         const coords = new Array<ICoordinate>(6);
@@ -444,13 +476,41 @@ const Index: NextPage = () => {
         return coords;
     };
 
-    const gec = (y: number, x: number) => {
-        return getEdgeCoordinates(getTileCoordinate(y, x));
+    const gec = (y: number, x: number) =>
+        getEdgeCoordinates(getTileCoordinate(y, x));
+
+    const edgeKey = (ec: IEdgeCoordinate) => {
+        const a = `${ec.C1.X},${ec.C1.Y}`;
+        const b = `${ec.C2.X},${ec.C2.Y}`;
+        return a < b ? `${a}|${b}` : `${b}|${a}`;
     };
+
+    const PORT_POSITIONS = [
+        styles.tr,
+        styles.r,
+        styles.br,
+        styles.bl,
+        styles.l,
+        styles.tl,
+    ];
+
+    const renderedEdges = new Set<string>();
+
+    const hasPort = (ec: IEdgeCoordinate) =>
+        map.port_coordinates.some(
+            (p) =>
+                (p.C1.X === ec.C1.X &&
+                    p.C1.Y === ec.C1.Y &&
+                    p.C2.X === ec.C2.X &&
+                    p.C2.Y === ec.C2.Y) ||
+                (p.C1.X === ec.C2.X &&
+                    p.C1.Y === ec.C2.Y &&
+                    p.C2.X === ec.C1.X &&
+                    p.C2.Y === ec.C1.Y),
+        );
 
     const addPort = (e: any, ec: IEdgeCoordinate) => {
         e.stopPropagation();
-
         if (hasPort(ec)) {
             map.port_coordinates = map.port_coordinates.filter(
                 (p) =>
@@ -468,476 +528,682 @@ const Index: NextPage = () => {
             setMap({ ...map });
             return;
         }
-
         map.port_coordinates.push(ec);
         setMap({ ...map });
     };
 
-    const hasPort = (ec: IEdgeCoordinate) => {
-        return map.port_coordinates.some((p) => {
-            return (
-                (p.C1.X === ec.C1.X &&
-                    p.C1.Y === ec.C1.Y &&
-                    p.C2.X === ec.C2.X &&
-                    p.C2.Y === ec.C2.Y) ||
-                (p.C1.X === ec.C2.X &&
-                    p.C1.Y === ec.C2.Y &&
-                    p.C2.X === ec.C1.X &&
-                    p.C2.Y === ec.C1.Y)
-            );
-        });
-    };
+    const hpc = (y: number, x: number, loc: number) =>
+        hasPort(gec(y, x)[loc]) ? styles.hasport : "";
 
-    const hpc = (y: number, x: number, loc: number) => {
-        return hasPort(gec(y, x)[loc]) ? styles.hasport : "";
-    };
+    const numbersValid = numNumbers() === numTilesThatNeedNumber();
+    const tilesValid = numRandomTilesSelected() === numRandomTiles();
+    const portsValid = numPortsSelected() <= 15;
 
     return (
-        <main>
+        <div className="relative flex flex-col h-screen w-full overflow-hidden">
             <Header />
-            <div className="flex flex-row w-full bg-black bg-opacity-70 backdrop-blur-lg">
-                <div className="mx-4 mt-4 h-[85vh] overflow-auto basis-1/2 xl:basis-2/3 p-4">
+
+            <div className="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-5 min-h-0">
+                {/* Top Header Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div>
-                        <h2
-                            className="ml-4 text-4xl font-bold mt-1 text-white mb-1"
-                            style={{ fontVariant: "small-caps" }}
-                        >
-                            Imperials Map Editor
-                        </h2>
-                        <div className="ml-4 text-white m-4 text-sm">
-                            Click on a hex to cycle through tile options. Right
-                            click to reset to random or fog.
-                            <br />
-                            Click on edge dots to assign port locations.
-                        </div>
-                        {map.map.map((row, y) => (
-                            <div
-                                key={y}
-                                className={classNames(
-                                    styles.hexrow,
-                                    y % 2 == 1 ? styles.even : "",
-                                    "whitespace-nowrap",
-                                )}
-                            >
-                                {row.map((tile, x) => (
-                                    <button
-                                        key={x}
-                                        className={classNames(styles.hex)}
-                                        onClick={() => cycleTileType(y, x)}
-                                        onContextMenu={(e) => {
-                                            e.preventDefault();
-                                            cycleTileType(
-                                                y,
-                                                x,
-                                                tile == TileType.None
-                                                    ? TileType.Random
-                                                    : tile == TileType.Fog
-                                                    ? TileType.None
-                                                    : TileType.Fog,
-                                            );
-                                        }}
-                                    >
-                                        <div
-                                            className={classNames(
-                                                styles.top,
-                                                TileTypeToClass[
-                                                    tile as TileType
-                                                ][1],
-                                            )}
-                                        ></div>
-                                        <div
-                                            className={classNames(
-                                                styles.middle,
-                                                TileTypeToClass[
-                                                    tile as TileType
-                                                ][0],
-                                            )}
-                                        >
-                                            <div className="text-xl pt-3">
-                                                {tile !== TileType.None
-                                                    ? TileType[tile]
-                                                    : "-"}
-                                            </div>
-
-                                            <div
-                                                className={`${styles.port} ${
-                                                    styles.tr
-                                                } ${hpc(y, x, 0)}`}
-                                                onClick={(e) =>
-                                                    addPort(e, gec(y, x)[0])
-                                                }
-                                            ></div>
-                                            <div
-                                                className={`${styles.port} ${
-                                                    styles.r
-                                                } ${hpc(y, x, 1)}`}
-                                                onClick={(e) =>
-                                                    addPort(e, gec(y, x)[1])
-                                                }
-                                            ></div>
-                                            <div
-                                                className={`${styles.port} ${
-                                                    styles.br
-                                                } ${hpc(y, x, 2)}`}
-                                                onClick={(e) =>
-                                                    addPort(e, gec(y, x)[2])
-                                                }
-                                            ></div>
-                                            <div
-                                                className={`${styles.port} ${
-                                                    styles.bl
-                                                } ${hpc(y, x, 3)}`}
-                                                onClick={(e) =>
-                                                    addPort(e, gec(y, x)[3])
-                                                }
-                                            ></div>
-                                            <div
-                                                className={`${styles.port} ${
-                                                    styles.l
-                                                } ${hpc(y, x, 4)}`}
-                                                onClick={(e) =>
-                                                    addPort(e, gec(y, x)[4])
-                                                }
-                                            ></div>
-                                            <div
-                                                className={`${styles.port} ${
-                                                    styles.tl
-                                                } ${hpc(y, x, 5)}`}
-                                                onClick={(e) =>
-                                                    addPort(e, gec(y, x)[5])
-                                                }
-                                            ></div>
-                                        </div>
-                                        <div
-                                            className={classNames(
-                                                styles.bottom,
-                                                TileTypeToClass[
-                                                    tile as TileType
-                                                ][2],
-                                            )}
-                                        ></div>
-                                    </button>
-                                ))}
-                            </div>
-                        ))}
+                        <h1 className="font-display font-bold text-3xl text-[#0F2342] tracking-tight">
+                            Map Editor
+                        </h1>
+                        <p className="text-xs sm:text-sm font-medium text-[#475D7A]">
+                            Click a hex to cycle tiles. Right-click to toggle
+                            Random, Fog, or Sea. Click edge dots for ports.
+                        </p>
                     </div>
-                </div>
-                <div className="pt-1 my-12 basis-1/2 xl:basis-1/3 h-[85vh] overflow-auto text-white">
-                    <div className="w-1/2 ml-4 mb-3">
-                        <h2 className="text-xl mt-1 text-white mb-2">
-                            Choose Map to Edit
-                        </h2>
-                        <Combobox
-                            value={selectedMap.name}
-                            onChange={(value) => setSelectedMap(value as any)}
+
+                    {session.status === "authenticated" && (
+                        <button
+                            type="button"
+                            onClick={generateJSON}
+                            disabled={saving}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E5612A] hover:bg-[#D5521D] disabled:opacity-60 text-white font-display font-bold text-sm border-b-4 border-[#B82D1A] active:translate-y-[1px] active:border-b-2 shadow-[0_8px_20px_rgba(229,97,42,0.28)] transition-all"
                         >
-                            <div className="relative mt-1">
-                                <div className="relative w-full text-left bg-white rounded-md shadow-md cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-opacity-75 focus-visible:ring-white focus-visible:ring-offset-teal-300 focus-visible:ring-offset-2 sm:text-sm overflow-hidden">
-                                    <Combobox.Input
-                                        className="w-full border-none focus:ring-0 py-2 pl-3 pr-10 text-lg leading-5 text-gray-900"
-                                        autoComplete="off"
-                                        onChange={(event: any) =>
-                                            setMapQuery(event.target.value)
-                                        }
-                                    />
-                                    <Combobox.Button className="absolute inset-y-0 right-0 flex items-center pr-2">
-                                        <ChevronUpDownIcon
-                                            className="w-5 h-5 text-gray-400"
-                                            aria-hidden="true"
-                                        />
-                                    </Combobox.Button>
-                                </div>
-                                <Transition
-                                    as={Fragment}
-                                    leave="transition ease-in duration-100"
-                                    leaveFrom="opacity-100"
-                                    leaveTo="opacity-0"
-                                    afterLeave={() => setMapQuery("")}
-                                >
-                                    <Combobox.Options className="absolute w-full py-1 mt-1 overflow-auto text-base bg-white rounded-md shadow-lg max-h-60 ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-                                        {filteredMaps.length === 0 &&
-                                        mapQuery !== "" ? (
-                                            <div className="cursor-default select-none relative py-2 px-4 text-gray-700">
-                                                Nothing found.
-                                            </div>
-                                        ) : (
-                                            filteredMaps.map((map: Map) => (
-                                                <Combobox.Option
-                                                    key={map.name}
-                                                    className={(obj: any) =>
-                                                        `select-none relative py-1 pl-10 pr-4 cursor-pointer ${
-                                                            obj.active
-                                                                ? "text-white bg-indigo-600"
-                                                                : "text-gray-900"
-                                                        }`
-                                                    }
-                                                    value={map}
-                                                >
-                                                    {(obj: any) => (
-                                                        <>
-                                                            <span
-                                                                className={`block truncate text-left ${
-                                                                    obj.selected
-                                                                        ? "font-medium"
-                                                                        : "font-normal"
-                                                                }`}
-                                                            >
-                                                                {map.name}
-                                                            </span>
-                                                            {obj.selected ? (
-                                                                <span
-                                                                    className={`absolute inset-y-0 left-0 flex items-center pl-3 ${
-                                                                        obj.active
-                                                                            ? "text-white"
-                                                                            : "text-indigo-600"
-                                                                    }`}
-                                                                >
-                                                                    <CheckIcon
-                                                                        className="w-5 h-5"
-                                                                        aria-hidden="true"
-                                                                    />
-                                                                </span>
-                                                            ) : null}
-                                                        </>
-                                                    )}
-                                                </Combobox.Option>
-                                            ))
-                                        )}
-                                    </Combobox.Options>
-                                </Transition>
-                            </div>
-                        </Combobox>
-                    </div>
-                    {session.status === "authenticated" ? (
-                        <div>
-                            <h2 className="ml-4 text-xl mt-1">
-                                Map Attributes
-                            </h2>
-
-                            <div className="m-3 mt-2">
-                                <div className="text-base ml-1 mb-1">Name</div>
-                                <input
-                                    className="w-full p-2 border-2 border-gray-400 text-black rounded-lg mb-2"
-                                    type="text"
-                                    value={map.name}
-                                    onChange={(e) =>
-                                        setMap({ ...map, name: e.target.value })
-                                    }
-                                />
-                                <button
-                                    className="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg mr-4 w-1/3 mb-4"
-                                    onClick={generateJSON}
-                                >
-                                    Save
-                                </button>
-                                <br />
-
-                                <div className="text-base ml-1 mb-2">
-                                    Map Size
-                                </div>
-                                <button
-                                    className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg mr-4 mb-2 w-1/3"
-                                    onClick={addRow}
-                                >
-                                    Add Row
-                                </button>
-                                <button
-                                    className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg mr-4 mb-2 w-1/3"
-                                    onClick={delRow}
-                                >
-                                    Delete Row
-                                </button>
-                                <br />
-                                <button
-                                    className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg mr-4 mb-2 w-1/3"
-                                    onClick={addCol}
-                                >
-                                    Add Column
-                                </button>
-                                <button
-                                    className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg mr-4 mb-2 w-1/3"
-                                    onClick={delCol}
-                                >
-                                    Delete Column
-                                </button>
-                            </div>
-
-                            <h2 className="ml-4 text-xl mt-1">
-                                Number Distribution
-                                <span
-                                    className={classNames(
-                                        numNumbers() !==
-                                            numTilesThatNeedNumber()
-                                            ? "bg-red-500"
-                                            : "bg-green-700",
-                                        "px-3 py-1 mx-3 my-2 rounded-lg text-lg",
-                                    )}
-                                >
-                                    {numNumbers()} / {numTilesThatNeedNumber()}
-                                </span>
-                                <div className="text-white mt-1 mb-2 text-sm font-normal">
-                                    Select the number distribution for all hexes
-                                    except desert and sea.
-                                </div>
-                            </h2>
-
-                            <button
-                                className="bg-green-800 hover:bg-green-900 text-white py-2 rounded-lg mr-4 w-1/3 m-4 my-2 text-sm"
-                                onClick={autoNumbers}
-                            >
-                                Auto Distribute
-                            </button>
-
-                            <ul className="text-white ml-8">
-                                {Object.keys(numbers).map((x) => (
-                                    <li key={x} className="m-3">
-                                        <span className="mr-2 inline-block w-[50px] text-right pr-1">
-                                            {x}
-                                        </span>
-                                        <input
-                                            type="range"
-                                            className="px-2 rounded-lg form-range appearance-none h-5 p-0 bg-white focus:outline-none focus:ring-0 focus:shadow-none"
-                                            min="0"
-                                            max={numTilesThatNeedNumber()}
-                                            step="1"
-                                            value={(numbers as any)[x]}
-                                            onInput={(e) =>
-                                                changeNumber(e, Number(x))
-                                            }
-                                        />
-                                        <span className="text-white ml-3">
-                                            {(numbers as any)[x]}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <h2 className="ml-4 text-xl mt-5">
-                                Random Tile Distribution
-                                <span
-                                    className={classNames(
-                                        numRandomTilesSelected() !==
-                                            numRandomTiles()
-                                            ? "bg-red-500"
-                                            : "bg-green-700",
-                                        "px-3 py-1 mx-3 my-2 rounded-lg text-lg",
-                                    )}
-                                >
-                                    {numRandomTilesSelected()} /{" "}
-                                    {numRandomTiles()}
-                                </span>
-                                <div className="text-white mt-1 mb-2 text-sm font-normal">
-                                    Select the tile distribution for all random
-                                    and fog tiles.
-                                </div>
-                            </h2>
-
-                            <button
-                                className="bg-green-800 hover:bg-green-900 text-white py-2 rounded-lg mr-4 w-1/3 m-4 my-2 text-sm"
-                                onClick={autoTiles}
-                            >
-                                Auto Distribute
-                            </button>
-
-                            <ul className="text-white ml-8">
-                                {Object.keys(TileTypeToClass)
-                                    .filter(
-                                        (x) =>
-                                            Number(x) !== TileType.Random &&
-                                            Number(x) !== TileType.None &&
-                                            Number(x) !== TileType.Fog,
-                                        // Number(x) !== TileType.Sea, // No seafarers for now
-                                    )
-                                    .map((x) => (
-                                        <li key={x} className="m-3">
-                                            <span className="mr-2 inline-block w-[50px] text-right pr-3">
-                                                {
-                                                    TileType[
-                                                        Number(x) as TileType
-                                                    ]
-                                                }
-                                            </span>
-                                            <input
-                                                type="range"
-                                                className="px-2 rounded-lg form-range appearance-none h-5 p-0 bg-white focus:outline-none focus:ring-0 focus:shadow-none"
-                                                min="0"
-                                                max={numTilesThatNeedNumber()}
-                                                step="1"
-                                                value={(tiles as any)[x]}
-                                                onInput={(e) =>
-                                                    changeTile(e, Number(x))
-                                                }
-                                            />
-                                            <span className="text-white ml-3">
-                                                {(tiles as any)[x]}
-                                            </span>
-                                        </li>
-                                    ))}
-                            </ul>
-
-                            <h2 className="ml-4 text-xl mt-5">
-                                Port Distribution
-                                <span
-                                    className={classNames(
-                                        numPortsSelected() > 15
-                                            ? "bg-red-500"
-                                            : "bg-green-700",
-                                        "px-3 py-1 mx-3 my-2 rounded-lg text-lg",
-                                    )}
-                                >
-                                    {numPortsSelected()} / 15
-                                </span>
-                                <div className="text-white mt-1 mb-2 text-sm font-normal">
-                                    Select the port distribution for all ports.
-                                </div>
-                            </h2>
-
-                            <ul className="text-white ml-8">
-                                {Object.keys(ports).map((x) => (
-                                    <li key={x} className="m-3">
-                                        <span className="mr-2 inline-block w-[50px] text-right pr-3">
-                                            {PortType[Number(x) as PortType]}
-                                        </span>
-                                        <input
-                                            type="range"
-                                            className="px-2 rounded-lg form-range appearance-none h-5 p-0 bg-white focus:outline-none focus:ring-0 focus:shadow-none"
-                                            min="0"
-                                            max={15}
-                                            step="1"
-                                            value={(ports as any)[x]}
-                                            onInput={(e) =>
-                                                changePort(e, Number(x))
-                                            }
-                                        />
-                                        <span className="text-white ml-3">
-                                            {(ports as any)[x]}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ) : (
-                        <>
-                            <h2 className="ml-4 text-xl mt-16">
-                                You must be logged in to use this feature
-                            </h2>
-                            <button
-                                className={classNames(
-                                    "ml-4 mt-5 w-full max-w-[200px] flex items-center justify-center px-4 py-2 text-xl border border-transparent rounded-md",
-                                    "shadow-sm font-medium text-white bg-indigo-700 hover:bg-green-800",
-                                )}
-                                onClick={() =>
-                                    signIn("google", { callbackUrl: "/" })
-                                }
-                            >
-                                Sign In
-                            </button>
-                        </>
+                            {saving ? "Saving..." : "Save Map"}
+                        </button>
                     )}
                 </div>
+
+                {/* Main Workspace */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0">
+                    {/* Left: Hex Board Canvas */}
+                    <section className="lg:col-span-7 xl:col-span-8 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                        {/* Grid Size Toolbar */}
+                        <div className="px-5 py-3 border-b border-[#0F2342]/5 flex flex-wrap items-center justify-between gap-3 bg-[#F7FAFE]/80">
+                            <div className="flex items-center gap-2">
+                                <span className="text-xs font-bold uppercase tracking-wider text-[#475D7A]">
+                                    Grid
+                                </span>
+                                <span className="px-2.5 py-0.5 rounded-lg bg-white border border-[#0F2342]/10 text-xs font-bold text-[#0F2342]">
+                                    {map.map.length} × {map.map[0]?.length || 0}
+                                </span>
+                                <span className="px-2.5 py-0.5 rounded-lg bg-[#FFF1E6] text-[#B82D1A] text-xs font-bold">
+                                    {map.port_coordinates.length} port spots
+                                </span>
+                            </div>
+
+                            {session.status === "authenticated" && (
+                                <div className="flex items-center gap-3">
+                                    <div className="inline-flex items-center gap-1 bg-white rounded-xl border border-[#0F2342]/10 p-0.5">
+                                        <span className="text-xs font-bold text-[#475D7A] px-2">
+                                            Rows
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={delRow}
+                                            className="p-1.5 rounded-lg text-[#0F2342] hover:bg-[#EEF4FA] transition-colors"
+                                            title="Remove row"
+                                        >
+                                            <MinusIcon className="h-3.5 w-3.5" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={addRow}
+                                            className="p-1.5 rounded-lg text-[#0F2342] hover:bg-[#EEF4FA] transition-colors"
+                                            title="Add row"
+                                        >
+                                            <PlusIcon className="h-3.5 w-3.5" />
+                                        </button>
+                                    </div>
+
+                                    <div className="inline-flex items-center gap-1 bg-white rounded-xl border border-[#0F2342]/10 p-0.5">
+                                        <span className="text-xs font-bold text-[#475D7A] px-2">
+                                            Cols
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={delCol}
+                                            className="p-1.5 rounded-lg text-[#0F2342] hover:bg-[#EEF4FA] transition-colors"
+                                            title="Remove column"
+                                        >
+                                            <MinusIcon className="h-3.5 w-3.5" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={addCol}
+                                            className="p-1.5 rounded-lg text-[#0F2342] hover:bg-[#EEF4FA] transition-colors"
+                                            title="Add column"
+                                        >
+                                            <PlusIcon className="h-3.5 w-3.5" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Scrollable Hex Grid */}
+                        <div className="flex-1 overflow-auto p-6 pb-14">
+                            <div className="inline-block min-w-max mx-auto">
+                                {map.map.map((row, y) => (
+                                    <div
+                                        key={y}
+                                        className={classNames(
+                                            styles.hexrow,
+                                            y % 2 == 1 ? styles.even : "",
+                                            "whitespace-nowrap",
+                                        )}
+                                    >
+                                        {row.map((tile, x) => {
+                                            const tileClasses =
+                                                TileTypeToClass[
+                                                    tile as TileType
+                                                ] ||
+                                                TileTypeToClass[TileType.None];
+                                            return (
+                                                <button
+                                                    type="button"
+                                                    key={x}
+                                                    className={classNames(
+                                                        styles.hex,
+                                                    )}
+                                                    onClick={() =>
+                                                        cycleTileType(y, x)
+                                                    }
+                                                    onContextMenu={(e) => {
+                                                        e.preventDefault();
+                                                        cycleTileType(
+                                                            y,
+                                                            x,
+                                                            tile ==
+                                                                TileType.None
+                                                                ? TileType.Random
+                                                                : tile ==
+                                                                    TileType.Fog
+                                                                  ? TileType.None
+                                                                  : TileType.Fog,
+                                                        );
+                                                    }}
+                                                >
+                                                    <div
+                                                        className={classNames(
+                                                            styles.top,
+                                                            tileClasses[1],
+                                                        )}
+                                                    />
+                                                    <div
+                                                        className={classNames(
+                                                            styles.middle,
+                                                            tileClasses[0],
+                                                            tileClasses[3],
+                                                        )}
+                                                    >
+                                                        <div className="font-display font-bold text-sm pt-4 select-none">
+                                                            {tile !==
+                                                            TileType.None
+                                                                ? TileType[tile]
+                                                                : "·"}
+                                                        </div>
+
+                                                        {gec(y, x).map(
+                                                            (ec, loc) => {
+                                                                const key =
+                                                                    edgeKey(ec);
+                                                                if (
+                                                                    renderedEdges.has(
+                                                                        key,
+                                                                    )
+                                                                ) {
+                                                                    return null;
+                                                                }
+                                                                renderedEdges.add(
+                                                                    key,
+                                                                );
+                                                                return (
+                                                                    <div
+                                                                        key={
+                                                                            loc
+                                                                        }
+                                                                        className={`${styles.port} ${PORT_POSITIONS[loc]} ${hpc(y, x, loc)}`}
+                                                                        onClick={(
+                                                                            e,
+                                                                        ) =>
+                                                                            addPort(
+                                                                                e,
+                                                                                ec,
+                                                                            )
+                                                                        }
+                                                                    />
+                                                                );
+                                                            },
+                                                        )}
+                                                    </div>
+                                                    <div
+                                                        className={classNames(
+                                                            styles.bottom,
+                                                            tileClasses[2],
+                                                        )}
+                                                    />
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Right: Inspector Panel */}
+                    <aside className="lg:col-span-5 xl:col-span-4 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                        <div className="p-5 border-b border-[#0F2342]/5 space-y-3.5">
+                            {/* Load existing map */}
+                            <div>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-[#475D7A] mb-1.5">
+                                    Load Map
+                                </label>
+                                <Combobox
+                                    value={selectedMap.name}
+                                    onChange={(value) =>
+                                        setSelectedMap(value as any)
+                                    }
+                                >
+                                    <div className="relative">
+                                        <div className="relative w-full text-left bg-[#F4F8FD] border border-[#0F2342]/10 rounded-xl overflow-hidden focus-within:bg-white focus-within:border-[#1E529B] focus-within:ring-2 focus-within:ring-[#1E529B]/20">
+                                            <Combobox.Input
+                                                className="w-full border-none bg-transparent focus:ring-0 py-2 pl-3 pr-9 text-sm font-semibold text-[#0F2342]"
+                                                autoComplete="off"
+                                                onChange={(event: any) =>
+                                                    setMapQuery(
+                                                        event.target.value,
+                                                    )
+                                                }
+                                            />
+                                            <Combobox.Button className="absolute inset-y-0 right-0 flex items-center pr-2.5">
+                                                <ChevronUpDownIcon
+                                                    className="w-4 h-4 text-[#475D7A]"
+                                                    aria-hidden="true"
+                                                />
+                                            </Combobox.Button>
+                                        </div>
+                                        <Transition
+                                            as={Fragment}
+                                            leave="transition ease-in duration-100"
+                                            leaveFrom="opacity-100"
+                                            leaveTo="opacity-0"
+                                            afterLeave={() => setMapQuery("")}
+                                        >
+                                            <Combobox.Options className="absolute z-30 w-full py-1 mt-1.5 overflow-auto text-sm bg-white/95 backdrop-blur-md rounded-xl shadow-[0_14px_34px_rgba(15,45,92,0.16)] max-h-56 ring-1 ring-[#0F2342]/10 focus:outline-none">
+                                                {filteredMaps.length === 0 &&
+                                                mapQuery !== "" ? (
+                                                    <div className="cursor-default select-none py-2 px-3 text-[#475D7A]">
+                                                        Nothing found.
+                                                    </div>
+                                                ) : (
+                                                    filteredMaps.map(
+                                                        (m: Map) => {
+                                                            const isDivider =
+                                                                m.name.startsWith(
+                                                                    "---",
+                                                                );
+                                                            if (isDivider) {
+                                                                return (
+                                                                    <div
+                                                                        key={
+                                                                            m.name
+                                                                        }
+                                                                        className="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#475D7A] select-none"
+                                                                    >
+                                                                        {m.name
+                                                                            .replace(
+                                                                                /^-+\s*|\s*-+$/g,
+                                                                                "",
+                                                                            )}
+                                                                    </div>
+                                                                );
+                                                            }
+                                                            return (
+                                                                <Combobox.Option
+                                                                    key={m.name}
+                                                                    className={({
+                                                                        active,
+                                                                    }) =>
+                                                                        classNames(
+                                                                            "select-none relative py-2 pl-9 pr-3 cursor-pointer",
+                                                                            active
+                                                                                ? "bg-[#EEF4FA] text-[#1E529B]"
+                                                                                : "text-[#0F2342]",
+                                                                        )
+                                                                    }
+                                                                    value={m}
+                                                                >
+                                                                    {({
+                                                                        selected,
+                                                                    }) => (
+                                                                        <>
+                                                                            <span
+                                                                                className={classNames(
+                                                                                    "block truncate text-left",
+                                                                                    selected
+                                                                                        ? "font-bold"
+                                                                                        : "font-medium",
+                                                                                )}
+                                                                            >
+                                                                                {
+                                                                                    m.name
+                                                                                }
+                                                                            </span>
+                                                                            {selected ? (
+                                                                                <span className="absolute inset-y-0 left-0 flex items-center pl-2.5 text-[#E5612A]">
+                                                                                    <CheckIcon
+                                                                                        className="w-4 h-4"
+                                                                                        aria-hidden="true"
+                                                                                    />
+                                                                                </span>
+                                                                            ) : null}
+                                                                        </>
+                                                                    )}
+                                                                </Combobox.Option>
+                                                            );
+                                                        },
+                                                    )
+                                                )}
+                                            </Combobox.Options>
+                                        </Transition>
+                                    </div>
+                                </Combobox>
+                            </div>
+
+                            {session.status === "authenticated" && (
+                                <div>
+                                    <label
+                                        htmlFor="map-name-input"
+                                        className="block text-xs font-bold uppercase tracking-wider text-[#475D7A] mb-1.5"
+                                    >
+                                        Map Name
+                                    </label>
+                                    <input
+                                        id="map-name-input"
+                                        className="w-full px-3 py-2 text-sm font-semibold text-[#0F2342] bg-[#F4F8FD] border border-[#0F2342]/10 rounded-xl focus:bg-white focus:border-[#1E529B] focus:ring-2 focus:ring-[#1E529B]/20 focus:outline-none"
+                                        type="text"
+                                        value={map.name}
+                                        onChange={(e) =>
+                                            setMap({
+                                                ...map,
+                                                name: e.target.value,
+                                            })
+                                        }
+                                    />
+                                </div>
+                            )}
+
+                            {statusMsg && (
+                                <div
+                                    className={classNames(
+                                        "px-3.5 py-2.5 rounded-xl text-xs font-semibold border",
+                                        statusMsg.type === "success"
+                                            ? "bg-[#EEF6E4] border-[#97CC4E]/70 text-[#26733F]"
+                                            : "bg-red-50 border-red-200 text-[#B82D1A]",
+                                    )}
+                                >
+                                    {statusMsg.text}
+                                </div>
+                            )}
+                        </div>
+
+                        {session.status === "authenticated" ? (
+                            <div className="flex-1 flex flex-col min-h-0">
+                                {/* Inspector Tabs */}
+                                <div className="px-5 pt-3 pb-2 border-b border-[#0F2342]/5">
+                                    <div className="grid grid-cols-3 p-1 rounded-xl bg-[#EEF4FA] gap-1">
+                                        {[
+                                            {
+                                                id: "numbers" as InspectorTab,
+                                                label: "Numbers",
+                                                valid: numbersValid,
+                                                badge: `${numNumbers()}/${numTilesThatNeedNumber()}`,
+                                            },
+                                            {
+                                                id: "tiles" as InspectorTab,
+                                                label: "Tiles",
+                                                valid: tilesValid,
+                                                badge: `${numRandomTilesSelected()}/${numRandomTiles()}`,
+                                            },
+                                            {
+                                                id: "ports" as InspectorTab,
+                                                label: "Ports",
+                                                valid: portsValid,
+                                                badge: `${numPortsSelected()}/15`,
+                                            },
+                                        ].map((t) => (
+                                            <button
+                                                key={t.id}
+                                                type="button"
+                                                onClick={() =>
+                                                    setActiveTab(t.id)
+                                                }
+                                                className={classNames(
+                                                    "flex flex-col items-center py-1.5 px-2 rounded-lg text-xs font-bold transition-all",
+                                                    activeTab === t.id
+                                                        ? "bg-[#0F2342] text-white shadow-sm"
+                                                        : "text-[#475D7A] hover:text-[#0F2342]",
+                                                )}
+                                            >
+                                                <span>{t.label}</span>
+                                                <span
+                                                    className={classNames(
+                                                        "text-[10px] font-bold mt-0.5 px-1.5 rounded",
+                                                        !t.valid
+                                                            ? "bg-[#E5612A] text-white"
+                                                            : activeTab === t.id
+                                                              ? "bg-white/20 text-white"
+                                                              : "bg-white text-[#26733F]",
+                                                    )}
+                                                >
+                                                    {t.badge}
+                                                </span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Tab Content */}
+                                <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+                                    {activeTab === "numbers" && (
+                                        <>
+                                            <div className="flex items-center justify-between gap-2">
+                                                <p className="text-xs text-[#475D7A]">
+                                                    Number tokens for non-desert
+                                                    land hexes.
+                                                </p>
+                                                <button
+                                                    type="button"
+                                                    onClick={autoNumbers}
+                                                    className="inline-flex items-center gap-1 shrink-0 px-3 py-1.5 rounded-xl bg-[#2F8F4E] hover:bg-[#277A42] text-white text-xs font-bold transition-colors"
+                                                >
+                                                    <SparklesIcon className="h-3.5 w-3.5" />
+                                                    Auto
+                                                </button>
+                                            </div>
+                                            <div className="space-y-2.5 pt-1">
+                                                {Object.keys(numbers).map(
+                                                    (x) => (
+                                                        <div
+                                                            key={x}
+                                                            className="flex items-center gap-3"
+                                                        >
+                                                            <span
+                                                                className={classNames(
+                                                                    "w-8 text-center font-display font-bold text-sm rounded-lg py-0.5",
+                                                                    x === "6" ||
+                                                                        x ===
+                                                                            "8"
+                                                                        ? "bg-[#FFF1E6] text-[#B82D1A]"
+                                                                        : "bg-[#EEF4FA] text-[#0F2342]",
+                                                                )}
+                                                            >
+                                                                {x}
+                                                            </span>
+                                                            <input
+                                                                type="range"
+                                                                className="flex-1 accent-[#1E529B] cursor-pointer"
+                                                                min="0"
+                                                                max={Math.max(
+                                                                    1,
+                                                                    numTilesThatNeedNumber(),
+                                                                )}
+                                                                step="1"
+                                                                value={
+                                                                    numbers[
+                                                                        Number(
+                                                                            x,
+                                                                        )
+                                                                    ]
+                                                                }
+                                                                onChange={(e) =>
+                                                                    changeNumber(
+                                                                        Number(
+                                                                            e
+                                                                                .target
+                                                                                .value,
+                                                                        ),
+                                                                        Number(
+                                                                            x,
+                                                                        ),
+                                                                    )
+                                                                }
+                                                            />
+                                                            <span className="w-6 text-right text-sm font-bold text-[#0F2342]">
+                                                                {
+                                                                    numbers[
+                                                                        Number(
+                                                                            x,
+                                                                        )
+                                                                    ]
+                                                                }
+                                                            </span>
+                                                        </div>
+                                                    ),
+                                                )}
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {activeTab === "tiles" && (
+                                        <>
+                                            <div className="flex items-center justify-between gap-2">
+                                                <p className="text-xs text-[#475D7A]">
+                                                    Pool of tiles used to fill
+                                                    Random and Fog hexes.
+                                                </p>
+                                                <button
+                                                    type="button"
+                                                    onClick={autoTiles}
+                                                    className="inline-flex items-center gap-1 shrink-0 px-3 py-1.5 rounded-xl bg-[#2F8F4E] hover:bg-[#277A42] text-white text-xs font-bold transition-colors"
+                                                >
+                                                    <SparklesIcon className="h-3.5 w-3.5" />
+                                                    Auto
+                                                </button>
+                                            </div>
+                                            <div className="space-y-2.5 pt-1">
+                                                {Object.keys(TileTypeToClass)
+                                                    .filter(
+                                                        (x) =>
+                                                            Number(x) !==
+                                                                TileType.Random &&
+                                                            Number(x) !==
+                                                                TileType.None &&
+                                                            Number(x) !==
+                                                                TileType.Fog,
+                                                    )
+                                                    .map((x) => (
+                                                        <div
+                                                            key={x}
+                                                            className="flex items-center gap-3"
+                                                        >
+                                                            <span className="w-16 text-xs font-bold text-[#0F2342]">
+                                                                {
+                                                                    TileType[
+                                                                        Number(
+                                                                            x,
+                                                                        ) as TileType
+                                                                    ]
+                                                                }
+                                                            </span>
+                                                            <input
+                                                                type="range"
+                                                                className="flex-1 accent-[#1E529B] cursor-pointer"
+                                                                min="0"
+                                                                max={Math.max(
+                                                                    1,
+                                                                    numRandomTiles(),
+                                                                )}
+                                                                step="1"
+                                                                value={
+                                                                    tiles[
+                                                                        Number(
+                                                                            x,
+                                                                        )
+                                                                    ]
+                                                                }
+                                                                onChange={(e) =>
+                                                                    changeTile(
+                                                                        Number(
+                                                                            e
+                                                                                .target
+                                                                                .value,
+                                                                        ),
+                                                                        Number(
+                                                                            x,
+                                                                        ),
+                                                                    )
+                                                                }
+                                                            />
+                                                            <span className="w-6 text-right text-sm font-bold text-[#0F2342]">
+                                                                {
+                                                                    tiles[
+                                                                        Number(
+                                                                            x,
+                                                                        )
+                                                                    ]
+                                                                }
+                                                            </span>
+                                                        </div>
+                                                    ))}
+                                            </div>
+                                        </>
+                                    )}
+
+                                    {activeTab === "ports" && (
+                                        <>
+                                            <p className="text-xs text-[#475D7A]">
+                                                Pool of port types assigned to
+                                                your placed port spots (max 15).
+                                            </p>
+                                            <div className="space-y-2.5 pt-1">
+                                                {Object.keys(ports).map((x) => (
+                                                    <div
+                                                        key={x}
+                                                        className="flex items-center gap-3"
+                                                    >
+                                                        <span className="w-16 text-xs font-bold text-[#0F2342]">
+                                                            {
+                                                                PortType[
+                                                                    Number(
+                                                                        x,
+                                                                    ) as PortType
+                                                                ]
+                                                            }
+                                                        </span>
+                                                        <input
+                                                            type="range"
+                                                            className="flex-1 accent-[#1E529B] cursor-pointer"
+                                                            min="0"
+                                                            max={15}
+                                                            step="1"
+                                                            value={
+                                                                ports[Number(x)]
+                                                            }
+                                                            onChange={(e) =>
+                                                                changePort(
+                                                                    Number(
+                                                                        e.target
+                                                                            .value,
+                                                                    ),
+                                                                    Number(x),
+                                                                )
+                                                            }
+                                                        />
+                                                        <span className="w-6 text-right text-sm font-bold text-[#0F2342]">
+                                                            {ports[Number(x)]}
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="flex-1 flex flex-col items-center justify-center text-center p-6 space-y-4">
+                                <p className="font-display font-bold text-lg text-[#0F2342]">
+                                    Sign in to save maps
+                                </p>
+                                <p className="text-xs text-[#475D7A] max-w-xs">
+                                    You can inspect and click around the board
+                                    here, or sign in with Google to customize
+                                    distributions and save your own maps.
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        signIn("google", {
+                                            callbackUrl: "/maps",
+                                        })
+                                    }
+                                    className="px-5 py-2.5 rounded-xl bg-[#1E529B] hover:bg-[#174484] text-white font-display font-bold text-sm border-b-4 border-[#0F2D5C] active:translate-y-[1px] active:border-b-2 transition-all"
+                                >
+                                    Sign In
+                                </button>
+                            </div>
+                        )}
+                    </aside>
+                </div>
             </div>
-        </main>
+        </div>
     );
 };
 
-export default Index;
+export default MapsPage;
