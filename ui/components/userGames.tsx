@@ -1,201 +1,124 @@
-/* This example requires Tailwind CSS v2.0+ */
-import { Tab } from "@headlessui/react";
 import { FunctionComponent } from "react";
+import Link from "next/link";
 import { DISPLAY_GAME_MODE, GAME_MODE } from "../src/lobby";
-import { PlayerSecretState, PlayerState, StoreGameState } from "../tsg";
-import { classNames, gridCols } from "../utils/styles";
+import { PlayerState, StoreGameState } from "../tsg";
+import { classNames } from "../utils/styles";
 
-const Settings = (games: StoreGameState[]) => {
-    return (
-        <ul role="list">
-            {games
-                .slice()
-                .reverse()
-                .map((game: StoreGameState) => (
-                    <li key={game.ID} className="my-4">
-                        <dl className="p-0">
-                            <dl className="grid grid-cols-1 rounded-lg overflow-hidden md:grid-cols-4">
-                                <div
-                                    key="id"
-                                    className="px-4 py-5 sm:p-6 bg-black bg-opacity-70 mr-2 rounded-lg"
-                                >
-                                    <dt className="text-base font-normal text-white">
-                                        ID
-                                    </dt>
-                                    <dd className="mt-1 flex justify-between items-baseline md:block lg:flex lg:flex-wrap">
-                                        <div className="flex items-baseline text-2xl font-semibold text-sky-300">
-                                            {game.ID}
-                                        </div>
-                                    </dd>
-                                </div>
-                                <div
-                                    key="mode"
-                                    className="px-4 py-5 sm:p-6 bg-black bg-opacity-70 mr-2 rounded-lg"
-                                >
-                                    <dt className="text-base font-normal text-white">
-                                        Game Mode
-                                    </dt>
-                                    <dd className="mt-1 flex justify-between items-baseline md:block lg:flex lg:flex-wrap">
-                                        <div className="flex items-baseline text-2xl font-semibold text-sky-300">
-                                            {
-                                                DISPLAY_GAME_MODE[
-                                                    game.Settings
-                                                        .Mode as GAME_MODE
-                                                ]
-                                            }
-                                        </div>
-                                    </dd>
-                                </div>
-                                <div
-                                    key="map"
-                                    className="px-4 py-5 sm:p-6 bg-black bg-opacity-70 mr-2 rounded-lg"
-                                >
-                                    <dt className="text-base font-normal text-white">
-                                        Map
-                                    </dt>
-                                    <dd className="mt-1 flex justify-between items-baseline md:block lg:flex lg:flex-wrap">
-                                        <div className="flex items-baseline text-2xl font-semibold text-sky-300">
-                                            {game.Settings.MapName}
-                                        </div>
-                                    </dd>
-                                </div>
-                                <div
-                                    key="finished"
-                                    className="px-4 py-5 sm:p-6 bg-black bg-opacity-70 rounded-lg"
-                                >
-                                    <dt className="text-base font-normal text-white">
-                                        Completed
-                                    </dt>
-                                    <dd className="mt-1 flex justify-between items-baseline md:block lg:flex lg:flex-wrap">
-                                        <div className="flex items-baseline text-2xl font-semibold text-sky-300">
-                                            {game.GameOver ? "Yes" : "No"}
-                                        </div>
-                                    </dd>
-                                </div>
-                            </dl>
-                        </dl>
-                    </li>
-                ))}
-        </ul>
-    );
-};
-
-const Players = (games: StoreGameState[]) => {
-    const playerClass = (game: StoreGameState) =>
-        classNames(
-            `grid sm:grid-cols-1 rounded-lg overflow-hidden`,
-            gridCols[game.PlayerStates.length],
-        );
-
-    return (
-        <ul role="list">
-            {games
-                .slice()
-                .reverse()
-                .map((game: StoreGameState, idx) => (
-                    <li key={game.ID} className="my-4">
-                        <dl className="p-0">
-                            <dl className={playerClass(game)}>
-                                {game.PlayerStates.sort(
-                                    (
-                                        first: PlayerState,
-                                        second: PlayerState,
-                                    ) => {
-                                        if (
-                                            first.VictoryPoints >
-                                            second.VictoryPoints
-                                        ) {
-                                            return -1;
-                                        } else if (
-                                            first.VictoryPoints <
-                                            second.VictoryPoints
-                                        ) {
-                                            return 1;
-                                        } else {
-                                            return 0;
-                                        }
-                                    },
-                                ).map((item, index) => (
-                                    <div
-                                        key={
-                                            item.Username +
-                                            "-" +
-                                            game.ID +
-                                            "-" +
-                                            idx
-                                        }
-                                        className={`px-4 py-5 sm:p-6 bg-black bg-opacity-70 rounded-lg ${
-                                            index != 0 ? "ml-2" : ""
-                                        }`}
-                                    >
-                                        <a
-                                            href={
-                                                !item.IsBot
-                                                    ? `/users/${item.Username}`
-                                                    : `#`
-                                            }
-                                            className="text-base font-normal text-white"
-                                        >
-                                            {item.Username}
-                                        </a>
-                                        <dd className="mt-1 flex justify-between items-baseline md:block lg:flex lg:flex-wrap">
-                                            <div className="flex items-baseline text-2xl font-semibold text-sky-300">
-                                                {item.VictoryPoints}
-                                            </div>
-                                        </dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        </dl>
-                    </li>
-                ))}
-        </ul>
-    );
-};
-
-const Panel = (category: string, games: StoreGameState[]) => {
-    if (category === "Settings") {
-        return Settings(games);
-    } else if (category === "Players") {
-        return Players(games);
-    }
-};
-
-const UserGames: FunctionComponent<{ games: any }> = ({ games }) => {
-    return (
-        <>
-            <div className="sm:rounded-md sm:w-full mx-auto max-h-[75vh] overflow-auto">
-                <Tab.Group>
-                    <Tab.List className="flex p-1 space-x-1 bg-blue-900/20 rounded-xl">
-                        {["Settings", "Players"].map((category) => (
-                            <Tab
-                                key={category}
-                                className={({ selected }) =>
-                                    classNames(
-                                        "w-full py-2.5 text-sm leading-5 font-medium text-black rounded-lg",
-                                        selected
-                                            ? "bg-black bg-opacity-70 shadow text-white"
-                                            : "hover:bg-white/[0.12]",
-                                    )
-                                }
-                            >
-                                {category}
-                            </Tab>
-                        ))}
-                    </Tab.List>
-                    <Tab.Panels className="mt-2">
-                        {["Settings", "Players"].map((category, idx) => (
-                            <Tab.Panel
-                                key={idx}
-                                className={classNames("rounded-xl")}
-                            >
-                                {Panel(category, games)}
-                            </Tab.Panel>
-                        ))}
-                    </Tab.Panels>
-                </Tab.Group>
+const UserGames: FunctionComponent<{ games: StoreGameState[] }> = ({
+    games,
+}) => {
+    if (!games || games.length === 0) {
+        return (
+            <div className="text-center py-12">
+                <p className="font-display font-bold text-lg text-[#0F2342]">
+                    No games recorded yet
+                </p>
+                <p className="text-sm text-[#475D7A] mt-1">
+                    Completed and active matches will appear here.
+                </p>
             </div>
-        </>
+        );
+    }
+
+    return (
+        <ul role="list" className="space-y-3.5">
+            {games
+                .slice()
+                .reverse()
+                .map((game: StoreGameState) => {
+                    const sortedPlayers = [...game.PlayerStates].sort(
+                        (a: PlayerState, b: PlayerState) =>
+                            b.VictoryPoints - a.VictoryPoints,
+                    );
+                    const mode = game.Settings.Mode as GAME_MODE;
+
+                    return (
+                        <li
+                            key={game.ID}
+                            className="p-4 rounded-2xl bg-[#F4F8FD] border border-[#0F2342]/10 space-y-3"
+                        >
+                            {/* Match Header */}
+                            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#0F2342]/5">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span
+                                        className={classNames(
+                                            "px-2.5 py-0.5 rounded-lg text-xs font-bold border",
+                                            mode === GAME_MODE.CitiesAndKnights
+                                                ? "bg-[#FFF1E6] text-[#B82D1A] border-[#F6943F]/40"
+                                                : "bg-[#EEF6E4] text-[#26733F] border-[#97CC4E]/50",
+                                        )}
+                                    >
+                                        {DISPLAY_GAME_MODE[mode]}
+                                    </span>
+                                    <span className="text-sm font-bold text-[#0F2342]">
+                                        {game.Settings.MapName}
+                                    </span>
+                                    <span className="text-xs font-mono text-[#475D7A]">
+                                        #{game.ID}
+                                    </span>
+                                </div>
+
+                                <span
+                                    className={classNames(
+                                        "px-2.5 py-0.5 rounded-full text-xs font-bold",
+                                        game.GameOver
+                                            ? "bg-[#EEF6E4] text-[#26733F]"
+                                            : "bg-[#EEF4FA] text-[#1E529B]",
+                                    )}
+                                >
+                                    {game.GameOver
+                                        ? "Completed"
+                                        : "In progress"}
+                                </span>
+                            </div>
+
+                            {/* Players & Scores */}
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                {sortedPlayers.map((player, index) => {
+                                    const isWinner =
+                                        game.GameOver &&
+                                        player.Order === game.Winner;
+                                    const content = (
+                                        <div
+                                            className={classNames(
+                                                "flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-colors",
+                                                isWinner
+                                                    ? "bg-[#FFF8E1] border-[#F6C748] text-[#0F2342]"
+                                                    : "bg-white border-[#0F2342]/10 text-[#0F2342]",
+                                                !player.IsBot
+                                                    ? "hover:border-[#1E529B]/40"
+                                                    : "",
+                                            )}
+                                        >
+                                            <span className="text-xs font-semibold truncate">
+                                                {player.Username}
+                                            </span>
+                                            <span className="font-display font-bold text-sm text-[#1E529B] shrink-0">
+                                                {player.VictoryPoints}
+                                            </span>
+                                        </div>
+                                    );
+
+                                    return !player.IsBot ? (
+                                        <Link
+                                            key={`${player.Username}-${game.ID}-${index}`}
+                                            href={`/users/${player.Username}`}
+                                        >
+                                            {content}
+                                        </Link>
+                                    ) : (
+                                        <div
+                                            key={`${player.Username}-${game.ID}-${index}`}
+                                        >
+                                            {content}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </li>
+                    );
+                })}
+        </ul>
     );
 };
 

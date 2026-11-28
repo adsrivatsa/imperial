@@ -22,10 +22,12 @@ export function getUsernameFromToken(token: string | null): string | null {
 }
 
 export const anonymousAuth = async (): Promise<any> => {
-    let res;
-    let servers;
+    const servers = await getServers();
+    if (!servers.length) {
+        return;
+    }
 
-    const token = localStorage.getItem("auth");
+    const token = isBrowser ? localStorage.getItem("auth") : null;
     if (isBrowser && token) {
         const options = {
             credentials: "include",
@@ -35,27 +37,31 @@ export const anonymousAuth = async (): Promise<any> => {
             },
         } as const;
 
-        servers = await getServers();
-        res = await fetch(`${servers[0]}/verify`, options);
-        if (res.status === 200) {
-            return;
+        for (const server of servers) {
+            try {
+                const res = await fetch(`${server}/verify`, options);
+                if (res.status === 200) {
+                    return;
+                }
+            } catch {
+                // Try next available server
+            }
         }
     }
 
-    if (!servers) {
-        servers = await getServers();
-    }
-
-    if (!servers.length) {
-        alert("Could not find any servers");
-        return;
-    }
-
-    res = await fetch(`${servers[0]}/anon`);
-    const data = await res.json();
-
-    if (isBrowser) {
-        localStorage.setItem("auth", data.token);
+    for (const server of servers) {
+        try {
+            const res = await fetch(`${server}/anon`);
+            if (res.ok) {
+                const data = await res.json();
+                if (isBrowser && data?.token) {
+                    localStorage.setItem("auth", data.token);
+                }
+                return;
+            }
+        } catch {
+            // Try next available server
+        }
     }
 };
 
