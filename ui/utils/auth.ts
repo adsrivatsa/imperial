@@ -1,6 +1,6 @@
 import { JWT, JWTDecodeParams, JWTEncodeParams } from "next-auth/jwt";
 import * as jose from "jose";
-import { serversList } from "./mango";
+import { getBackendUrl } from "./backend";
 
 export const encode = async (params: JWTEncodeParams): Promise<string> => {
     const jwt = await new jose.SignJWT(params.token!)
@@ -30,16 +30,12 @@ export const signInAndRegister = async (
     authToken: string,
     anonToken: string | undefined,
 ): Promise<Response | null> => {
-    const output = await serversList();
-    if (!output || output.length === 0) {
-        return null;
-    }
-    const servers = output.map((s: any) => s.url);
+    const server = getBackendUrl();
 
     let res;
 
     const register = async (
-        server: string,
+        serverUrl: string,
         anonToken: string | undefined,
     ): Promise<Response> => {
         const body: { [key: string]: string } = {};
@@ -48,7 +44,7 @@ export const signInAndRegister = async (
             body.anonToken = anonToken;
         }
 
-        return await fetch(`${server}/register`, {
+        return await fetch(`${serverUrl}/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -67,13 +63,13 @@ export const signInAndRegister = async (
             },
         } as const;
 
-        res = await fetch(`${servers[0]}/verify`, options);
+        res = await fetch(`${server}/verify`, options);
         if (res.status === 200) {
-            return await register(servers[0], anonToken);
+            return await register(server, anonToken);
         } else {
-            return await register(servers[0], undefined);
+            return await register(server, undefined);
         }
     } else {
-        return await register(servers[0], undefined);
+        return await register(server, undefined);
     }
 };

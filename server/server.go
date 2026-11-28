@@ -3,7 +3,7 @@ package server
 import (
 	"encoding/json"
 	"fmt"
-	"imperials/mango"
+	"imperials/pgstore"
 	"log"
 	"net/http"
 	"os"
@@ -44,7 +44,7 @@ type (
 
 func NewServer() *Server {
 	server := &Server{}
-	server.registry = &mango.MangoRegistry{}
+	server.registry = &pgstore.PostgresRegistry{}
 	server.registry.Init()
 	return server
 }
@@ -58,6 +58,12 @@ func (s *Server) Run() {
 	r.HandleFunc("/anon", s.getAnonymousJWT).Methods("GET", "POST")
 	r.HandleFunc("/verify", s.verifyUser).Methods("GET")
 	r.HandleFunc("/register", s.registerUser).Methods("POST")
+	r.HandleFunc("/api/servers", s.handleAPIServers).Methods("GET")
+	r.HandleFunc("/api/games", s.handleAPIGames).Methods("GET")
+	r.HandleFunc("/api/games/{id}", s.handleAPIGameByID).Methods("GET")
+	r.HandleFunc("/api/maps", s.handleAPIMaps).Methods("GET", "POST")
+	r.HandleFunc("/api/maps/{name}", s.handleAPIMapByName).Methods("GET")
+	r.HandleFunc("/api/users/{id}", s.handleAPIUserByID).Methods("GET")
 
 	http.Handle("/", r)
 

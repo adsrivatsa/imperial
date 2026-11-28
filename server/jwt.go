@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	jwt "github.com/golang-jwt/jwt/v5"
@@ -23,7 +24,7 @@ type (
 )
 
 func (m *JWTMiddleware) ServeHTTP(w http.ResponseWriter, r *http.Request, next http.HandlerFunc) {
-	if r.URL.Path == "/anon" || r.URL.Path == "/heartbeat" {
+	if r.URL.Path == "/anon" || r.URL.Path == "/heartbeat" || (r.Method == "GET" && strings.HasPrefix(r.URL.Path, "/api/")) {
 		next(w, r)
 		return
 	}

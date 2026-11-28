@@ -1,17 +1,13 @@
-// Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import { serversList } from "../../utils/mango";
+import { getBackendUrl } from "../../utils/backend";
 
-type Data = {
-    servers: any;
-};
-
-async function handler(req: NextApiRequest, res: NextApiResponse<Data>) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
     if (req.method === "GET") {
-        const result = await serversList();
-        res.status(200).json({ servers: result });
+        const upstream = await fetch(`${getBackendUrl()}/api/servers`);
+        const data = await upstream.json();
+        res.status(upstream.status).json(data);
     } else {
-        res.status(405);
+        res.status(405).end();
     }
 }
 
