@@ -74,6 +74,10 @@ export const buttonCounts: {
     [key in ButtonType]?: { sprite: PIXI.Sprite; text: PIXI.Text };
 } = {};
 
+const buttonBgTextures: { [key: string]: PIXI.RenderTexture } = {};
+const buttonImgTextures: { [key: string]: PIXI.RenderTexture } = {};
+const countBgTextures: { [key: string]: PIXI.RenderTexture } = {};
+
 export type ButtonSprite = PIXI.Sprite & {
     setBgColor?: (color: string) => void;
     setEnabled: (enabled: boolean | undefined, tintOnly?: boolean) => void;
@@ -173,14 +177,27 @@ export function getButtonSprite(
 
     outer.setBgColor = (color: string) => {
         const cText = hexToUrlString(color);
+        const bgKey = `${cText}_${simg.width}_${simg.height}_${mask}`;
+        if (buttonBgTextures[bgKey]?.valid) {
+            bg.texture = buttonBgTextures[bgKey];
+            canvas.app.markDirty();
+            return;
+        }
         assets.assignTexture(bg, assets.buttonsBg[cText], () => {
+            if (bg.destroyed) return;
+            if (buttonBgTextures[bgKey]?.valid) {
+                bg.texture = buttonBgTextures[bgKey];
+                return;
+            }
             const g = new PIXI.Graphics();
             g.beginTextureFill({
                 texture: bg.texture,
             });
             drawShape(g);
             g.endFill();
-            bg.texture = canvas.app.generateRenderTexture(g);
+            const tex = canvas.app.generateRenderTexture(g);
+            buttonBgTextures[bgKey] = tex;
+            bg.texture = tex;
         });
     };
 
@@ -190,13 +207,25 @@ export function getButtonSprite(
 
     const image = new PIXI.Sprite();
     outer.addChild(image);
-    assets.assignTexture(image, simg, () => {
-        const g = new PIXI.Graphics();
-        g.beginTextureFill({ texture: image.texture });
-        drawShape(g);
-        g.endFill();
-        image.texture = canvas.app.generateRenderTexture(g);
-    });
+    const imgKey = `${type}_${mask}`;
+    if (buttonImgTextures[imgKey]?.valid) {
+        image.texture = buttonImgTextures[imgKey];
+    } else {
+        assets.assignTexture(image, simg, () => {
+            if (image.destroyed) return;
+            if (buttonImgTextures[imgKey]?.valid) {
+                image.texture = buttonImgTextures[imgKey];
+                return;
+            }
+            const g = new PIXI.Graphics();
+            g.beginTextureFill({ texture: image.texture });
+            drawShape(g);
+            g.endFill();
+            const tex = canvas.app.generateRenderTexture(g);
+            buttonImgTextures[imgKey] = tex;
+            image.texture = tex;
+        });
+    }
     image.scale.set(width / simg.width, h / simg.height);
     image.zIndex = 1;
 
@@ -221,11 +250,15 @@ export function getCountSprite(
     fontsize: number,
 ) {
     const sprite = new PIXI.Sprite();
-    const g = new PIXI.Graphics()
-        .beginFill(0x064dd1)
-        .drawRoundedRect(0, 0, width, height, 4)
-        .endFill();
-    sprite.texture = canvas.app.generateRenderTexture(g);
+    const countKey = `${width}_${height}`;
+    if (!countBgTextures[countKey]?.valid) {
+        const g = new PIXI.Graphics()
+            .beginFill(0x064dd1)
+            .drawRoundedRect(0, 0, width, height, 4)
+            .endFill();
+        countBgTextures[countKey] = canvas.app.generateRenderTexture(g);
+    }
+    sprite.texture = countBgTextures[countKey];
 
     const text = new PIXI.Text("0", {
         fontFamily: "sans-serif",

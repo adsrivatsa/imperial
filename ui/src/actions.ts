@@ -251,8 +251,9 @@ export function chooseDice() {
  */
 export function clearChooseDice() {
     if (chooseDiceWindow && !chooseDiceWindow.destroyed) {
-        chooseDiceWindow.destroy();
+        chooseDiceWindow.destroy({ children: true });
     }
+    chooseDiceWindow = undefined;
     canvas.app.markDirty();
 }
 

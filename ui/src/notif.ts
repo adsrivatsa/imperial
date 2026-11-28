@@ -37,12 +37,17 @@ export function showDevCardUse(info: tsg.DevCardUseInfo) {
 
         // Animate blur
         const filter = new PIXI.filters.BlurFilter(16);
-        devCardSprite.filters = [filter];
+        const sprite = devCardSprite;
+        sprite.filters = [filter];
         const interval = setInterval(() => {
-            filter.blur -= 2;
-            if (devCardSprite && filter.blur <= 0) {
+            if (sprite.destroyed) {
                 window.clearInterval(interval);
-                devCardSprite.filters = [];
+                return;
+            }
+            filter.blur -= 2;
+            if (filter.blur <= 0) {
+                window.clearInterval(interval);
+                sprite.filters = [];
             }
             canvas.app.markDirty();
         }, 14);

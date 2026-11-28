@@ -208,8 +208,10 @@ export class TooltipHandler {
         public timeout: number = 300,
     ) {
         target.on("mouseover", () => {
+            this.hide();
             this.timer = window.setTimeout(() => {
                 this.timer = 0;
+                if (this.target.destroyed) return;
                 this.makeWindow();
                 canvas.app.stage.addChild(this.window!);
                 canvas.app.markDirty();
@@ -221,7 +223,7 @@ export class TooltipHandler {
         });
 
         target.on("removed", () => {
-            window.clearTimeout(this.timer);
+            this.hide();
         });
 
         return this;

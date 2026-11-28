@@ -27,9 +27,28 @@ export function assignTexture(
     s: StaticImageData,
     done?: () => void,
 ) {
+    let dummyTex: PIXI.RenderTexture | undefined;
+    let blurTex: PIXI.Texture | undefined;
+
+    const cleanupTempTextures = () => {
+        if (dummyTex) {
+            dummyTex.destroy(true);
+            dummyTex = undefined;
+        }
+        if (blurTex) {
+            blurTex.destroy(true);
+            blurTex = undefined;
+        }
+    };
+
     // Helper to set texture
     const setTexture = (tex: PIXI.Texture) => {
+        if (sprite.destroyed) {
+            cleanupTempTextures();
+            return;
+        }
         sprite.texture = tex;
+        cleanupTempTextures();
         canvas.app.markDirty();
         let node: PIXI.Container = sprite;
         while (node) {

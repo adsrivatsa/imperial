@@ -261,7 +261,14 @@ export async function renderTile(tile: UITile) {
         return;
     }
 
-    [curr?.sprite, curr?.numberSprite, curr?.highlightSprite].forEach((s) => {
+    if (curr?.sprite && !curr.sprite.destroyed) {
+        curr.sprite.destroy({
+            children: true,
+            texture: true,
+            baseTexture: true,
+        });
+    }
+    [curr?.numberSprite, curr?.highlightSprite].forEach((s) => {
         if (s && !s.destroyed) {
             s.destroy({ children: true });
         }
@@ -361,8 +368,10 @@ export function flashTile(num: number) {
             canvas.app.markDirty();
 
             setTimeout(() => {
-                t.sprite!.tint = 0xffffff;
-                canvas.app.markDirty();
+                if (t.sprite && !t.sprite.destroyed) {
+                    t.sprite.tint = 0xffffff;
+                    canvas.app.markDirty();
+                }
             }, 1000);
         }
     });

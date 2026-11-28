@@ -13,7 +13,7 @@ import { CardType, DevelopmentCardType } from "./entities";
 
 export let handWindow: HandWindow | undefined;
 
-const cardTextures: { [t in CardType]: PIXI.Texture } = {} as any;
+const cardTextures: { [key: string]: PIXI.Texture } = {};
 const currentCards: number[] = [];
 
 /** Development card confirmation */
@@ -44,16 +44,17 @@ export function getCardTexture(
     sprite.addChild(inner);
     sprite.sortableChildren = true;
 
-    // This is very hacky; the hand cards use a border of 12, so we
-    // cache the texture when this parameter is used. Further, we cache
-    // the the graphic as a texture with a lower resolution to improve
-    // the anti-aliasing.
-    const shouldCache = borderWidth === 12;
+    const cacheKey = `${t}_${borderWidth}`;
 
-    if (shouldCache && cardTextures[t]?.valid) {
-        inner.texture = cardTextures[t];
+    if (cardTextures[cacheKey]?.valid) {
+        inner.texture = cardTextures[cacheKey];
     } else {
         assets.assignTexture(inner, simg, () => {
+            if (inner.destroyed) return;
+            if (cardTextures[cacheKey]?.valid) {
+                inner.texture = cardTextures[cacheKey];
+                return;
+            }
             // Mask the card texture to remove corners
             const g = new PIXI.Graphics()
                 .lineStyle({ color: 0, width: borderWidth })
@@ -64,10 +65,8 @@ export function getCardTexture(
             // Generate texture from masked graphic
             inner.texture = canvas.app.generateRenderTexture(g);
 
-            // Cache texture if hand card
-            if (shouldCache) {
-                cardTextures[t] = inner.texture;
-            }
+            // Cache texture
+            cardTextures[cacheKey] = inner.texture;
         });
     }
 
@@ -590,7 +589,7 @@ function cardClick(cardType: number) {
     devConfirmationWindow.visible = true;
 
     if (devConfirmationSprite && !devConfirmationSprite.destroyed) {
-        devConfirmationSprite?.destroy();
+        devConfirmationSprite?.destroy({ children: true });
     }
     devConfirmationSprite = new PIXI.Sprite();
     getCardTexture(cardType + 100, devConfirmationSprite, 200, 4);

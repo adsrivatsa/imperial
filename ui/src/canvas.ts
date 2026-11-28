@@ -113,6 +113,9 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
             renderTexture: renderTexture,
             clear: true,
         });
+        if (!container.parent && !container.destroyed) {
+            container.destroy({ children: true });
+        }
         return renderTexture;
     };
 
@@ -134,7 +137,13 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
 
             // compose the scene and render dirty children
             app.renderer.render(app.stage);
-            dirtyChildren.forEach(app.renderRecursive);
+            dirtyChildren.forEach((d) => {
+                if (d.destroyed) {
+                    dirtyChildren.delete(d);
+                } else {
+                    app.renderRecursive(d);
+                }
+            });
         }
     }, PIXI.UPDATE_PRIORITY.LOW);
     app.ticker.start();

@@ -35,7 +35,7 @@ const G_X = 250;
  */
 export function initialize() {
     if (windowSprite && !windowSprite.destroyed) {
-        windowSprite.destroy();
+        windowSprite.destroy({ children: true });
     }
 
     const WIDTH = 250,
@@ -135,8 +135,6 @@ export function initialize() {
             undefined,
             "circle",
         );
-        const g = new PIXI.Graphics();
-        g.drawCircle(20, 20, 50);
 
         chatButton.setEnabled(true);
         chatButton.pivot.x = 40;
@@ -190,17 +188,18 @@ function renderMessages() {
                     continue;
                 }
 
-                const text = new PIXI.Text(measure.lines[j], newStyle);
-                text.tint = 0x666666;
-                text.x = 10;
-                text.y = windowHeight - 38 - cheight;
-                text.pivot.y = measure.lineHeight;
-                text.zIndex = 20;
-
                 cheight += measure.lineHeight;
                 if (cheight > windowHeight - 38) {
                     return;
                 }
+
+                const text = new PIXI.Text(measure.lines[j], newStyle);
+                text.tint = 0x666666;
+                text.x = 10;
+                text.y = windowHeight - 38 - (cheight - measure.lineHeight);
+                text.pivot.y = measure.lineHeight;
+                text.zIndex = 20;
+
                 windowSprite.addChild(text);
                 rendered = true;
             }
@@ -277,8 +276,10 @@ export function chatMessage(msg: Message) {
 
         const time = 2000 + Math.max(3000, msg.text.length * 20);
         setTimeout(() => {
-            popup.destroy({ children: true });
-            canvas.app.markDirty();
+            if (!popup.destroyed) {
+                popup.destroy({ children: true });
+                canvas.app.markDirty();
+            }
         }, time);
     }
 }

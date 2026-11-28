@@ -631,7 +631,17 @@ export function addPendingCardMoves(moves: CardMoveInfo[]) {
     }
 
     anim.requestTranslationAnimation(gainSprites, 6, (sprite) => {
-        sprite?.destroy({ children: true });
+        if (sprite) {
+            if (!sprite.destroyed) {
+                sprite.destroy({ children: true });
+            }
+        } else {
+            gainSprites.forEach((s) => {
+                if (s && !s.destroyed) {
+                    s.destroy({ children: true });
+                }
+            });
+        }
         canvas.app.markDirty();
     });
 }
@@ -692,7 +702,13 @@ let timerOverlays: PIXI.Container[] = [];
 export function renderTimers() {
     if (!lastKnownStates || !container || container.destroyed) return;
 
-    timerOverlays.forEach((s) => (s && !s.destroyed ? s.destroy() : undefined));
+    // Destroy with { children: true } so the child PIXI.Text is also destroyed.
+    // Text.destroy() frees its WebGL texture + backing canvas; without this the
+    // per-second timer text leaked a texture+canvas for every active player,
+    // growing to gigabytes over long games.
+    timerOverlays.forEach((s) =>
+        s && !s.destroyed ? s.destroy({ children: true }) : undefined,
+    );
     timerOverlays = [];
 
     for (const s of lastKnownStates) {
@@ -779,8 +795,16 @@ function renderBarbarian(gs: GameState) {
     anim.requestTranslationAnimation([barbarianSprite]);
 
     if (barbarianStrength && !barbarianStrength.destroyed) {
-        barbarianStrength?.destroy({ children: true });
-        barbarianKnights?.destroy({ children: true });
+        barbarianStrength?.destroy({
+            children: true,
+            texture: true,
+            baseTexture: true,
+        });
+        barbarianKnights?.destroy({
+            children: true,
+            texture: true,
+            baseTexture: true,
+        });
     }
 
     {
