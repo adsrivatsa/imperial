@@ -1,3 +1,20 @@
+export const ocean = (label?: string) => {
+    return (
+        <div className="flex flex-col items-center justify-center gap-3 py-12">
+            <div
+                role="status"
+                aria-label={label || "Loading"}
+                className="h-10 w-10 rounded-full border-4 border-[#1E529B]/20 border-t-[#E5612A] animate-spin"
+            />
+            {label ? (
+                <span className="text-sm font-semibold text-[#475D7A]">
+                    {label}
+                </span>
+            ) : null}
+        </div>
+    );
+};
+
 export const white = () => {
     return (
         <div className="m-auto -translate-y-20 w-40">

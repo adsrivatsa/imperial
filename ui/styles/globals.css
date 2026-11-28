@@ -7,12 +7,13 @@ body {
     padding: 0;
     margin: 0;
     font-family:
-        "Open Sans",
+        "DM Sans",
         ui-sans-serif,
         system-ui,
         sans-serif;
     height: 100vh;
     overflow: hidden;
+    color: #0f2342;
 }
 
 a {
@@ -31,19 +32,88 @@ a {
 /* Track */
 ::-webkit-scrollbar-track {
     border-radius: 100vh;
-    background: #777777;
+    background: rgba(15, 45, 92, 0.08);
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: #222222;
+    background: rgba(30, 82, 155, 0.35);
     border-radius: 100vh;
-    border: 0px solid #444444;
+    border: 0px solid transparent;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: #444444;
+    background: rgba(30, 82, 155, 0.55);
+}
+
+@keyframes wave-drift-slow {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-14px, 10px, 0) scale(1.025);
+    }
+}
+
+@keyframes wave-drift-mid {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(12px, -8px, 0) scale(1.02);
+    }
+}
+
+@keyframes wave-drift-deep {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-8px, -10px, 0) scale(1.018);
+    }
+}
+
+@keyframes island-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0px, 0);
+    }
+    50% {
+        transform: translate3d(0, -10px, 0);
+    }
+}
+
+.animate-wave-slow {
+    animation: wave-drift-slow 16s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-wave-mid {
+    animation: wave-drift-mid 13s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-wave-deep {
+    animation: wave-drift-deep 19s ease-in-out infinite;
+    will-change: transform;
+}
+
+.animate-island-float {
+    animation: island-float 6s ease-in-out infinite;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-wave-slow,
+    .animate-wave-mid,
+    .animate-wave-deep,
+    .animate-island-float {
+        animation: none !important;
+    }
 }
 
 @layer utilities {

@@ -17,9 +17,6 @@ export const createGame = async (
         return [undefined, ""];
     }
 
-    const serverIndex = Math.floor(Math.random() * servers.length);
-    const serverUrl = servers[serverIndex];
-
     const body: { [key: string]: string } = {
         mode: "base",
     };
@@ -37,6 +34,18 @@ export const createGame = async (
         body: JSON.stringify(body),
     };
 
-    const res = await fetch(`${serverUrl}/games`, options);
-    return [await res.json(), serverUrl];
+    const startIndex = Math.floor(Math.random() * servers.length);
+    for (let i = 0; i < servers.length; i++) {
+        const serverUrl = servers[(startIndex + i) % servers.length];
+        try {
+            const res = await fetch(`${serverUrl}/games`, options);
+            if (res.ok) {
+                return [await res.json(), serverUrl];
+            }
+        } catch {
+            // Try next available server
+        }
+    }
+
+    return [undefined, ""];
 };

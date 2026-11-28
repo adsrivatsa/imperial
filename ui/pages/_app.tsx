@@ -7,6 +7,7 @@ import Head from "next/head";
 import "../styles/globals.css";
 import * as gtag from "../utils/gtag";
 import dynamic from "next/dynamic";
+import WavyBackground from "../components/WavyBackground";
 
 const Consent = dynamic(() => import("../components/cookieConsent"), {
     ssr: false,
@@ -139,9 +140,9 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
             )}
 
             <SessionProvider session={session}>
-                <div className="h-screen w-full bg-[#1062B0]">
-                    <div className="absolute h-full w-full bg-[url('/assets/bg_overlay.png')] bg-cover opacity-100"></div>
-                    <div className="absolute h-full w-full">
+                <div className="relative h-screen w-full overflow-hidden bg-[#EEF4FA]">
+                    <WavyBackground animated palette="tiles" />
+                    <div className="relative z-10 h-full w-full">
                         <Component {...pageProps} />
                     </div>
                 </div>

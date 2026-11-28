@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import { FunctionComponent, useEffect } from "react";
 import Header from "../components/header";
-import { white as spinner } from "../components/spinner";
+import { ocean as oceanSpinner } from "../components/spinner";
 import { useAnonymousAuth } from "../hooks/auth";
 import { createGame } from "../utils/game";
 
@@ -11,7 +11,7 @@ const SinglePlayer: FunctionComponent = () => {
 
     const go = async () => {
         if (token) {
-            const [data, _] = await createGame(token!);
+            const [data] = await createGame(token);
             if (!data) {
                 return;
             } else if (data.error) {
@@ -27,14 +27,14 @@ const SinglePlayer: FunctionComponent = () => {
     }, [token]);
 
     return (
-        <>
+        <div className="relative flex flex-col h-screen w-full overflow-hidden">
             <Header />
-            <main>
-                <div className="text-white w-full h-screen flex">
-                    {spinner()}
+            <main className="relative z-10 flex-1 flex items-center justify-center px-4">
+                <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] px-10 py-4">
+                    {oceanSpinner("Setting up your match...")}
                 </div>
             </main>
-        </>
+        </div>
     );
 };
 
