@@ -31,6 +31,10 @@ function positionToMessage(pos: number) {
             return "You are 5th!";
         case 6:
             return "You are 6th!";
+        case 7:
+            return "You are 7th!";
+        case 8:
+            return "You are 8th!";
         default:
             return "Game Over";
     }
@@ -52,10 +56,14 @@ export function handleGameOver(msg: GameOverMessage) {
         EXTRA_HEIGHT + msg.Players.length * PLAYER_HEIGHT + PLAYER_HEIGHT - 15;
 
     gameOverWindow = windows.getWindowSprite(width, height);
+    if (height > canvas.getHeight() - 80) {
+        const scale = (canvas.getHeight() - 80) / height;
+        gameOverWindow.scale.set(scale);
+    }
     gameOverWindow.pivot.x = width / 2;
-    gameOverWindow.pivot.y = height / 4;
+    gameOverWindow.pivot.y = height / 2;
     gameOverWindow.x = canvas.getWidth() / 2;
-    gameOverWindow.y = canvas.getHeight() / 4;
+    gameOverWindow.y = canvas.getHeight() / 2;
     gameOverWindow.zIndex = 2500;
     canvas.app.stage.addChild(gameOverWindow);
     canvas.app.markDirty();

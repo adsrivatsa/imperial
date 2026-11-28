@@ -85,9 +85,14 @@ function intialize(commandHub: CommandHub) {
     // State window
     const WINDOW_HEIGHT = lastKnownStates!.length * 80 + 15;
 
-    players = new Array(6);
-    if ((lastKnownStates?.length || 4) > 4) {
-        WINDOW_SCALE = 1;
+    players = new Array(8);
+    const numPlayers = lastKnownStates?.length || 4;
+    if (numPlayers > 6) {
+        WINDOW_SCALE = 0.76;
+    } else if (numPlayers > 4) {
+        WINDOW_SCALE = 0.95;
+    } else {
+        WINDOW_SCALE = 1.08;
     }
 
     container = new PIXI.Container();
