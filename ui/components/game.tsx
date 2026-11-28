@@ -337,7 +337,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
 
     return (
         <>
-            <Header />
+            <Header socket={socket} />
             <div className="flex flex-col h-[90vh] py-5 xl:px-12 lg:px-4 px-2 xl:flex-row mx-auto overflow-auto">
                 <div className="md:flex md:flex-row xl:flex-none xl:basis-2/3">
                     <div className="basis-full bg-black bg-opacity-50 backdrop-blur rounded-xl text-center p-6 flex flex-col md:basis-1/2 xl:basis-2/3 overflow-auto">

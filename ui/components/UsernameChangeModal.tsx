@@ -5,6 +5,7 @@ import EditUser from "./EditUser";
 
 export const UsernameChangeModal = (
     socket?: MutableRefObject<ReconnectingWebSocket | null>,
+    onUsernameChanged?: (newUsername: string) => void,
 ) => {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -23,7 +24,7 @@ export const UsernameChangeModal = (
             <Transition appear show={isOpen} as={Fragment}>
                 <Dialog
                     as="div"
-                    className="fixed -top-[30%] left-0 right-0 z-10 overflow-y-auto"
+                    className="fixed inset-0 z-50 overflow-y-auto"
                     onClose={closeModal}
                 >
                     <div className="min-h-screen px-4 text-center">
@@ -36,7 +37,7 @@ export const UsernameChangeModal = (
                             leaveFrom="opacity-100"
                             leaveTo="opacity-0"
                         >
-                            <Dialog.Overlay className="fixed inset-0" />
+                            <Dialog.Overlay className="fixed inset-0 bg-black bg-opacity-40" />
                         </Transition.Child>
 
                         {/* This element is to trick the browser into centering the modal contents. */}
@@ -56,7 +57,13 @@ export const UsernameChangeModal = (
                             leaveTo="opacity-0 scale-95"
                         >
                             <div className="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
-                                <EditUser socket={socket} />
+                                <EditUser
+                                    socket={socket}
+                                    onSuccess={(newUsername) => {
+                                        onUsernameChanged?.(newUsername);
+                                        closeModal();
+                                    }}
+                                />
                             </div>
                         </Transition.Child>
                     </div>
