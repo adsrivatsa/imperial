@@ -236,8 +236,10 @@ export function chatMessage(msg: Message) {
     chatButton.setBgColor?.(msg.color);
     sound.play("soundChat");
 
+    const chatFill =
+        msg.color?.toLowerCase() === "#ffffff" ? "#4B5563" : msg.color;
     const style = new PIXI.TextStyle({
-        fill: msg.color,
+        fill: chatFill,
         fontSize: 15,
         wordWrap: true,
         wordWrapWidth: 300,

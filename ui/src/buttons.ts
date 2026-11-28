@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import type { StaticImageData } from "next/image";
 import * as canvas from "./canvas";
 import * as trade from "./trade";
 import * as ws from "./ws";
@@ -78,6 +79,89 @@ const buttonBgTextures: { [key: string]: PIXI.RenderTexture } = {};
 const buttonImgTextures: { [key: string]: PIXI.RenderTexture } = {};
 const countBgTextures: { [key: string]: PIXI.RenderTexture } = {};
 
+function getPieceAssetMap(
+    type: ButtonType,
+): { [color: string]: StaticImageData } | undefined {
+    switch (type) {
+        case ButtonType.Settlement:
+            return assets.house;
+        case ButtonType.City:
+            return assets.city;
+        case ButtonType.Road:
+            return assets.road;
+        case ButtonType.Wall:
+            return assets.wall;
+        default:
+            return undefined;
+    }
+}
+
+const CARD_BUTTON_TYPES = new Set<ButtonType>([
+    ButtonType.Settlement,
+    ButtonType.City,
+    ButtonType.Road,
+    ButtonType.Wall,
+    ButtonType.DevelopmentCard,
+    ButtonType.KnightBox,
+    ButtonType.KnightBuild,
+    ButtonType.KnightActivate,
+    ButtonType.KnightRobber,
+    ButtonType.KnightMove,
+    ButtonType.CityImprove,
+    ButtonType.CityImprovePaper,
+    ButtonType.CityImproveCloth,
+    ButtonType.CityImproveCoin,
+    ButtonType.EndTurn,
+]);
+
+const PIECE_CARD_TINTS: { [color: string]: number } = {
+    red: 0xfde8e8,
+    blue: 0xe6f0ff,
+    green: 0xe6faec,
+    yellow: 0xfefce0,
+    plum: 0xfae6fa,
+    cyan: 0xe0fafc,
+    white: 0xf1f5f9,
+    black: 0xe5e7eb,
+};
+
+function getPieceCardTexture(
+    colorKey: string,
+    mask: "circle" | "rounded-rect",
+): PIXI.RenderTexture {
+    const key = `__piece_card_${colorKey}_${mask}`;
+    if (buttonBgTextures[key]?.valid) {
+        return buttonBgTextures[key];
+    }
+    const size = 128;
+    const radius = 8; // 4px at 66px button size
+    const fillHex = PIECE_CARD_TINTS[colorKey] ?? 0xe5e7eb;
+    const g = new PIXI.Graphics();
+
+    // Soft outer drop shadow
+    g.beginFill(0x0f2342, 0.16);
+    if (mask === "circle") {
+        g.drawCircle(size / 2, size / 2 + 3, size / 2 - 4);
+    } else {
+        g.drawRoundedRect(3, 5, size - 6, size - 6, radius);
+    }
+    g.endFill();
+
+    // Soft player-tinted fill + crisp white 2px border (4px in 128px texture)
+    g.beginFill(fillHex);
+    g.lineStyle({ width: 4, color: 0xffffff, alignment: 1 });
+    if (mask === "circle") {
+        g.drawCircle(size / 2, size / 2, size / 2 - 4);
+    } else {
+        g.drawRoundedRect(2, 2, size - 4, size - 6, radius);
+    }
+    g.endFill();
+
+    const tex = canvas.app.generateRenderTexture(g);
+    buttonBgTextures[key] = tex;
+    return tex;
+}
+
 export type ButtonSprite = PIXI.Sprite & {
     setBgColor?: (color: string) => void;
     setEnabled: (enabled: boolean | undefined, tintOnly?: boolean) => void;
@@ -85,6 +169,7 @@ export type ButtonSprite = PIXI.Sprite & {
     reactDisable?: boolean;
     reEnableTimer?: number;
     tooltip?: windows.TooltipHandler;
+    useOpacityDisable?: boolean;
 };
 
 /** Invalidate cache */
@@ -148,7 +233,46 @@ export function getButtonSprite(
     };
 
     const simg = assets.buttons[type];
-    const h = height || (width / simg.width) * simg.height;
+    const pieceAssetMap = getPieceAssetMap(type);
+    const isCardButton = Boolean(bgColor) && CARD_BUTTON_TYPES.has(type);
+    const h =
+        height || (isCardButton ? width : (width / simg.width) * simg.height);
+
+    if (isCardButton && bgColor) {
+        const cText = hexToUrlString(bgColor);
+        const iconAsset = pieceAssetMap
+            ? pieceAssetMap[cText] || pieceAssetMap.red
+            : simg;
+        outer.useOpacityDisable = true;
+
+        const bg = new PIXI.Sprite(getPieceCardTexture(cText, mask));
+        bg.width = width;
+        bg.height = h;
+        outer.addChild(bg);
+
+        const image = new PIXI.Sprite();
+        image.anchor.set(0.5);
+        image.x = width / 2;
+        image.y = h / 2;
+        image.zIndex = 1;
+        outer.addChild(image);
+
+        assets.assignTexture(image, iconAsset, () => {
+            if (image.destroyed) return;
+            const maxW = width * 0.8;
+            const maxH = h * 0.8;
+            const scale = Math.min(
+                maxW / Math.max(1, image.texture.width),
+                maxH / Math.max(1, image.texture.height),
+            );
+            image.scale.set(scale);
+            canvas.app.markDirty();
+            done?.();
+        });
+
+        outer.setEnabled(outer.cursor === "pointer");
+        return outer;
+    }
 
     const drawShape = (g: PIXI.Graphics) => {
         switch (mask) {
@@ -810,7 +934,7 @@ export function render(commandHub: CommandHub) {
  * @returns
  */
 function setButtonEnabled(
-    sprite: PIXI.Sprite | undefined,
+    sprite: ButtonSprite | undefined,
     enabled: boolean,
     tintOnly = false,
 ) {
@@ -821,6 +945,13 @@ function setButtonEnabled(
     if (!tintOnly) {
         sprite.cursor = enabled ? "pointer" : "default";
     }
+
+    if (sprite.useOpacityDisable) {
+        sprite.alpha = enabled ? 1 : 0.45;
+        sprite.tint = 0xffffff;
+        return;
+    }
+
     sprite.tint = enabled ? 0xffffff : 0x666666;
 
     // Recursively set tint to all children
