@@ -3,6 +3,7 @@ import * as canvas from "./canvas";
 import * as windows from "./windows";
 import * as ws from "./ws";
 import * as buttons from "./buttons";
+import * as state from "./state";
 import { sound } from "@pixi/sound";
 
 type Message = { text: string; color: string };
@@ -140,7 +141,10 @@ export function initialize() {
         chatButton.pivot.x = 40;
         chatButton.pivot.y = 20;
         chatButton.x = canvas.getWidth() - 20;
-        chatButton.y = canvas.getHeight() - 285;
+        chatButton.y =
+            (state.lastKnownStates?.length || 0) > 6
+                ? canvas.getHeight() - 232
+                : canvas.getHeight() - 285;
         chatButton.zIndex = 1000;
         chatButton.onClick(() => setVisible(true));
         canvas.app.stage.addChild(chatButton);

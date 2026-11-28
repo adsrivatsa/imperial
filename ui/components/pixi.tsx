@@ -1,4 +1,4 @@
-import { FunctionComponent, useCallback, useEffect, useRef } from "react";
+import { FunctionComponent, useEffect, useRef } from "react";
 import * as canvas from "../src/canvas";
 import { isBrowser } from "../utils";
 import { useSocket } from "../hooks/socket";
@@ -10,7 +10,7 @@ const Pixi: FunctionComponent<{ gameId: string; order: number }> = ({
     order,
 }) => {
     const [gameServer, gameExists] = useGameServer(gameId);
-    const allowRenderRef = useRef(true);
+    const containerRef = useRef<HTMLDivElement | null>(null);
     const { setInit } = useSocket(
         gameId,
         false,
@@ -21,29 +21,30 @@ const Pixi: FunctionComponent<{ gameId: string; order: number }> = ({
         gameServer,
     );
 
-    const divRef = useCallback((node: any) => {
-        if (isBrowser && node !== null && allowRenderRef.current) {
-            setInit(false);
-            allowRenderRef.current = false;
-
-            canvas.cleanup(() => {
-                canvas.initialize(node, () => {
-                    setInit(true);
-                    allowRenderRef.current = true;
-                });
-            });
-        }
-    }, [setInit]);
-
     useEffect(() => {
+        const node = containerRef.current;
+        if (!isBrowser || !node) return;
+        let cancelled = false;
+        setInit(false);
+
+        canvas.cleanup(() => {
+            if (cancelled) return;
+            canvas.initialize(node, () => {
+                if (!cancelled) {
+                    setInit(true);
+                }
+            });
+        });
+
         return () => {
+            cancelled = true;
             canvas.cleanup();
         };
-    }, []);
+    }, [setInit]);
 
     return (
         <div
-            ref={divRef}
+            ref={containerRef}
             className="relative m-auto pixi flex content-center justify-center"
         />
     );
