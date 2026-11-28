@@ -1,8 +1,8 @@
-import { FunctionComponent, useCallback } from "react";
+import { FunctionComponent, useCallback, useEffect, useRef } from "react";
 import * as canvas from "../src/canvas";
 import { isBrowser } from "../utils";
 import { useSocket } from "../hooks/socket";
-import { MSG_LOCATION_TYPE, SOCKET_STATE } from "../src/sock";
+import { MSG_LOCATION_TYPE } from "../src/sock";
 import { useGameServer } from "../hooks/gameServer";
 
 const Pixi: FunctionComponent<{ gameId: string; order: number }> = ({
@@ -10,8 +10,8 @@ const Pixi: FunctionComponent<{ gameId: string; order: number }> = ({
     order,
 }) => {
     const [gameServer, gameExists] = useGameServer(gameId);
-    let allowRender = true;
-    const { socketState, setInit } = useSocket(
+    const allowRenderRef = useRef(true);
+    const { setInit } = useSocket(
         gameId,
         false,
         MSG_LOCATION_TYPE.GAME,
@@ -22,20 +22,24 @@ const Pixi: FunctionComponent<{ gameId: string; order: number }> = ({
     );
 
     const divRef = useCallback((node: any) => {
-        if (isBrowser && node !== null && allowRender) {
+        if (isBrowser && node !== null && allowRenderRef.current) {
             setInit(false);
-            allowRender = false;
+            allowRenderRef.current = false;
 
             canvas.cleanup(() => {
                 canvas.initialize(node, () => {
                     setInit(true);
-                    allowRender = true;
+                    allowRenderRef.current = true;
                 });
             });
         }
-    }, []);
+    }, [setInit]);
 
-    if (socketState == SOCKET_STATE.ERROR) return <div />;
+    useEffect(() => {
+        return () => {
+            canvas.cleanup();
+        };
+    }, []);
 
     return (
         <div

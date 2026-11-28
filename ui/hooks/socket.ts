@@ -32,6 +32,8 @@ function initialize(
     setSocketState: Dispatch<SetStateAction<SOCKET_STATE>>,
     order: number | undefined,
 ) {
+    ws.binaryType = "arraybuffer";
+
     ws.addEventListener("message", (e) => handleEvent(e, dispatch, ws));
 
     ws.addEventListener("open", () => {
@@ -44,7 +46,10 @@ function initialize(
     });
 
     ws.addEventListener("error", (e) => {
-        setSocketState(SOCKET_STATE.ERROR);
+        // ReconnectingWebSocket will automatically reconnect; do not set
+        // SOCKET_STATE.ERROR on transient network drops, which would unmount
+        // the canvas or replace the lobby with a 404 screen.
+        console.warn("WebSocket error (reconnecting):", e);
     });
 
     initializeForGame(ws, order!);
@@ -70,9 +75,13 @@ function handleEvent(
     ws: ReconnectingWebSocket,
 ) {
     try {
-        event.data.arrayBuffer().then((buf: ArrayBuffer) => {
-            handleResponse(decode(buf) as WsResponse, dispatch, ws);
-        });
+        if (event.data instanceof ArrayBuffer) {
+            handleResponse(decode(event.data) as WsResponse, dispatch, ws);
+        } else if (event.data instanceof Blob) {
+            event.data.arrayBuffer().then((buf: ArrayBuffer) => {
+                handleResponse(decode(buf) as WsResponse, dispatch, ws);
+            });
+        }
     } catch (err) {
         console.error(err);
     }
@@ -142,19 +151,23 @@ export const useSocket = (
                     )}/socket?id=${gameId}&token=${token}`,
                     [],
                     {
-                        connectionTimeout: 3000,
-                        maxRetries: 20,
-                        minReconnectionDelay: 100,
-                        maxReconnectionDelay: 2000,
+                        connectionTimeout: 10000,
+                        maxRetries: Infinity,
+                        minReconnectionDelay: 250,
+                        maxReconnectionDelay: 5000,
                     },
                 );
                 initialize(ws, location, dispatch, setSocketState, order);
 
                 socket.current = ws;
-                window.addEventListener("beforeunload", () => {
+                const onBeforeUnload = () => {
                     disconnect(socket);
-                });
-                return () => disconnect(socket);
+                };
+                window.addEventListener("beforeunload", onBeforeUnload);
+                return () => {
+                    window.removeEventListener("beforeunload", onBeforeUnload);
+                    disconnect(socket);
+                };
             }
         }
     }, [
