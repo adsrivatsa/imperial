@@ -4,12 +4,12 @@ import {
     XCircleIcon,
 } from "@heroicons/react/24/solid";
 import {
-    Dispatch,
     FunctionComponent,
+    KeyboardEvent,
     MutableRefObject,
-    RefObject,
-    SetStateAction,
+    useEffect,
     useRef,
+    useState,
 } from "react";
 import ReconnectingWebSocket from "reconnecting-websocket";
 import { useAnonymousAuth } from "../hooks/auth";
@@ -23,165 +23,168 @@ import { getIdFromToken, getUsernameFromToken } from "../utils";
 import { getServers } from "../utils/game";
 import { classNames } from "../utils/styles";
 
-function editUsername(
-    usernameRef: RefObject<HTMLParagraphElement>,
-    usernameInputRef: RefObject<HTMLInputElement>,
-    editRef: RefObject<HTMLButtonElement>,
-    checkRef: RefObject<HTMLButtonElement>,
-    cancelRef: RefObject<HTMLButtonElement>,
-): void {
-    usernameRef.current!.style.display = "none";
-    editRef.current!.style.display = "none";
-    checkRef.current!.style.display = "inline-block";
-    cancelRef.current!.style.display = "inline-block";
-    usernameInputRef.current!.style.display = "inline-block";
-    usernameInputRef.current!.value = usernameRef.current!.innerText;
-    usernameInputRef.current!.focus();
-}
+const EditUser: FunctionComponent<{
+    socket?: MutableRefObject<ReconnectingWebSocket | null>;
+    onSuccess?: (newUsername: string) => void;
+}> = ({ socket, onSuccess }) => {
+    const usernameInputRef = useRef<HTMLInputElement>(null);
+    const [token, setToken] = useAnonymousAuth();
+    const [editing, setEditing] = useState(false);
+    const [draft, setDraft] = useState("");
+    const [error, setError] = useState<string | null>(null);
+    const [submitting, setSubmitting] = useState(false);
 
-async function confirmUsername(
-    usernameRef: RefObject<HTMLParagraphElement>,
-    usernameInputRef: RefObject<HTMLInputElement>,
-    editRef: RefObject<HTMLButtonElement>,
-    checkRef: RefObject<HTMLButtonElement>,
-    cancelRef: RefObject<HTMLButtonElement>,
-    update: boolean = false,
-    setToken: Dispatch<SetStateAction<string | null>>,
-    socket: MutableRefObject<ReconnectingWebSocket | null> | undefined,
-    token: string | null,
-) {
-    usernameRef.current!.style.display = "inline-block";
-    editRef.current!.style.display = "inline-block";
-    checkRef.current!.style.display = "none";
-    cancelRef.current!.style.display = "none";
-    usernameInputRef.current!.style.display = "none";
+    const currentToken = token || localStorage.getItem("auth");
+    const currentUsername = getUsernameFromToken(currentToken) || "";
 
-    if (update) {
-        const options = {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                id: getIdFromToken(token),
-                username: usernameInputRef.current!.value,
-            }),
-        };
+    useEffect(() => {
+        if (editing) {
+            usernameInputRef.current?.focus();
+            usernameInputRef.current?.select();
+        }
+    }, [editing]);
 
-        const servers = await getServers();
+    const startEditing = () => {
+        setError(null);
+        setDraft(currentUsername);
+        setEditing(true);
+    };
 
-        if (!servers.length) {
-            alert("Could not find any servers");
+    const cancelEditing = () => {
+        setError(null);
+        setEditing(false);
+    };
+
+    const submitUsername = async () => {
+        const trimmed = draft.trim();
+        if (trimmed.length < 3 || trimmed.length >= 20 || !/^[a-zA-Z0-9]+$/.test(trimmed)) {
+            setError("Username must be 3–19 letters or numbers (no spaces).");
+            return;
+        }
+        if (trimmed === currentUsername) {
+            setEditing(false);
+            setError(null);
             return;
         }
 
-        const res = await fetch(`${servers[0]}/anon`, options);
-        const data = await res.json();
+        setSubmitting(true);
+        setError(null);
 
-        if (data.error) {
-            console.error(data.error);
-        } else {
+        try {
+            const activeToken = token || localStorage.getItem("auth");
+            const servers = await getServers();
+
+            if (!servers.length) {
+                setError("Could not find any servers.");
+                return;
+            }
+
+            const res = await fetch(`${servers[0]}/anon`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    id: getIdFromToken(activeToken),
+                    username: trimmed,
+                }),
+            });
+            const data = await res.json();
+
+            if (!res.ok || data.error) {
+                setError(
+                    data.error === "Error updating username"
+                        ? "That username is already taken or could not be updated."
+                        : data.error || "Failed to update username.",
+                );
+                return;
+            }
+
             localStorage.setItem("auth", data.token);
             setToken(data.token);
+            const updatedUsername = getUsernameFromToken(data.token) || trimmed;
+
             if (socket && socket.current != null) {
                 const msg: WsMessage = {
                     l: MSG_LOCATION_TYPE.LOBBY,
                     t: MSG_TYPE.UPDATE_USERNAME,
-                    username: getUsernameFromToken(data.token)!,
+                    username: updatedUsername,
                 };
                 sendMessage(socket.current, msg);
             }
-        }
-    }
-}
 
-const EditUser: FunctionComponent<{
-    socket?: MutableRefObject<ReconnectingWebSocket | null>;
-}> = ({ socket }) => {
-    const usernameRef = useRef<HTMLParagraphElement>(null);
-    const usernameInputRef = useRef<HTMLInputElement>(null);
-    const editRef = useRef<HTMLButtonElement>(null);
-    const checkRef = useRef<HTMLButtonElement>(null);
-    const cancelRef = useRef<HTMLButtonElement>(null);
-    const [token, setToken] = useAnonymousAuth();
+            setEditing(false);
+            onSuccess?.(updatedUsername);
+        } catch (err) {
+            console.error(err);
+            setError("Network error while updating username.");
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter" && !submitting) {
+            submitUsername();
+        } else if (e.key === "Escape") {
+            cancelEditing();
+        }
+    };
 
     return (
-        <>
-            <span className="align-middle inline-block mr-2">
-                <p
-                    ref={usernameRef}
-                    className={classNames("text-xl font-medium")}
-                >
-                    {getUsernameFromToken(localStorage.getItem("auth"))}
-                </p>
-            </span>
-            <input
-                ref={usernameInputRef}
-                className="bg-white text-black outline-black outline-2 font-medium w-3/4 h-7 px-2 text-xl -ml-4 align-middle rounded-lg hidden"
-            />
-
-            <div className="align-middle inline-block float-right">
-                <button
-                    ref={editRef}
-                    onClick={() =>
-                        editUsername(
-                            usernameRef,
-                            usernameInputRef,
-                            editRef,
-                            checkRef,
-                            cancelRef,
-                        )
-                    }
-                >
-                    <PencilSquareIcon className="w-6 h-6" />
-                </button>
+        <div className="text-black">
+            <div className="flex items-center justify-between gap-2">
+                {!editing ? (
+                    <>
+                        <p className={classNames("text-xl font-medium truncate")}>
+                            {currentUsername}
+                        </p>
+                        <button
+                            type="button"
+                            aria-label="Edit username"
+                            onClick={startEditing}
+                            className="text-gray-700 hover:text-black"
+                        >
+                            <PencilSquareIcon className="w-6 h-6" />
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <input
+                            ref={usernameInputRef}
+                            value={draft}
+                            disabled={submitting}
+                            onChange={(e) => setDraft(e.target.value)}
+                            onKeyDown={handleKeyDown}
+                            className="bg-white text-black border border-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium flex-1 h-8 px-2 text-lg rounded-lg"
+                        />
+                        <div className="flex items-center gap-1">
+                            <button
+                                type="button"
+                                aria-label="Save username"
+                                disabled={submitting}
+                                onClick={submitUsername}
+                                className="text-green-600 hover:text-green-800 disabled:opacity-50"
+                            >
+                                <CheckCircleIcon className="w-6 h-6" />
+                            </button>
+                            <button
+                                type="button"
+                                aria-label="Cancel editing"
+                                disabled={submitting}
+                                onClick={cancelEditing}
+                                className="text-red-600 hover:text-red-800 disabled:opacity-50"
+                            >
+                                <XCircleIcon className="w-6 h-6" />
+                            </button>
+                        </div>
+                    </>
+                )}
             </div>
-
-            <div className="float-right inline-block">
-                <div className="align-middle inline-block mr-1">
-                    <button
-                        ref={checkRef}
-                        className="hidden"
-                        onClick={() =>
-                            confirmUsername(
-                                usernameRef,
-                                usernameInputRef,
-                                editRef,
-                                checkRef,
-                                cancelRef,
-                                true,
-                                setToken,
-                                socket,
-                                token,
-                            )
-                        }
-                    >
-                        <CheckCircleIcon className="w-6 h-6" />
-                    </button>
-                </div>
-                <div className="align-middle inline-block">
-                    <button
-                        ref={cancelRef}
-                        className="hidden"
-                        onClick={() =>
-                            confirmUsername(
-                                usernameRef,
-                                usernameInputRef,
-                                editRef,
-                                checkRef,
-                                cancelRef,
-                                false,
-                                setToken,
-                                socket,
-                                token,
-                            )
-                        }
-                    >
-                        <XCircleIcon className="w-6 h-6" />
-                    </button>
-                </div>
-            </div>
-        </>
+            {error && (
+                <p className="mt-2 text-sm text-red-600">{error}</p>
+            )}
+        </div>
     );
 };
 
