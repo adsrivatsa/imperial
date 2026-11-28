@@ -135,8 +135,8 @@ type (
 )
 
 func GetColor(order uint16) string {
-	colors := [6]string{"#ff0000", "#00ff00", "#0000ff", "#ffff00", "#fc41ec", "#26eded"}
-	if order >= 6 {
+	colors := [8]string{"#ff0000", "#00ff00", "#0000ff", "#ffff00", "#fc41ec", "#26eded", "#ffffff", "#000000"}
+	if int(order) >= len(colors) {
 		return "#ff0000"
 	}
 	return colors[order]
