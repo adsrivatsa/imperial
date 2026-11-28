@@ -5,6 +5,10 @@ on:
     branches: [master]
   workflow_dispatch:
 
+concurrency:
+  group: deploy-master
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -32,7 +36,10 @@ jobs:
         working-directory: ui
 
       - name: Build frontend
-        run: npm run build
+        run: |
+          npm run build
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
         working-directory: ui
 
       - name: Setup SSH
@@ -51,15 +58,30 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
-          # Create deploy directory on VM
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no ${SSH_USER}@${SSH_HOST} "mkdir -p ${DEPLOY_PATH} ${DEPLOY_PATH}/ui"
+          SSH_CMD="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no"
 
-          # Copy backend binary
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no imperials ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/
+          # Ensure target directories exist
+          $SSH_CMD ${SSH_USER}@${SSH_HOST} "mkdir -p ${DEPLOY_PATH}/ui/standalone"
 
-          # Copy frontend build output and package files
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -r ui/.next ui/public ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/ui/
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no ui/package.json ui/package-lock.json ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/ui/
+          # Upload backend binary atomically (avoids ETXTBSY while running)
+          rsync -az -e "$SSH_CMD" imperials ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/imperials.new
 
-          # Install prod deps and restart PM2 on VM
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no ${SSH_USER}@${SSH_HOST} "cd ${DEPLOY_PATH}/ui && npm ci --omit=dev && cd ${DEPLOY_PATH} && (pm2 restart backend 2>/dev/null || pm2 start ./imperials --name backend) && cd ui && (pm2 restart frontend 2>/dev/null || pm2 start 'npm start' --name frontend) && pm2 save"
+          # Sync Next.js standalone bundle (includes minimal node_modules, static, and public)
+          rsync -az --delete --exclude='.env.local' -e "$SSH_CMD" ui/.next/standalone/ ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/ui/standalone/
+
+          # Swap binary, link .env.local, and restart PM2 processes
+          $SSH_CMD ${SSH_USER}@${SSH_HOST} "
+            set -e
+            cd ${DEPLOY_PATH}
+            mv -f imperials.new imperials
+            ln -sf ${DEPLOY_PATH}/ui/.env.local ${DEPLOY_PATH}/ui/standalone/.env.local
+
+            pm2 delete backend 2>/dev/null || true
+            pm2 start ./imperials --name backend
+
+            pm2 delete frontend 2>/dev/null || true
+            cd ${DEPLOY_PATH}/ui/standalone
+            PORT=3000 HOSTNAME=0.0.0.0 pm2 start server.js --name frontend
+
+            pm2 save
+          "
