@@ -17,13 +17,13 @@ const (
 	writeWait = 10 * time.Second
 
 	// Time allowed to read the next pong message from the peer.
-	pongWait = 20 * time.Second
+	pongWait = 60 * time.Second
 
 	// Send pings to peer with this period. Must be less than pongWait.
-	pingPeriod = (pongWait * 9) / 10
+	pingPeriod = 25 * time.Second
 
 	// Maximum message size allowed from peer.
-	maxMessageSize = 512
+	maxMessageSize = 4096
 )
 
 var (
@@ -169,17 +169,24 @@ func RejectWs(w http.ResponseWriter, r *http.Request, status int, data string) {
 }
 
 func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
-	hub.Mutex.Lock()
-	defer hub.Mutex.Unlock()
-
-	if hub.terminating {
-		return
-	}
-
 	var id, username string
 	err1 := mapstructure.Decode(r.Context().Value(ContextKey("username")), &username)
 	err2 := mapstructure.Decode(r.Context().Value(ContextKey("id")), &id)
 	if err1 != nil || err2 != nil || username == "" || id == "" {
+		return
+	}
+
+	userDetails, err := hub.Game.Store.ReadUser(id)
+	if err != nil {
+		log.Println("error finidng user for client: ", err)
+		w.WriteHeader(500)
+		return
+	}
+
+	hub.Mutex.Lock()
+	defer hub.Mutex.Unlock()
+
+	if hub.terminating {
 		return
 	}
 
@@ -194,13 +201,6 @@ func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
 			playerNumber >= 6 ||
 			playerNumber >= hub.Game.Settings.MaxPlayers) {
 		RejectWs(w, r, 403, "E746: Game is full")
-		return
-	}
-
-	userDetails, err := hub.Game.Store.ReadUser(id)
-	if err != nil {
-		log.Println("error finidng user for client: ", err)
-		w.WriteHeader(500)
 		return
 	}
 
