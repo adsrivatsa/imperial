@@ -288,7 +288,7 @@ const GameList: FunctionComponent = () => {
                             Lobby
                         </h1>
                         {data && (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-white text-xs font-bold text-[#475D7A] shadow-sm">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-white text-xs font-bold text-[#475D7A] shadow-sm">
                                 <span className="h-2 w-2 rounded-full bg-[#2F8F4E]" />
                                 {openGames.length} open
                             </span>
@@ -299,7 +299,7 @@ const GameList: FunctionComponent = () => {
                         <button
                             type="button"
                             onClick={handleRefresh}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/85 hover:bg-white backdrop-blur-md border border-white text-sm font-semibold text-[#0F2342] shadow-sm transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white backdrop-blur-md border border-white text-sm font-semibold text-[#0F2342] shadow-sm transition-colors"
                             title="Refresh rooms"
                         >
                             <ArrowPathIcon
@@ -326,7 +326,7 @@ const GameList: FunctionComponent = () => {
                 {/* Main Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0">
                     {/* Room List Card */}
-                    <div className="lg:col-span-9 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <div className="lg:col-span-9 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <Tab.Group>
                             <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-[#0F2342]/5 flex items-center justify-between gap-4">
                                 <Tab.List className="inline-flex p-1 rounded-xl bg-[#EEF4FA] gap-1">
@@ -398,7 +398,7 @@ const GameList: FunctionComponent = () => {
 
                     {/* Right Sidebar */}
                     <div className="lg:col-span-3 flex flex-col gap-4 min-h-0">
-                        <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] p-5 space-y-3">
+                        <div className="rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] p-5 space-y-3">
                             <h2 className="font-display font-bold text-lg text-[#0F2342]">
                                 Quick start
                             </h2>

@@ -262,7 +262,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
             <div className="relative flex flex-col h-screen w-full overflow-hidden">
                 <Header />
                 <div className="flex-1 flex items-center justify-center">
-                    <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] px-10 py-4">
+                    <div className="rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] px-10 py-4">
                         {oceanSpinner("Joining room...")}
                     </div>
                 </div>
@@ -372,7 +372,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                     <div className="flex items-center gap-3">
                         <Link
                             href="/lobby"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/85 hover:bg-white backdrop-blur-md border border-white text-sm font-semibold text-[#0F2342] shadow-sm transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white backdrop-blur-md border border-white text-sm font-semibold text-[#0F2342] shadow-sm transition-colors"
                         >
                             <ArrowLeftIcon className="h-4 w-4 text-[#1E529B]" />
                             Lobby
@@ -380,7 +380,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                         <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#0F2342] tracking-tight">
                             Game Room
                         </h1>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-white text-xs font-bold text-[#475D7A] shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-white text-xs font-bold text-[#475D7A] shadow-sm">
                             {lobbyState.players.length}/
                             {lobbyState.settings.MaxPlayers} players
                         </span>
@@ -393,7 +393,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                             "inline-flex items-center gap-2 px-4 py-2 rounded-xl backdrop-blur-md border text-sm font-semibold shadow-sm transition-all",
                             copied
                                 ? "bg-[#EEF6E4] border-[#97CC4E] text-[#26733F]"
-                                : "bg-white/85 hover:bg-white border-white text-[#0F2342]",
+                                : "bg-white/90 hover:bg-white border-white text-[#0F2342]",
                         )}
                     >
                         {copied ? (
@@ -413,7 +413,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                 {/* 3-Column Workspace */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
                     {/* Column 1: Game Settings */}
-                    <section className="lg:col-span-5 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-5 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="px-5 pt-4 pb-3 border-b border-[#0F2342]/5 flex items-center justify-between">
                             <h2 className="font-display font-bold text-lg text-[#0F2342]">
                                 Game Settings
@@ -682,7 +682,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                     </section>
 
                     {/* Column 2: Players */}
-                    <section className="lg:col-span-4 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-4 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="px-5 pt-4 pb-3 border-b border-[#0F2342]/5 flex items-center justify-between gap-2">
                             <h2 className="font-display font-bold text-lg text-[#0F2342]">
                                 Players
@@ -712,7 +712,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                     </section>
 
                     {/* Column 3: Chat */}
-                    <section className="lg:col-span-3 flex flex-col min-h-[260px] lg:min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-3 flex flex-col min-h-[260px] lg:min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="px-5 pt-4 pb-3 border-b border-[#0F2342]/5">
                             <h2 className="font-display font-bold text-lg text-[#0F2342]">
                                 Chat

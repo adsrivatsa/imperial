@@ -571,7 +571,7 @@ const MapsPage: NextPage = () => {
                 {/* Main Workspace */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0">
                     {/* Left: Hex Board Canvas */}
-                    <section className="lg:col-span-7 xl:col-span-8 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-7 xl:col-span-8 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         {/* Grid Size Toolbar */}
                         <div className="px-5 py-3 border-b border-[#0F2342]/5 flex flex-wrap items-center justify-between gap-3 bg-[#F7FAFE]/80">
                             <div className="flex items-center gap-2">
@@ -747,7 +747,7 @@ const MapsPage: NextPage = () => {
                     </section>
 
                     {/* Right: Inspector Panel */}
-                    <aside className="lg:col-span-5 xl:col-span-4 flex flex-col min-h-0 rounded-3xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <aside className="lg:col-span-5 xl:col-span-4 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="p-5 border-b border-[#0F2342]/5 space-y-3.5">
                             {/* Load existing map */}
                             <div>
