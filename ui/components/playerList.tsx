@@ -63,7 +63,7 @@ const PlayerList: FunctionComponent<{
                         className={classNames(
                             "flex items-center gap-3 px-3.5 py-3 rounded-2xl border transition-colors",
                             player.Ready
-                                ? "bg-[#EEF6E4]/85 border-[#97CC4E]/60"
+                                ? "bg-[#EEF6E4]/90 border-[#97CC4E]/60"
                                 : "bg-[#F7FAFE] border-[#0F2342]/10",
                             isSelf ? "ring-2 ring-[#1E529B]/25" : "",
                         )}

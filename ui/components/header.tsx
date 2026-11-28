@@ -114,7 +114,7 @@ const Header: FunctionComponent<{
     return (
         <Popover as="header" className="relative z-30 w-full px-4 pt-3 sm:pt-4">
             <div className="max-w-6xl mx-auto">
-                <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-2xl bg-white/85 backdrop-blur-md border border-white/90 shadow-[0_8px_30px_rgba(15,45,92,0.08)]">
+                <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-2xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_8px_30px_rgba(15,45,92,0.08)]">
                     {/* Brand */}
                     <Link
                         href="/"
