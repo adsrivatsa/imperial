@@ -3,7 +3,7 @@ package server
 import (
 	"imperials/entities"
 	"imperials/game"
-	"imperials/mango"
+	"imperials/pgstore"
 	"imperials/maps"
 	"log"
 	"sync"
@@ -51,7 +51,7 @@ func (s *Server) NewWsHub(id string) *WsHub {
 		Game: game.Game{
 			ID:          id,
 			Initialized: false,
-			Store:       &mango.MangoStore{},
+			Store:       &pgstore.PostgresStore{},
 			Settings: entities.GameSettings{
 				Mode:          entities.Base,
 				MapName:       "Base",

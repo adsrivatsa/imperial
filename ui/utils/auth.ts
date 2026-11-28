@@ -1,6 +1,6 @@
 import { JWT, JWTDecodeParams, JWTEncodeParams } from "next-auth/jwt";
 import * as jose from "jose";
-import { serversList } from "./mango";
+import { serversList } from "./db";
 
 export const encode = async (params: JWTEncodeParams): Promise<string> => {
     const jwt = await new jose.SignJWT(params.token!)

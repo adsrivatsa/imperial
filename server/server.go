@@ -3,7 +3,7 @@ package server
 import (
 	"encoding/json"
 	"fmt"
-	"imperials/mango"
+	"imperials/pgstore"
 	"log"
 	"net/http"
 	"os"
@@ -44,7 +44,7 @@ type (
 
 func NewServer() *Server {
 	server := &Server{}
-	server.registry = &mango.MangoRegistry{}
+	server.registry = &pgstore.PostgresRegistry{}
 	server.registry.Init()
 	return server
 }

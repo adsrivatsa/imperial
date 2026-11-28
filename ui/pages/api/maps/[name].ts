@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getMap } from "../../../utils/mango";
+import { getMap } from "../../../utils/db";
 
 type Data = {
     map?: any;

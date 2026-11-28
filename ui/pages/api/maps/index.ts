@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import { getUserIdFromEmail, mapsList, setMap } from "../../../utils/mango";
+import { getUserIdFromEmail, mapsList, setMap } from "../../../utils/db";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "../auth/[...nextauth]";
 

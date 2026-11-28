@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
-import { gamesList } from "../../../utils/mango";
+import { gamesList } from "../../../utils/db";
 
 type Data = {
     games: any;
