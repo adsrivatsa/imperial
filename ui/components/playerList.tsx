@@ -1,13 +1,9 @@
 import { FunctionComponent, MutableRefObject } from "react";
 import { LobbyState } from "../src/lobby";
 import { hexToUrlString } from "../utils";
-import { classNames } from "../utils/styles";
+import { classNames, playerColors } from "../utils/styles";
 import ReconnectingWebSocket from "reconnecting-websocket";
-import {
-    CheckCircleIcon,
-    PencilSquareIcon,
-    XMarkIcon,
-} from "@heroicons/react/24/solid";
+import { PencilSquareIcon, XCircleIcon } from "@heroicons/react/24/solid";
 import { UsernameChangeModal } from "./UsernameChangeModal";
 import {
     MSG_LOCATION_TYPE,
@@ -17,16 +13,28 @@ import {
 } from "../src/sock";
 import botImage from "../public/assets/bot.png";
 
-const AVATAR_BG: Record<string, string> = {
-    red: "bg-[#E5612A] text-white",
-    green: "bg-[#2F8F4E] text-white",
-    yellow: "bg-[#F6C748] text-[#0F2342]",
-    blue: "bg-[#1E529B] text-white",
-    plum: "bg-[#C026D3] text-white",
-    cyan: "bg-[#06B6D4] text-white",
-    orange: "bg-[#F6943F] text-white",
-    brown: "bg-[#9A5B25] text-white",
-    purple: "bg-[#7C3AED] text-white",
+const playerRowClass = (self: boolean, ready: boolean) => {
+    let base =
+        "relative mb-4 rounded-md shadow-sm flex hover:border-gray-400 " +
+        "focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-white text-white px-6 py-5";
+
+    if (self) {
+        base += " font-bold";
+        if (ready) {
+            base += " bg-gradient-to-r from-green-600 to-green-700";
+        } else {
+            base += " bg-gradient-to-r from-red-600 to-red-700";
+        }
+        return base;
+    }
+
+    if (ready) {
+        base += " bg-gradient-to-r from-green-800 to-green-900";
+    } else {
+        base += " bg-gradient-to-r from-red-800 to-red-900";
+    }
+
+    return base;
 };
 
 const PlayerList: FunctionComponent<{
@@ -47,112 +55,59 @@ const PlayerList: FunctionComponent<{
     };
 
     return (
-        <div className="space-y-2.5">
+        <div className="grid">
             {usernameModal.component}
 
-            {lobbyState.players.map((player) => {
-                const isSelf = player.Order === lobbyState.order;
-                const isBot = player.Username.endsWith("*");
-                const colorKey = hexToUrlString(player.Color);
-                const avatarStyle =
-                    AVATAR_BG[colorKey] || "bg-[#1E529B] text-white";
-                const initial = (player.Username || "?")
-                    .charAt(0)
-                    .toUpperCase();
-
-                return (
+            {lobbyState.players.map((player) => (
+                <div
+                    key={player.Order}
+                    className={playerRowClass(
+                        player.Order === lobbyState.order,
+                        player.Ready,
+                    )}
+                >
                     <div
-                        key={player.Order}
                         className={classNames(
-                            "flex items-center gap-3 px-3.5 py-3 rounded-2xl border transition-colors",
-                            player.Ready
-                                ? "bg-[#EEF6E4]/85 border-[#97CC4E]/60"
-                                : "bg-[#F7FAFE] border-[#0F2342]/10",
-                            isSelf ? "ring-2 ring-[#1E529B]/25" : "",
+                            "flex-shrink-0 rounded-full h-8 w-8 m-auto",
+                            playerColors[hexToUrlString(player.Color)],
                         )}
                     >
-                        {/* Player color avatar */}
-                        <div
-                            className={classNames(
-                                "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display font-bold text-sm shadow-sm overflow-hidden",
-                                avatarStyle,
-                            )}
-                        >
-                            {isBot ? (
-                                <img
-                                    src={botImage.src}
-                                    alt="Bot"
-                                    className="h-6 w-6 object-contain"
-                                />
-                            ) : (
-                                initial
-                            )}
-                        </div>
-
-                        {/* Player info */}
-                        <div className="min-w-0 flex-1 text-left">
-                            <div className="flex items-center gap-1.5">
-                                <p className="text-sm font-bold text-[#0F2342] truncate">
-                                    {player.Username}
-                                </p>
-                                {isSelf && (
-                                    <span className="px-1.5 py-0.5 rounded-md bg-[#1E529B]/10 text-[#1E529B] text-[10px] font-bold uppercase tracking-wide">
-                                        You
-                                    </span>
-                                )}
-                                {player.Order === 0 && (
-                                    <span className="px-1.5 py-0.5 rounded-md bg-[#FFF1E6] text-[#B82D1A] text-[10px] font-bold uppercase tracking-wide">
-                                        Host
-                                    </span>
-                                )}
-                            </div>
-                            <p className="text-xs font-medium text-[#475D7A]">
-                                {isBot
-                                    ? "AI Player"
-                                    : `${player.GamesFinished}/${player.GamesStarted} finished`}
+                        {player.Username.endsWith("*") && (
+                            <img src={botImage.src} />
+                        )}
+                    </div>
+                    <div className="flex-col pl-4 text-left items-center w-full">
+                        <span className="align-middle inline-block mr-2">
+                            <p>{player.Username}</p>
+                            <p className="font-normal text-sm">
+                                {player.GamesFinished}/{player.GamesStarted}
                             </p>
-                        </div>
+                        </span>
 
-                        {/* Status + Actions */}
-                        <div className="flex items-center gap-1.5 shrink-0">
-                            {player.Ready ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#2F8F4E]/15 text-[#26733F] text-xs font-bold">
-                                    <CheckCircleIcon className="h-3.5 w-3.5" />
-                                    Ready
-                                </span>
-                            ) : (
-                                <span className="px-2 py-0.5 rounded-lg bg-[#0F2342]/5 text-[#475D7A] text-xs font-semibold">
-                                    Waiting
-                                </span>
-                            )}
-
-                            {isSelf ? (
-                                <button
-                                    type="button"
-                                    onClick={usernameModal.openModal}
-                                    title="Edit username"
-                                    className="p-1.5 rounded-lg text-[#475D7A] hover:text-[#1E529B] hover:bg-white/80 transition-colors"
-                                >
-                                    <PencilSquareIcon className="w-4 h-4" />
+                        {player.Order === lobbyState.order ? (
+                            <div className="align-middle inline-block float-right mx-1 mt-2">
+                                <button onClick={usernameModal.openModal}>
+                                    <PencilSquareIcon className="w-6 h-6" />
                                 </button>
-                            ) : (
-                                lobbyState.order === 0 && (
+                            </div>
+                        ) : (
+                            lobbyState.order === 0 && (
+                                <div className="align-middle inline-block float-right mx-1 mt-2">
                                     <button
-                                        type="button"
                                         onClick={() =>
                                             kickUser(player.Username)
                                         }
-                                        title={`Kick ${player.Username}`}
-                                        className="p-1.5 rounded-lg text-[#475D7A] hover:text-[#B82D1A] hover:bg-red-50 transition-colors"
                                     >
-                                        <XMarkIcon className="w-4 h-4" />
+                                        <XCircleIcon className="w-6 h-6" />
                                     </button>
-                                )
-                            )}
-                        </div>
+                                </div>
+                            )
+                        )}
+
+                        <p className={classNames("text-sm truncate")}></p>
                     </div>
-                );
-            })}
+                </div>
+            ))}
         </div>
     );
 };
