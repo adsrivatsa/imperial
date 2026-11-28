@@ -195,7 +195,7 @@ func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	playerNumber := hub.DisconnectOtherClients(username, "You have connected from another device or browser tab.")
+	playerNumber := hub.DisconnectOtherClientsByIDOrUsername(id, username, "You have connected from another device or browser tab.")
 	if !hub.Game.Initialized &&
 		(playerNumber < 0 ||
 			playerNumber >= 6 ||
@@ -211,7 +211,7 @@ func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
 
 	client := &WsClient{
 		Hub:           hub,
-		Disconnect:    make(chan bool),
+		Disconnect:    make(chan bool, 1),
 		GamesStarted:  gamesStarted,
 		GamesFinished: gamesFinished,
 		ChatEnabled:   true,
@@ -258,6 +258,10 @@ func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
 }
 
 func (hub *WsHub) DisconnectOtherClients(username string, reason string) int {
+	return hub.DisconnectOtherClientsByIDOrUsername("", username, reason)
+}
+
+func (hub *WsHub) DisconnectOtherClientsByIDOrUsername(id string, username string, reason string) int {
 	playerNumber := 0
 	foundOldClient := false
 
@@ -267,7 +271,7 @@ func (hub *WsHub) DisconnectOtherClients(username string, reason string) int {
 			return true
 		}
 
-		if c.Player.Username == username {
+		if (id != "" && c.Player.Id == id) || c.Player.Username == username {
 			playerNumber = int(c.Player.Order)
 			msg := &entities.Message{
 				Type: entities.MessageTypeEndsess,

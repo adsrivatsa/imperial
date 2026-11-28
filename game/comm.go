@@ -66,12 +66,17 @@ func (g *Game) BlockForAction(
 		p.TimeLeft = timeout
 	}
 
+	// Cancel any stale pending action waiter before overwriting PendingAction
+	if p.PendingAction != nil {
+		p.SendExpect(nil)
+	}
+
 	g.SetPendingAction(p, action)
 	p.ClearExpect()
 
 	g.Unlock()
 
-	getExpectWithTimeout := func(g *Game, p *entities.Player) interface{} {
+	getExpectWithTimeout := func(g *Game, p *entities.Player, hasTimeout bool) interface{} {
 		expire := time.NewTicker(1000 * time.Millisecond)
 		defer expire.Stop()
 
@@ -79,24 +84,28 @@ func (g *Game) BlockForAction(
 			select {
 			case expect := <-p.Expect:
 				return expect
+			case <-g.TickerStop:
+				return nil
 			case <-expire.C:
-				var timeLeft int
-				g.Lock()
-				p.TimeLeft--
-				timeLeft = p.TimeLeft
+				if !g.Lock() {
+					g.Unlock()
+					return nil
+				}
+				var expired bool
+				if hasTimeout {
+					p.TimeLeft--
+					expired = p.TimeLeft <= 0
+				}
+				isBot := p.GetIsBot()
 				g.Unlock()
-				if timeLeft == 0 || p.GetIsBot() {
+				if expired || isBot {
 					return nil
 				}
 			}
 		}
 	}
 
-	if timeout > 0 {
-		exp = getExpectWithTimeout(g, p)
-	} else {
-		exp = <-p.Expect
-	}
+	exp = getExpectWithTimeout(g, p, timeout > 0)
 
 	if !g.Lock() {
 		return nil, errors.New("failed to get lock or not initialized")

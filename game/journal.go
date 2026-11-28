@@ -35,14 +35,20 @@ func (j *Journal) Init() {
 }
 
 func (j *Journal) Flush() {
-	if len(j.pending) == 0 {
-		return
-	}
-
 	arr := make([][]byte, 0)
 
-	for len(j.pending) > 0 {
-		arr = append(arr, <-j.pending)
+drain:
+	for {
+		select {
+		case b := <-j.pending:
+			arr = append(arr, b)
+		default:
+			break drain
+		}
+	}
+
+	if len(arr) == 0 {
+		return
 	}
 
 	err := j.g.Store.WriteJournalEntries(j.g.ID, arr)

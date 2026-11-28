@@ -109,7 +109,6 @@ func (s *Server) NewWsHub(id string) *WsHub {
 }
 
 func (h *WsHub) Tick(tickerPeriod int) bool {
-	defer h.Game.Unlock()
 	if h.Game.Lock() {
 		for _, p := range append(h.Game.Players, h.Game.Spectators...) {
 			val := atomic.AddInt32(&p.InactiveSeconds, int32(tickerPeriod))
@@ -121,6 +120,7 @@ func (h *WsHub) Tick(tickerPeriod int) bool {
 			}
 		}
 	}
+	h.Game.Unlock()
 
 	if atomic.LoadInt32(&h.activity) == 0 {
 		h.inactiveSeconds += int32(tickerPeriod)
@@ -211,9 +211,15 @@ func (h *WsHub) Unregister(client *WsClient) {
 	default:
 	}
 
-	if client.Player.IsSpectator {
-		h.Game.Lock()
-		h.Game.RemoveSpectator(client.Player)
+	if client.Player != nil && h.Game.Initialized {
+		if h.Game.Lock() {
+			if client.Player.IsSpectator {
+				h.Game.RemoveSpectator(client.Player)
+			}
+			if client.Player.PendingAction != nil && client.Player.PendingAction.CanCancel {
+				client.Player.SendExpect(nil)
+			}
+		}
 		h.Game.Unlock()
 	}
 
