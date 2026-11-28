@@ -262,9 +262,9 @@ export const merchant: { [key: string]: StaticImageData } = {
 
 /******************************* Metropolis ***************************/
 
-import metro6 from "../public/assets/city/m-6.png";
-import metro7 from "../public/assets/city/m-7.png";
-import metro8 from "../public/assets/city/m-8.png";
+import metro6 from "../public/assets/city/m-6.svg";
+import metro7 from "../public/assets/city/m-7.svg";
+import metro8 from "../public/assets/city/m-8.svg";
 
 export const metropolis: { [key: number]: StaticImageData } = {
     6: metro6,
