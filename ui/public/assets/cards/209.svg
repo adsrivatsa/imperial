@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M7 278 H285 V380 Q285 400 265 400 H27 Q7 400 7 380 Z" fill="#4a8c40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <!-- finial -->
+    <line x1="146" y1="96" x2="146" y2="112" stroke-linecap="round"/>
+    <circle cx="146" cy="94" r="5" fill="#f0c14b"/>
+    <!-- dome -->
+    <path d="M97 150 A49 44 0 0 1 195 150 Z" fill="#e8b93f"/>
+    <!-- drum -->
+    <rect x="110" y="150" width="72" height="16" fill="#ece0c4"/>
+    <!-- architrave -->
+    <rect x="52" y="166" width="188" height="18" rx="3" fill="#d9cba6"/>
+    <!-- columns -->
+    <rect x="60" y="184" width="16" height="66" fill="#ece0c4"/>
+    <rect x="94" y="184" width="16" height="66" fill="#ece0c4"/>
+    <rect x="138" y="184" width="16" height="66" fill="#ece0c4"/>
+    <rect x="182" y="184" width="16" height="66" fill="#ece0c4"/>
+    <rect x="216" y="184" width="16" height="66" fill="#ece0c4"/>
+    <!-- base -->
+    <rect x="46" y="250" width="200" height="12" rx="3" fill="#c9b98f"/>
+  </g>
+  <!-- dome ribs -->
+  <g stroke="#c39a2a" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M146 108 V150"/>
+    <path d="M120 116 Q118 134 116 150"/>
+    <path d="M172 116 Q174 134 176 150"/>
+  </g>
+
+  <!-- open book -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <path d="M146 236 C124 226 100 228 88 234 L96 276 C112 268 134 268 146 276 Z" fill="#f7f2e2"/>
+    <path d="M146 236 C168 226 192 228 204 234 L196 276 C180 268 158 268 146 276 Z" fill="#fbf7ea"/>
+  </g>
+  <g stroke="#9c8f6d" stroke-width="3" stroke-linecap="round">
+    <path d="M104 240 L134 240"/>
+    <path d="M102 250 L134 250"/>
+    <path d="M158 240 L188 240"/>
+    <path d="M158 250 L190 250"/>
+  </g>
+
+  <g fill="#f4ecd4" stroke="#223948" stroke-width="3">
+    <circle cx="94" cy="362" r="10"/>
+    <circle cx="120" cy="362" r="10"/>
+    <circle cx="146" cy="362" r="10"/>
+    <circle cx="172" cy="362" r="10"/>
+    <circle cx="198" cy="362" r="10"/>
+  </g>
+</svg>

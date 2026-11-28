@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" viewBox="0 0 130 130">
+  <!-- ground shadow -->
+  <ellipse cx="65" cy="104" rx="48" ry="7" fill="#000000" opacity="0.18"/>
+  <!-- rampart body + crenellated top -->
+  <path d="M20 100 L20 34 L40 34 L40 48 L55 48 L55 34 L74 34 L74 48 L89 48 L89 34 L109 34 L109 100 Z"
+        fill="#b13ab1" stroke="#223948" stroke-width="5" stroke-linejoin="round"/>
+  <!-- mortar lines -->
+  <g stroke="#872a87" stroke-width="4" stroke-linecap="round">
+    <path d="M22 73 H107"/>
+    <path d="M47.5 48 V73"/>
+    <path d="M81.5 48 V73"/>
+    <path d="M40 73 V98"/>
+    <path d="M65 73 V98"/>
+    <path d="M90 73 V98"/>
+  </g>
+  <!-- gloss highlight -->
+  <path d="M25 39 h6 v16 h-6 z" fill="#d06ad0" opacity="0.65"/>
+  <path d="M24 76 h5 v18 h-5 z" fill="#d06ad0" opacity="0.5"/>
+</svg>

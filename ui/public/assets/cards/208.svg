@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M7 278 H285 V380 Q285 400 265 400 H27 Q7 400 7 380 Z" fill="#4a8c40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <!-- pediment -->
+    <path d="M44 150 L146 108 L248 150 Z" fill="#ece0c4"/>
+    <!-- architrave -->
+    <rect x="42" y="150" width="208" height="20" rx="3" fill="#d9cba6"/>
+    <!-- columns -->
+    <rect x="49" y="170" width="20" height="76" fill="#ece0c4"/>
+    <rect x="75" y="170" width="20" height="76" fill="#ece0c4"/>
+    <rect x="197" y="170" width="20" height="76" fill="#ece0c4"/>
+    <rect x="223" y="170" width="20" height="76" fill="#ece0c4"/>
+    <!-- steps -->
+    <rect x="52" y="246" width="188" height="10" fill="#d9cba6"/>
+    <rect x="42" y="256" width="208" height="12" rx="3" fill="#c9b98f"/>
+  </g>
+
+  <!-- theatre masks -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <!-- comedy (smiling) -->
+    <circle cx="130" cy="200" r="30" fill="#f0c14b"/>
+    <!-- tragedy (frowning) -->
+    <circle cx="166" cy="212" r="30" fill="#eef1f4"/>
+  </g>
+  <g stroke="#223948" stroke-width="4" stroke-linecap="round" fill="#223948">
+    <!-- comedy face -->
+    <circle cx="121" cy="196" r="2.6"/>
+    <circle cx="138" cy="196" r="2.6"/>
+    <path d="M120 210 q10 9 20 0" fill="none"/>
+    <!-- tragedy face -->
+    <circle cx="157" cy="208" r="2.6"/>
+    <circle cx="175" cy="208" r="2.6"/>
+    <path d="M156 224 q10 -9 20 0" fill="none"/>
+  </g>
+
+  <g fill="#f4ecd4" stroke="#223948" stroke-width="3">
+    <circle cx="107" cy="360" r="10"/>
+    <circle cx="133" cy="360" r="10"/>
+    <circle cx="159" cy="360" r="10"/>
+    <circle cx="185" cy="360" r="10"/>
+  </g>
+</svg>

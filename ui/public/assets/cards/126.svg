@@ -1,0 +1,37 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 278 L281 278 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#3f6c9a"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- hidden dagger held behind the back (drawn first so the figure overlaps it) -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- steel blade, short and broad, pointing up -->
+    <path d="M151 230 L181 226 L154 154 Z" fill="#cdd6dd"/>
+    <path d="M166 228 L154 154" stroke="#223948" stroke-width="4"/>
+    <path d="M162 220 L171 219 L157 170 Z" fill="#eef2f5" stroke="none"/>
+    <!-- gold crossguard -->
+    <line x1="144" y1="237" x2="188" y2="228" stroke="#223948" stroke-width="16"/>
+    <line x1="144" y1="237" x2="188" y2="228" stroke="#d9a12f" stroke-width="9"/>
+    <!-- gold grip + pommel -->
+    <line x1="166" y1="232" x2="173" y2="272" stroke="#223948" stroke-width="17"/>
+    <line x1="166" y1="232" x2="173" y2="272" stroke="#b98428" stroke-width="9"/>
+    <circle cx="174" cy="276" r="9" fill="#d9a12f"/>
+  </g>
+
+  <!-- cloaked figure seen from behind, lower-left -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cloak body + hood silhouette -->
+    <path d="M108 148 Q78 158 76 200 Q60 250 56 320 Q54 348 80 350 L152 350 Q174 348 170 318 Q164 250 150 204 Q150 166 134 152 Q120 144 108 148 Z" fill="#2f4a5e"/>
+    <!-- darker drape (single shade) on the left -->
+    <path d="M108 150 Q84 164 82 204 Q66 252 62 320 Q60 348 84 350 L116 350 Q112 244 108 150 Z" fill="#233f4d" stroke="none"/>
+    <!-- center back fold -->
+    <path d="M115 152 Q118 246 120 348" stroke="#223948" stroke-width="5" fill="none"/>
+    <!-- hood back / shadowed opening -->
+    <path d="M108 152 Q90 166 90 196 Q104 186 116 162 Z" fill="#1b3040" stroke="none"/>
+  </g>
+
+  <!-- leather gloved hand gripping the dagger -->
+  <path d="M160 240 Q186 235 189 257 Q189 275 168 275 Q151 271 155 245 Z" fill="#6b4a2a" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M170 247 Q173 257 170 269" stroke="#4c341c" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

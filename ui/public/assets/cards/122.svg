@@ -1,0 +1,23 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 278 L281 278 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#3f6c9a"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- crozier (bishop's crook staff), behind the mitre -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M92 306 L196 150 C202 116 152 108 152 146 C152 172 186 172 188 148" stroke="#223948" stroke-width="20"/>
+    <path d="M92 306 L196 150 C202 116 152 108 152 146 C152 172 186 172 188 148" stroke="#f0c04a" stroke-width="11"/>
+    <path d="M92 306 L196 150 C202 116 152 108 152 146 C152 172 186 172 188 148" stroke="#ffe08a" stroke-width="3"/>
+  </g>
+
+  <!-- mitre body (bishop's hat) -->
+  <path d="M104 250 L104 200 C104 160 120 130 146 98 C172 130 188 160 188 200 L188 250 Z" fill="#f6faf6" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+  <!-- vertical orphrey band -->
+  <path d="M136 250 L136 152 C136 134 141 120 146 108 C151 120 156 134 156 152 L156 250 Z" fill="#f0c04a" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+  <!-- cross on the band -->
+  <path d="M146 162 L146 202 M132 180 L160 180" stroke="#223948" stroke-width="5" stroke-linecap="round"/>
+  <!-- bottom band -->
+  <path d="M102 226 L190 226 L190 252 L102 252 Z" fill="#f0c04a" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M136 226 L156 226 L156 252 L136 252 Z" fill="#e0a92f" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+</svg>

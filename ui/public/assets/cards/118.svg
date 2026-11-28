@@ -1,0 +1,44 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d8b93a" stroke="#223948" stroke-width="8"/>
+  <path d="M7 269 L285 269 L285 380 A20 20 0 0 1 265 400 L27 400 A20 20 0 0 1 7 380 Z" fill="#bfa332"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- robe body (bell) -->
+  <g stroke="#223948" stroke-width="7" stroke-linejoin="round">
+    <path d="M120 168 C104 190 92 250 90 292 Q90 300 100 300 L192 300 Q202 300 202 292 C200 250 188 190 172 168 Z" fill="#4a7fb5"/>
+    <!-- robe shade -->
+    <path d="M146 176 C160 200 168 258 168 300 L192 300 Q202 300 202 292 C200 250 188 190 172 168 Z" fill="#3f6d9c" stroke="none"/>
+    <!-- center trim -->
+    <path d="M146 176 L146 300" stroke="#f4ecd4" stroke-width="5" fill="none"/>
+    <!-- sash -->
+    <path d="M96 232 Q146 246 196 232 L196 250 Q146 264 96 250 Z" fill="#f2c94c"/>
+    <!-- folded arms/sleeves -->
+    <path d="M104 214 Q124 236 146 236 Q168 236 188 214 L188 226 Q168 250 146 250 Q124 250 104 226 Z" fill="#3f6d9c"/>
+    <!-- hands -->
+    <ellipse cx="132" cy="242" rx="12" ry="9" fill="#e8b98f"/>
+    <ellipse cx="160" cy="242" rx="12" ry="9" fill="#e8b98f"/>
+  </g>
+
+  <!-- head -->
+  <circle cx="146" cy="140" r="33" fill="#e8b98f" stroke="#223948" stroke-width="7"/>
+  <!-- face -->
+  <g fill="#223948">
+    <circle cx="135" cy="140" r="3.6"/>
+    <circle cx="157" cy="140" r="3.6"/>
+  </g>
+  <path d="M135 152 Q146 160 157 152" fill="none" stroke="#223948" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- turban -->
+  <g stroke="#223948" stroke-width="7" stroke-linejoin="round">
+    <path d="M116 122 Q112 92 146 90 Q180 92 176 122 Q146 112 116 122 Z" fill="#f4ecd4"/>
+    <path d="M118 118 Q146 108 174 118" fill="none" stroke="#dccea8" stroke-width="4"/>
+    <path d="M120 104 Q146 96 172 104" fill="none" stroke="#dccea8" stroke-width="4"/>
+    <!-- jewel -->
+    <circle cx="146" cy="118" r="8" fill="#d0492b"/>
+  </g>
+
+  <!-- 2:1 badge -->
+  <circle cx="146" cy="332" r="34" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <text x="146" y="343" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="30" fill="#223948">2:1</text>
+</svg>

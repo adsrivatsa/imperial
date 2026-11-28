@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d97c38" stroke="#223948" stroke-width="8"/>
+  <path d="M11 270 L281 270 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#bf6d31" opacity="0.55"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- two crossed wooden road planks (shared with card 114) -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- road plank 1 -->
+    <g transform="translate(146 190) rotate(-27)">
+      <rect x="-82" y="-19" width="164" height="38" rx="16" fill="#b5793a"/>
+      <rect x="-74" y="-15" width="148" height="11" rx="5" fill="#d69a55" stroke="none"/>
+      <line x1="-40" y1="-13" x2="-40" y2="13" stroke="#8a5a28" stroke-width="4"/>
+      <line x1="8" y1="-13" x2="8" y2="13" stroke="#8a5a28" stroke-width="4"/>
+      <line x1="52" y1="-13" x2="52" y2="13" stroke="#8a5a28" stroke-width="4"/>
+    </g>
+    <!-- road plank 2 -->
+    <g transform="translate(146 190) rotate(28)">
+      <rect x="-82" y="-19" width="164" height="38" rx="16" fill="#a86a2f"/>
+      <rect x="-74" y="-15" width="148" height="11" rx="5" fill="#c78a45" stroke="none"/>
+      <line x1="-40" y1="-13" x2="-40" y2="13" stroke="#7d4f23" stroke-width="4"/>
+      <line x1="8" y1="-13" x2="8" y2="13" stroke="#7d4f23" stroke-width="4"/>
+      <line x1="52" y1="-13" x2="52" y2="13" stroke="#7d4f23" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

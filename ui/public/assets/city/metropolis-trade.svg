@@ -1,0 +1,33 @@
+<svg width="129" height="129" viewBox="0 0 129 129" xmlns="http://www.w3.org/2000/svg">
+  <!-- ground shadow -->
+  <ellipse cx="64.5" cy="116" rx="52" ry="7" fill="#000000" opacity="0.18"/>
+
+  <!-- base platform -->
+  <rect x="16" y="99" width="97" height="17" rx="4" fill="#ad9124" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- LEFT tower -->
+  <path d="M25 62 h22 v44 h-22 z" fill="#d8b93a" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M21 63 L36 33 L51 63 Z" fill="#ad9124" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="36" cy="30" r="3.6" fill="#d8b93a" stroke="#223948" stroke-width="3"/>
+  <path d="M31 86 a5 5 0 0 1 10 0 v10 h-10 z" fill="#223948"/>
+
+  <!-- RIGHT tower -->
+  <path d="M82 62 h22 v44 h-22 z" fill="#d8b93a" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M78 63 L93 33 L108 63 Z" fill="#ad9124" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="93" cy="30" r="3.6" fill="#d8b93a" stroke="#223948" stroke-width="3"/>
+  <path d="M88 86 a5 5 0 0 1 10 0 v10 h-10 z" fill="#223948"/>
+
+  <!-- CENTRAL tower -->
+  <path d="M48 52 h33 v56 h-33 z" fill="#d8b93a" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M43 53 L64.5 17 L86 53 Z" fill="#ad9124" stroke="#223948" stroke-width="4" stroke-linejoin="round"/>
+  <!-- gloss highlight -->
+  <path d="M52 56 h6 v50 h-6 z" fill="#ecd876" opacity="0.55"/>
+  <!-- rose window -->
+  <circle cx="64.5" cy="67" r="8.5" fill="#f4ecd4" stroke="#223948" stroke-width="4"/>
+  <!-- arched door -->
+  <path d="M56 108 v-19 a8.5 8.5 0 0 1 17 0 v19 z" fill="#223948"/>
+
+  <!-- TRADE finial: diamond -->
+  <path d="M64.5 17 V12" stroke="#223948" stroke-width="3"/>
+  <path d="M64.5 5 L69.5 11 L64.5 17 L59.5 11 Z" fill="#ecd876" stroke="#223948" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- card frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d8b93a" stroke="#223948" stroke-width="8"/>
+  <path d="M7 269 L285 269 L285 380 A20 20 0 0 1 265 400 L27 400 A20 20 0 0 1 7 380 Z" fill="#bfa332"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- Trade Monopoly: hand taking a FAN of identical commodity cards -->
+  <!-- fanned blue commodity cards, spreading from a pivot near the hand -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <g transform="rotate(-24 150 246)">
+      <rect x="104" y="86" width="92" height="132" rx="12" fill="#3f6d9c"/>
+    </g>
+    <g transform="rotate(-8 150 246)">
+      <rect x="104" y="86" width="92" height="132" rx="12" fill="#4a7fb5"/>
+    </g>
+    <g transform="rotate(8 150 246)">
+      <rect x="104" y="86" width="92" height="132" rx="12" fill="#5a8fc4"/>
+      <!-- highlight strip on front card -->
+      <rect x="114" y="96" width="14" height="112" rx="7" fill="#7aa8d6" stroke="none"/>
+      <!-- commodity pip: cream diamond (distinct from 120's round resource pip) -->
+      <g transform="rotate(45 150 150)">
+        <rect x="134" y="134" width="32" height="32" rx="5" fill="#f4ecd4"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- grabbing hand reaching from lower right (matches card 120) -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 152 q22 -14 40 -4 q10 6 6 20 l-4 16 z" fill="#e8b98f"/>
+    <path d="M158 176 q24 -10 44 2 q9 7 3 19 l-8 14 z" fill="#e8b98f"/>
+    <path d="M150 196 C176 182 214 190 232 210 C250 230 246 262 224 274 C198 288 160 282 146 258 C138 244 140 210 150 196 Z" fill="#e8b98f"/>
+    <path d="M150 250 q-18 -2 -28 12 q-8 12 4 22 q14 10 30 -2 z" fill="#e0a97c"/>
+    <path d="M224 216 C244 232 240 260 222 270 C238 258 240 232 224 216 Z" fill="#d69a6b" stroke="none"/>
+  </g>
+
+  <!-- effect badge: 1 commodity each -->
+  <circle cx="146" cy="332" r="34" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <text x="146" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" fill="#223948">x1</text>
+</svg>

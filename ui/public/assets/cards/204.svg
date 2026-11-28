@@ -1,0 +1,40 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- ===== Award card frame ===== -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#efe3c3" stroke="#223948" stroke-width="8"/>
+  <path d="M7 269 L285 269 L285 380 A20 20 0 0 1 265 400 L27 400 A20 20 0 0 1 7 380 Z" fill="#d2c8ac"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#c9a94a" stroke-width="5" opacity="0.9"/>
+
+  <!-- ===== Laurel wreath (behind shield) ===== -->
+  <g stroke="#223948" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g id="laurel-left">
+      <path d="M138 262 C112 256 88 240 80 210 C74 186 78 156 90 130" fill="none" stroke="#4d7a34" stroke-width="6"/>
+      <ellipse cx="106" cy="248" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-28 106 248)"/>
+      <ellipse cx="93" cy="224" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-34 93 224)"/>
+      <ellipse cx="84" cy="198" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-40 84 198)"/>
+      <ellipse cx="80" cy="170" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-46 80 170)"/>
+      <ellipse cx="83" cy="142" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-52 83 142)"/>
+      <ellipse cx="92" cy="118" rx="6" ry="13" fill="#6a9a4a" transform="rotate(-58 92 118)"/>
+    </g>
+    <g id="laurel-right" transform="translate(292,0) scale(-1,1)">
+      <path d="M138 262 C112 256 88 240 80 210 C74 186 78 156 90 130" fill="none" stroke="#4d7a34" stroke-width="6"/>
+      <ellipse cx="106" cy="248" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-28 106 248)"/>
+      <ellipse cx="93" cy="224" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-34 93 224)"/>
+      <ellipse cx="84" cy="198" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-40 84 198)"/>
+      <ellipse cx="80" cy="170" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-46 80 170)"/>
+      <ellipse cx="83" cy="142" rx="7" ry="15" fill="#6a9a4a" transform="rotate(-52 83 142)"/>
+      <ellipse cx="92" cy="118" rx="6" ry="13" fill="#6a9a4a" transform="rotate(-58 92 118)"/>
+    </g>
+  </g>
+
+  <!-- ===== Heroic shield ===== -->
+  <g stroke="#223948" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M96 116 H196 V172 C196 214 172 244 146 258 C120 244 96 214 96 172 Z" fill="#e8b23a"/>
+    <path d="M146 116 H196 V172 C196 214 172 244 146 258 Z" fill="#c9902a" stroke="none"/>
+    <path d="M96 116 H196 V172 C196 214 172 244 146 258 C120 244 96 214 96 172 Z" fill="none"/>
+    <path d="M146 152 L152.5 169.1 L170.7 170 L156.5 181.4 L161.3 199 L146 189 L130.7 199 L135.5 181.4 L121.3 170 L139.5 169.1 Z" fill="#f4ecd4" stroke-width="4"/>
+  </g>
+
+  <!-- ===== VP badge ===== -->
+  <circle cx="146" cy="332" r="34" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <text x="146" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" fill="#223948">+1</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="407" viewBox="0 0 292 407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 268H281V380a16 16 0 0 1-16 16H27a16 16 0 0 1-16-16Z" fill="#4b8f40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Erlenmeyer flask (glass) -->
+    <path d="M110,100 L110,152 L82,208 Q80,216 88,218 L152,218 Q160,216 158,208 L130,152 L130,100 Z" fill="#dcebf2"/>
+    <rect x="102" y="90" width="36" height="12" rx="4" fill="#dcebf2"/>
+    <!-- purple potion -->
+    <path d="M97,178 L143,178 L156,208 Q157,215 149,215 L91,215 Q83,215 84,208 Z" fill="#a24fc0"/>
+    <ellipse cx="120" cy="178" rx="23" ry="5" fill="#c98fe0" stroke="none"/>
+    <circle cx="108" cy="196" r="4" fill="#c98fe0" stroke="none"/>
+    <circle cx="126" cy="202" r="3.5" fill="#c98fe0" stroke="none"/>
+    <circle cx="117" cy="207" r="3" fill="#c98fe0" stroke="none"/>
+    <!-- rising bubble above neck -->
+    <circle cx="120" cy="80" r="5" fill="#dcebf2"/>
+
+    <!-- die A (four pips) -->
+    <g transform="rotate(-8 194 130)">
+      <rect x="169" y="105" width="50" height="50" rx="11" fill="#f6f1e0"/>
+      <circle cx="182" cy="118" r="4.5" fill="#223948" stroke="none"/>
+      <circle cx="206" cy="118" r="4.5" fill="#223948" stroke="none"/>
+      <circle cx="182" cy="142" r="4.5" fill="#223948" stroke="none"/>
+      <circle cx="206" cy="142" r="4.5" fill="#223948" stroke="none"/>
+    </g>
+    <!-- die B (three pips) -->
+    <g transform="rotate(9 202 192)">
+      <rect x="177" y="167" width="50" height="50" rx="11" fill="#f6f1e0"/>
+      <circle cx="190" cy="180" r="4.5" fill="#223948" stroke="none"/>
+      <circle cx="202" cy="192" r="4.5" fill="#223948" stroke="none"/>
+      <circle cx="214" cy="204" r="4.5" fill="#223948" stroke="none"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d8b93a" stroke="#223948" stroke-width="8"/>
+  <path d="M7 269 L285 269 L285 380 A20 20 0 0 1 265 400 L27 400 A20 20 0 0 1 7 380 Z" fill="#bfa332"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- trade cards behind -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <g transform="translate(88,248) rotate(-13)">
+      <rect x="-24" y="-33" width="48" height="66" rx="7" fill="#57a44b"/>
+      <rect x="-24" y="-33" width="48" height="20" rx="7" fill="#4c9241" stroke="none"/>
+      <circle cx="0" cy="6" r="11" fill="#f4ecd4" stroke-width="5"/>
+    </g>
+    <g transform="translate(204,248) rotate(13)">
+      <rect x="-24" y="-33" width="48" height="66" rx="7" fill="#4a7fb5"/>
+      <rect x="-24" y="-33" width="48" height="20" rx="7" fill="#3f6d9c" stroke="none"/>
+      <circle cx="0" cy="6" r="11" fill="#f4ecd4" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- swap arrow -->
+  <g fill="none" stroke="#223948" stroke-width="9" stroke-linecap="round">
+    <path d="M112 236 Q146 214 180 236"/>
+  </g>
+  <path d="M112 236 l-3 -16 l17 6 Z" fill="#223948"/>
+  <path d="M180 236 l3 -16 l-17 6 Z" fill="#223948"/>
+
+  <!-- anchor (layered strokes: dark under, steel over) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- dark outline pass -->
+    <g stroke="#223948">
+      <circle cx="146" cy="100" r="15" stroke-width="22"/>
+      <path d="M146 116 L146 200" stroke-width="26"/>
+      <path d="M112 130 L180 130" stroke-width="22"/>
+      <path d="M108 176 Q112 208 146 220 Q180 208 184 176" stroke-width="26"/>
+    </g>
+    <!-- steel fill pass -->
+    <g stroke="#5b7c93">
+      <circle cx="146" cy="100" r="15" stroke-width="12"/>
+      <path d="M146 116 L146 200" stroke-width="16"/>
+      <path d="M112 130 L180 130" stroke-width="12"/>
+      <path d="M108 176 Q112 208 146 220 Q180 208 184 176" stroke-width="16"/>
+    </g>
+    <!-- highlight -->
+    <path d="M141 124 L141 190" stroke="#8ba7ba" stroke-width="4"/>
+  </g>
+  <!-- flukes -->
+  <g fill="#5b7c93" stroke="#223948" stroke-width="7" stroke-linejoin="round">
+    <path d="M108 168 L92 178 L110 194 Z"/>
+    <path d="M184 168 L200 178 L182 194 Z"/>
+  </g>
+</svg>

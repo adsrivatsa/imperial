@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d97c38" stroke="#223948" stroke-width="8"/>
+  <path d="M11 270 L281 270 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#bf6d31" opacity="0.55"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- three identical resource cards being pulled in -->
+  <g stroke="#223948" stroke-width="5" stroke-linejoin="round">
+    <g transform="rotate(-22 146 150)">
+      <rect x="96" y="70" width="46" height="64" rx="7" fill="#f4ecd4"/>
+      <circle cx="119" cy="102" r="12" fill="#c65a3c"/>
+    </g>
+    <g transform="rotate(0 146 150)">
+      <rect x="123" y="62" width="46" height="64" rx="7" fill="#f4ecd4"/>
+      <circle cx="146" cy="94" r="12" fill="#c65a3c"/>
+    </g>
+    <g transform="rotate(22 146 150)">
+      <rect x="150" y="70" width="46" height="64" rx="7" fill="#f4ecd4"/>
+      <circle cx="173" cy="102" r="12" fill="#c65a3c"/>
+    </g>
+  </g>
+
+  <!-- motion lines -->
+  <g stroke="#f4ecd4" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <line x1="92" y1="176" x2="108" y2="184"/>
+    <line x1="200" y1="176" x2="184" y2="184"/>
+    <line x1="146" y1="150" x2="146" y2="168"/>
+  </g>
+
+  <!-- open grabbing hand -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- palm -->
+    <path d="M114 250 C112 224 118 208 132 206 L160 206 C176 208 182 224 180 250 C180 280 168 300 146 300 C124 300 114 280 114 250 Z" fill="#e8b98c"/>
+    <!-- fingers -->
+    <path d="M120 214 L118 190" fill="none"/>
+    <path d="M134 208 L134 182" fill="none"/>
+    <path d="M148 208 L150 182" fill="none"/>
+    <path d="M162 210 L166 188" fill="none"/>
+    <!-- thumb -->
+    <path d="M114 240 C100 236 92 246 96 258" fill="none"/>
+  </g>
+  <path d="M126 250 C126 236 130 226 138 226 L156 226 C166 228 170 240 168 252 C168 272 160 286 146 286 C132 286 126 270 126 250 Z" fill="#d9a374"/>
+</svg>

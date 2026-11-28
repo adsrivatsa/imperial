@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="407" viewBox="0 0 292 407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 268H281V380a16 16 0 0 1-16 16H27a16 16 0 0 1-16-16Z" fill="#4b8f40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- crane tower -->
+    <rect x="92" y="104" width="22" height="150" fill="#b5793a"/>
+    <line x1="92" y1="130" x2="114" y2="160" stroke="#8a5a28" stroke-width="4"/>
+    <line x1="114" y1="130" x2="92" y2="160" stroke="#8a5a28" stroke-width="4"/>
+    <line x1="92" y1="190" x2="114" y2="220" stroke="#8a5a28" stroke-width="4"/>
+    <line x1="114" y1="190" x2="92" y2="220" stroke="#8a5a28" stroke-width="4"/>
+    <rect x="80" y="248" width="46" height="16" rx="4" fill="#8a5a28"/>
+    <!-- jib (top boom) -->
+    <rect x="70" y="98" width="150" height="16" rx="4" fill="#c78a45"/>
+    <rect x="66" y="90" width="24" height="26" rx="3" fill="#8a5a28"/>
+    <!-- cable + hoisted block -->
+    <line x1="190" y1="114" x2="190" y2="150" stroke="#223948" stroke-width="4"/>
+    <rect x="166" y="150" width="48" height="30" rx="3" fill="#d9b26a"/>
+    <line x1="190" y1="150" x2="190" y2="180" stroke="#8a5a28" stroke-width="4"/>
+    <!-- building under construction -->
+    <rect x="150" y="214" width="80" height="52" rx="3" fill="#d9b26a"/>
+    <line x1="150" y1="240" x2="230" y2="240" stroke="#8a5a28" stroke-width="4"/>
+    <line x1="176" y1="214" x2="176" y2="240" stroke="#8a5a28" stroke-width="4"/>
+    <line x1="204" y1="240" x2="204" y2="266" stroke="#8a5a28" stroke-width="4"/>
+  </g>
+
+  <!-- badge -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <circle cx="146" cy="332" r="33" fill="#f4ecd4"/>
+    <text x="146" y="345" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="36" fill="#223948" text-anchor="middle" stroke="none">&#8722;1</text>
+  </g>
+</svg>

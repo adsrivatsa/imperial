@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="407" viewBox="0 0 292 407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 268H281V380a16 16 0 0 1-16 16H27a16 16 0 0 1-16-16Z" fill="#4b8f40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- herb sprig -->
+    <path d="M120,196 C104,168 96,140 98,110" fill="none" stroke="#3f8a3a" stroke-width="6"/>
+    <path d="M100,150 C84,146 78,132 84,120 C98,122 106,136 100,150 Z" fill="#8fd66b"/>
+    <path d="M108,172 C124,172 132,160 130,146 C114,148 104,158 108,172 Z" fill="#8fd66b"/>
+    <path d="M98,110 C92,100 94,88 102,82 C110,92 108,104 98,110 Z" fill="#8fd66b"/>
+
+    <!-- pestle -->
+    <g transform="rotate(30 168 150)">
+      <rect x="157" y="96" width="22" height="104" rx="11" fill="#d8c9a0"/>
+      <circle cx="168" cy="196" r="16" fill="#cdb389"/>
+    </g>
+
+    <!-- mortar bowl -->
+    <path d="M94,192 C94,238 116,262 146,262 C176,262 198,238 198,192 Z" fill="#d8c9a0"/>
+    <ellipse cx="146" cy="192" rx="52" ry="13" fill="#e7ddbe"/>
+    <rect x="122" y="258" width="48" height="12" rx="4" fill="#cdb389"/>
+  </g>
+</svg>

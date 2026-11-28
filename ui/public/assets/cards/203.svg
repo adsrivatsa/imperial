@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 270 L281 270 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#41709f" opacity="0.55"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+  <g fill="#f4ecd4" opacity="0.9">
+    <path d="M48 48 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M244 48 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M48 359 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M244 359 l10 10 -10 10 -10 -10 Z"/>
+  </g>
+
+  <!-- emblem: coin stack -->
+  <g stroke="#223948" stroke-width="8" stroke-linejoin="round">
+    <g fill="#f2c14e">
+      <path d="M92 250 v-16 a54 15 0 0 0 108 0 v16 a54 15 0 0 1 -108 0 Z"/>
+      <path d="M92 224 v-16 a54 15 0 0 0 108 0 v16 a54 15 0 0 1 -108 0 Z"/>
+      <path d="M92 198 v-16 a54 15 0 0 0 108 0 v16 a54 15 0 0 1 -108 0 Z"/>
+    </g>
+    <!-- top coin face -->
+    <ellipse cx="146" cy="166" rx="54" ry="15" fill="#f7d06a"/>
+  </g>
+  <text x="146" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="104" fill="#f4ecd4" stroke="#f4ecd4" stroke-width="14" stroke-linejoin="round">?</text>
+  <text x="146" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="104" fill="#223948">?</text>
+</svg>

@@ -106,7 +106,12 @@ export const gamesList = async (stage: string) => {
 export const serversList = async () => {
     const collection = await getServersCollection();
     if (collection) {
-        return collection.find().toArray();
+        // Only return servers that have heartbeat recently. The backend
+        // heartbeats its SERVER_URL every 10s, so a 30s window keeps live
+        // servers while dropping stale registrations (e.g. an old SERVER_URL
+        // after switching to a tunnel) that the client can no longer reach.
+        const cutoff = new Date(Date.now() - 30_000);
+        return collection.find({ updatedAt: { $gte: cutoff } }).toArray();
     }
 };
 

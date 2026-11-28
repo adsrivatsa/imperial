@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 270 L281 270 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#4c9040" opacity="0.55"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+  <g fill="#f4ecd4" opacity="0.9">
+    <path d="M48 48 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M244 48 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M48 359 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M244 359 l10 10 -10 10 -10 -10 Z"/>
+  </g>
+
+  <!-- emblem: scroll -->
+  <g stroke="#223948" stroke-width="8" stroke-linejoin="round">
+    <!-- top roll -->
+    <rect x="78" y="96" width="136" height="26" rx="13" fill="#e6d7ad"/>
+    <!-- body -->
+    <rect x="88" y="118" width="116" height="150" fill="#f4ecd4"/>
+    <!-- bottom roll -->
+    <rect x="78" y="264" width="136" height="26" rx="13" fill="#e6d7ad"/>
+  </g>
+  <text x="146" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="120" fill="#223948">?</text>
+</svg>

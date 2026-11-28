@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M7 278 H285 V380 Q285 400 265 400 H27 Q7 400 7 380 Z" fill="#4a8c40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- aqueduct -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <!-- top deck / cornice -->
+    <rect x="40" y="150" width="212" height="24" rx="4" fill="#ece0c4"/>
+    <!-- water channel -->
+    <rect x="52" y="138" width="188" height="16" rx="6" fill="#6fb7d8"/>
+    <!-- lower arcade body -->
+    <path d="M46 174 H246 V254 H46 Z" fill="#d9cba6"/>
+    <!-- arch openings -->
+    <path d="M62 254 V210 A15 15 0 0 1 92 210 V254 Z" fill="#3d7a34"/>
+    <path d="M108 254 V210 A15 15 0 0 1 138 210 V254 Z" fill="#3d7a34"/>
+    <path d="M154 254 V210 A15 15 0 0 1 184 210 V254 Z" fill="#3d7a34"/>
+    <path d="M200 254 V210 A15 15 0 0 1 230 210 V254 Z" fill="#3d7a34"/>
+  </g>
+  <!-- water waves -->
+  <g stroke="#3f8fb5" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M66 146 q8 -6 16 0 t16 0 t16 0 t16 0"/>
+  </g>
+  <!-- base ground -->
+  <rect x="40" y="254" width="212" height="10" rx="3" fill="#c9b98f" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- level pips (3) -->
+  <g fill="#f4ecd4" stroke="#223948" stroke-width="3">
+    <circle cx="120" cy="360" r="10"/>
+    <circle cx="146" cy="360" r="10"/>
+    <circle cx="172" cy="360" r="10"/>
+  </g>
+</svg>

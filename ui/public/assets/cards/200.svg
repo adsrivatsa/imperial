@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d97c38" stroke="#223948" stroke-width="8"/>
+  <path d="M11 270 L281 270 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#bf6d31" opacity="0.55"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+  <!-- corner diamonds -->
+  <g fill="#f4ecd4" opacity="0.9">
+    <path d="M48 48 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M244 48 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M48 359 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M244 359 l10 10 -10 10 -10 -10 Z"/>
+  </g>
+
+  <!-- emblem: heraldic shield -->
+  <path d="M146 96 L214 118 C214 210 186 268 146 292 C106 268 78 210 78 118 Z"
+        fill="#f4ecd4" stroke="#223948" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M146 96 L214 118 C214 210 186 268 146 292 C106 268 78 210 78 118 Z"
+        fill="none" stroke="#d99b2a" stroke-width="4" stroke-linejoin="round" transform="scale(0.9) translate(16.2 20)"/>
+  <text x="146" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="120" fill="#223948">?</text>
+</svg>

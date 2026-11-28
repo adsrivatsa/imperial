@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d97c38" stroke="#223948" stroke-width="8"/>
+  <path d="M11 270 L281 270 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#bf6d31" opacity="0.55"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- spilling resources (behind mouth) -->
+  <g stroke="#223948" stroke-width="5" stroke-linejoin="round">
+    <circle cx="196" cy="96" r="18" fill="#8fbf46"/>            <!-- sheep/leaf green -->
+    <rect x="150" y="74" width="34" height="26" rx="4" fill="#c65a3c"/>  <!-- brick -->
+    <circle cx="150" cy="118" r="17" fill="#f2c14e"/>           <!-- grain -->
+    <path d="M214 128 l24 -10 6 14 -24 10 Z" fill="#8a5a3c"/>   <!-- wood log -->
+    <path d="M212 96 l16 -18 14 12 -16 18 Z" fill="#9aa9b4"/>   <!-- ore -->
+  </g>
+
+  <!-- cornucopia horn -->
+  <path d="M182 150 C120 138 58 168 78 236 C84 254 108 258 120 244 C104 234 108 200 140 190 C162 183 178 176 182 150 Z"
+        fill="#d9a24e" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+  <!-- ribbing -->
+  <path d="M158 158 C118 152 84 172 90 216" fill="none" stroke="#b57f31" stroke-width="5" stroke-linecap="round"/>
+  <path d="M170 170 C136 166 108 182 110 214" fill="none" stroke="#b57f31" stroke-width="5" stroke-linecap="round"/>
+  <!-- mouth opening -->
+  <ellipse cx="182" cy="150" rx="16" ry="26" fill="#8a5a3c" stroke="#223948" stroke-width="6" transform="rotate(28 182 150)"/>
+  <ellipse cx="182" cy="150" rx="9" ry="18" fill="#5f3d26" transform="rotate(28 182 150)"/>
+
+  <!-- +2 badge -->
+  <circle cx="146" cy="332" r="34" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <text x="146" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" fill="#223948">+2</text>
+</svg>

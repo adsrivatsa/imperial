@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="407" viewBox="0 0 292 407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 268H281V380a16 16 0 0 1-16 16H27a16 16 0 0 1-16-16Z" fill="#4b8f40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- crenellated city wall -->
+    <rect x="72" y="138" width="30" height="24" fill="#cdb389"/>
+    <rect x="116" y="138" width="30" height="24" fill="#cdb389"/>
+    <rect x="160" y="138" width="30" height="24" fill="#cdb389"/>
+    <rect x="70" y="160" width="122" height="100" rx="3" fill="#cdb389"/>
+    <line x1="70" y1="196" x2="192" y2="196" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="70" y1="228" x2="192" y2="228" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="110" y1="160" x2="110" y2="196" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="152" y1="160" x2="152" y2="196" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="90" y1="196" x2="90" y2="228" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="131" y1="196" x2="131" y2="228" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="172" y1="196" x2="172" y2="228" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="110" y1="228" x2="110" y2="260" stroke="#a98a5a" stroke-width="4"/>
+    <line x1="152" y1="228" x2="152" y2="260" stroke="#a98a5a" stroke-width="4"/>
+
+    <!-- trowel (metal blade + wooden handle) laid over wall -->
+    <g transform="rotate(38 176 176)">
+      <path d="M150,150 L206,150 L178,214 Z" fill="#c3ced4"/>
+      <line x1="178" y1="150" x2="178" y2="206" stroke="#8fa0aa" stroke-width="4"/>
+      <rect x="170" y="132" width="16" height="20" rx="3" fill="#8fa0aa"/>
+      <rect x="164" y="104" width="28" height="30" rx="10" fill="#b5793a"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 278 L281 278 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#3f6c9a"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- war banner -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pole -->
+    <path d="M146 92 L146 356" stroke="#223948" stroke-width="14"/>
+    <path d="M146 92 L146 356" stroke="#7a5a3a" stroke-width="8"/>
+    <!-- finial -->
+    <circle cx="146" cy="88" r="10" fill="#f0c04a"/>
+    <!-- banner cloth -->
+    <path d="M146 104 L232 104 L214 138 L232 172 L146 172 Z" fill="#b23a2e"/>
+    <path d="M146 104 L60 104 L78 138 L60 172 L146 172 Z" fill="#9c2d24"/>
+  </g>
+
+  <!-- two knight helmets on the banner -->
+  <g stroke="#223948" stroke-width="5" stroke-linejoin="round">
+    <g>
+      <path d="M92 118 Q78 118 78 134 L78 152 Q78 158 90 158 L108 158 L108 124 Q108 118 100 118 Z" fill="#c7d2da"/>
+      <path d="M82 132 L104 132 M82 142 L104 142" stroke="#223948" stroke-width="4"/>
+    </g>
+    <g>
+      <path d="M184 118 Q170 118 170 134 L170 152 Q170 158 182 158 L200 158 L200 124 Q200 118 192 118 Z" fill="#c7d2da"/>
+      <path d="M174 132 L196 132 M174 142 L196 142" stroke="#223948" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- "free activation" stars around the base -->
+  <g fill="#f0c04a" stroke="#223948" stroke-width="4" stroke-linejoin="round">
+    <path d="M96 214 l6 14 15 1 -11 10 4 15 -14 -8 -14 8 4 -15 -11 -10 15 -1 z"/>
+    <path d="M196 214 l6 14 15 1 -11 10 4 15 -14 -8 -14 8 4 -15 -11 -10 15 -1 z"/>
+    <path d="M146 236 l7 16 17 1 -13 11 5 17 -16 -9 -16 9 5 -17 -13 -11 17 -1 z"/>
+  </g>
+
+  <!-- FREE label -->
+  <rect x="98" y="316" width="96" height="34" rx="8" fill="#f4ecd4" stroke="#223948" stroke-width="5"/>
+  <text x="146" y="341" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="22" fill="#223948" text-anchor="middle">FREE</text>
+</svg>

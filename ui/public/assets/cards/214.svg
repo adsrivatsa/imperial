@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M7 278 H285 V380 Q285 400 265 400 H27 Q7 400 7 380 Z" fill="#41709f"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- cathedral -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <!-- side towers with spires -->
+    <path d="M62 150 L76 120 L90 150 Z" fill="#ece0c4"/>
+    <rect x="64" y="150" width="24" height="108" fill="#ece0c4"/>
+    <path d="M202 150 L216 120 L230 150 Z" fill="#ece0c4"/>
+    <rect x="202" y="150" width="24" height="108" fill="#ece0c4"/>
+    <!-- central nave -->
+    <rect x="90" y="150" width="112" height="108" fill="#e8dcc0"/>
+    <!-- central spire -->
+    <path d="M146 96 L118 150 L174 150 Z" fill="#ece0c4"/>
+    <!-- base -->
+    <rect x="42" y="258" width="208" height="12" rx="3" fill="#c9b98f"/>
+  </g>
+
+  <!-- cross -->
+  <g stroke="#223948" stroke-width="4" stroke-linecap="round">
+    <line x1="146" y1="82" x2="146" y2="98"/>
+    <line x1="138" y1="89" x2="154" y2="89"/>
+  </g>
+
+  <!-- rose window -->
+  <circle cx="146" cy="192" r="24" fill="#6fb7d8" stroke="#223948" stroke-width="5"/>
+  <g stroke="#2f6f95" stroke-width="2.5" fill="none">
+    <circle cx="146" cy="192" r="11"/>
+    <line x1="146" y1="168" x2="146" y2="216"/>
+    <line x1="122" y1="192" x2="170" y2="192"/>
+    <line x1="129" y1="175" x2="163" y2="209"/>
+    <line x1="163" y1="175" x2="129" y2="209"/>
+  </g>
+
+  <!-- gothic door -->
+  <path d="M130 258 V232 L146 214 L162 232 V258 Z" fill="#2f5680" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- side lancet windows -->
+  <g fill="#2f5680" stroke="#223948" stroke-width="3">
+    <path d="M70 214 V194 L76 185 L82 194 V214 Z"/>
+    <path d="M208 214 V194 L214 185 L220 194 V214 Z"/>
+  </g>
+
+  <!-- level pips (4) -->
+  <g fill="#f4ecd4" stroke="#223948" stroke-width="3">
+    <circle cx="107" cy="360" r="10"/>
+    <circle cx="133" cy="360" r="10"/>
+    <circle cx="159" cy="360" r="10"/>
+    <circle cx="185" cy="360" r="10"/>
+  </g>
+</svg>

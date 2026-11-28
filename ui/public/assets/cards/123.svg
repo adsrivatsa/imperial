@@ -1,0 +1,33 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 278 L281 278 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#3f6c9a"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- unfurled scroll -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <!-- parchment sheet -->
+    <path d="M74 110 Q66 130 74 150 L74 250 Q66 270 74 290 L218 290 Q226 270 218 250 L218 150 Q226 130 218 110 Z" fill="#f4ecd4"/>
+    <!-- shade edge -->
+    <path d="M204 110 Q212 130 204 150 L204 250 Q212 270 204 290 L218 290 Q226 270 218 250 L218 150 Q226 130 218 110 Z" fill="#e3d3a8" stroke="none"/>
+    <!-- rolled ends -->
+    <path d="M74 100 Q52 130 74 160 Q96 130 74 100 Z" fill="#e3d3a8"/>
+    <path d="M74 240 Q52 270 74 300 Q96 270 74 240 Z" fill="#e3d3a8"/>
+    <path d="M218 100 Q196 130 218 160 Q240 130 218 100 Z" fill="#e3d3a8"/>
+    <path d="M218 240 Q196 270 218 300 Q240 270 218 240 Z" fill="#e3d3a8"/>
+  </g>
+  <!-- text lines -->
+  <g stroke="#8a7a52" stroke-width="5" stroke-linecap="round">
+    <path d="M96 168 L188 168"/>
+    <path d="M96 186 L196 186"/>
+    <path d="M96 204 L180 204"/>
+  </g>
+  <!-- wax seal -->
+  <circle cx="146" cy="248" r="22" fill="#c0392b" stroke="#223948" stroke-width="6"/>
+  <path d="M146 236 L149 245 L158 245 L151 251 L154 260 L146 254 L138 260 L141 251 L134 245 L143 245 Z" fill="#e8b4ac" stroke="none"/>
+
+  <!-- +1 VP badge -->
+  <circle cx="146" cy="336" r="30" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <path d="M124 336 Q120 316 132 312 M168 336 Q172 316 160 312" fill="none" stroke="#2f8a3a" stroke-width="5" stroke-linecap="round"/>
+  <text x="146" y="345" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="26" fill="#223948" text-anchor="middle">+1</text>
+</svg>

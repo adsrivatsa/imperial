@@ -1,0 +1,28 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 278 L281 278 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#3f6c9a"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- domino mask -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <path d="M74 150 Q146 128 218 150 Q222 178 210 196 Q188 208 176 190 Q146 176 116 190 Q104 208 82 196 Q70 178 74 150 Z" fill="#243240"/>
+    <!-- eye holes -->
+    <ellipse cx="112" cy="168" rx="16" ry="12" fill="#cfe0ec" stroke="#223948" stroke-width="5"/>
+    <ellipse cx="180" cy="168" rx="16" ry="12" fill="#cfe0ec" stroke="#223948" stroke-width="5"/>
+  </g>
+
+  <!-- spyglass (telescope) crossing below -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- barrel -->
+    <path d="M92 316 L150 236" stroke="#223948" stroke-width="30"/>
+    <path d="M92 316 L150 236" stroke="#b23a2e" stroke-width="22"/>
+    <!-- wide eyepiece end -->
+    <path d="M78 336 L112 312 L100 296 L66 320 Z" fill="#d69f2f"/>
+    <!-- objective ring -->
+    <path d="M142 246 L170 226" stroke="#223948" stroke-width="34"/>
+    <path d="M142 246 L170 226" stroke="#d69f2f" stroke-width="26"/>
+    <!-- lens glint -->
+    <circle cx="166" cy="230" r="7" fill="#cfe0ec" stroke="#223948" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 278 L281 278 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#3f6c9a"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- broken banner behind (lowered / snapped) -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 320 L150 168" fill="none" stroke="#223948" stroke-width="14"/>
+    <path d="M78 320 L150 168" fill="none" stroke="#7a5a3a" stroke-width="8"/>
+    <!-- snapped tip, offset (break) -->
+    <path d="M158 150 L176 112" fill="none" stroke="#223948" stroke-width="14"/>
+    <path d="M158 150 L176 112" fill="none" stroke="#7a5a3a" stroke-width="8"/>
+    <!-- torn drooping flag -->
+    <path d="M150 168 L216 176 L198 198 L216 220 L150 214 Z" fill="#b23a2e" stroke="#223948" stroke-width="6"/>
+  </g>
+
+  <!-- deserting knight, striding away (back turned) -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cloak/torso -->
+    <path d="M150 220 Q122 222 118 262 L112 300 L150 300 L152 262 Q176 258 172 226 Z" fill="#2f4a5e"/>
+    <!-- back leg (trailing) -->
+    <path d="M120 296 L104 344 L124 344 L138 300 Z" fill="#26404f"/>
+    <!-- front leg (stepping forward) -->
+    <path d="M150 296 L166 342 L186 340 L168 296 Z" fill="#375568"/>
+    <!-- head with great-helm -->
+    <path d="M140 178 Q116 178 116 204 Q116 226 142 226 L166 226 L166 188 Q166 178 152 178 Z" fill="#c7d2da"/>
+    <!-- helm slits -->
+    <path d="M124 198 L154 198" stroke="#223948" stroke-width="5"/>
+    <path d="M124 210 L154 210" stroke="#223948" stroke-width="4"/>
+    <!-- drooping plume -->
+    <path d="M160 182 Q188 168 190 140 Q168 150 160 182 Z" fill="#b23a2e"/>
+  </g>
+</svg>

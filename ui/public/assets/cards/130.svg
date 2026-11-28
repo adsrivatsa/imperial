@@ -1,0 +1,33 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M11 278 L281 278 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#3f6c9a"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- little hearts -->
+  <g fill="#e06a86" stroke="#223948" stroke-width="4" stroke-linejoin="round">
+    <path d="M146 96 C140 84 122 86 122 100 C122 112 146 126 146 126 C146 126 170 112 170 100 C170 86 152 84 146 96 Z"/>
+    <path d="M60 158 c-4 -8 -16 -7 -16 2 c0 8 16 17 16 17 c0 0 16 -9 16 -17 c0 -9 -12 -10 -16 -2 z"/>
+    <path d="M232 158 c-4 -8 -16 -7 -16 2 c0 8 16 17 16 17 c0 0 16 -9 16 -17 c0 -9 -12 -10 -16 -2 z"/>
+  </g>
+
+  <!-- two interlocked gold rings -->
+  <g fill="none" stroke-linejoin="round">
+    <!-- left ring (drawn first) -->
+    <circle cx="116" cy="212" r="52" stroke="#223948" stroke-width="22"/>
+    <circle cx="116" cy="212" r="52" stroke="#f0c04a" stroke-width="13"/>
+    <circle cx="116" cy="212" r="52" stroke="#ffe08a" stroke-width="3"/>
+    <!-- right ring, overlapping (interlock illusion via arc order) -->
+    <circle cx="176" cy="212" r="52" stroke="#223948" stroke-width="22"/>
+    <circle cx="176" cy="212" r="52" stroke="#f0c04a" stroke-width="13"/>
+    <circle cx="176" cy="212" r="52" stroke="#ffe08a" stroke-width="3"/>
+    <!-- re-draw left ring's near arc on top to interlock -->
+    <path d="M150 172 A52 52 0 0 1 150 252" stroke="#223948" stroke-width="22"/>
+    <path d="M150 172 A52 52 0 0 1 150 252" stroke="#f0c04a" stroke-width="13"/>
+    <path d="M150 172 A52 52 0 0 1 150 252" stroke="#ffe08a" stroke-width="3"/>
+  </g>
+
+  <!-- x2 badge -->
+  <circle cx="146" cy="336" r="30" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <text x="146" y="346" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="28" fill="#223948" text-anchor="middle">x2</text>
+</svg>

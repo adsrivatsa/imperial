@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d97c38" stroke="#223948" stroke-width="8"/>
+  <path d="M11 270 L281 270 L281 380 A16 16 0 0 1 265 396 L27 396 A16 16 0 0 1 11 380 Z" fill="#bf6d31" opacity="0.55"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- crossed swords behind helmet -->
+  <g stroke="#223948" stroke-width="5" stroke-linejoin="round">
+    <g transform="rotate(40 146 190)">
+      <path d="M146 72 L154 92 L154 208 L138 208 L138 92 Z" fill="#d7dee3"/>
+      <rect x="121" y="207" width="50" height="12" rx="4" fill="#f2c14e"/>
+      <rect x="139" y="219" width="14" height="30" fill="#8a5a3c"/>
+      <circle cx="146" cy="253" r="8" fill="#f2c14e"/>
+    </g>
+    <g transform="rotate(-40 146 190)">
+      <path d="M146 72 L154 92 L154 208 L138 208 L138 92 Z" fill="#c3ccd3"/>
+      <rect x="121" y="207" width="50" height="12" rx="4" fill="#e0ad3e"/>
+      <rect x="139" y="219" width="14" height="30" fill="#734b31"/>
+      <circle cx="146" cy="253" r="8" fill="#e0ad3e"/>
+    </g>
+  </g>
+
+  <!-- plume -->
+  <path d="M146 128 C136 100 150 74 176 60 C168 82 176 96 188 100 C172 110 158 118 146 128 Z"
+        fill="#d0463a" stroke="#223948" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M146 128 C150 108 162 96 176 90 C168 100 170 110 178 114 C166 120 156 122 146 128 Z"
+        fill="#a83228"/>
+
+  <!-- great helm -->
+  <path d="M108 152 Q108 120 146 120 Q184 120 184 152 L184 206 Q184 224 146 228 Q108 224 108 206 Z"
+        fill="#c9d4dc" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+  <!-- shading on right -->
+  <path d="M158 122 Q184 128 184 152 L184 206 Q184 222 158 226 Q172 210 172 172 Q172 138 158 122 Z"
+        fill="#a9b7c1"/>
+  <!-- visor slit -->
+  <rect x="114" y="160" width="64" height="12" rx="4" fill="#223948"/>
+  <!-- vertical vent -->
+  <rect x="140" y="176" width="12" height="34" rx="4" fill="#223948"/>
+  <rect x="118" y="182" width="8" height="20" rx="3" fill="#223948"/>
+  <rect x="166" y="182" width="8" height="20" rx="3" fill="#223948"/>
+</svg>

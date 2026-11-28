@@ -1,0 +1,37 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- card frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d8b93a" stroke="#223948" stroke-width="8"/>
+  <path d="M7 269 L285 269 L285 380 A20 20 0 0 1 265 400 L27 400 A20 20 0 0 1 7 380 Z" fill="#bfa332"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- Resource Monopoly: hand taking a neat stack of identical resource cards -->
+  <!-- stack of green resource cards (offset, all same) -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <rect x="96" y="92" width="100" height="132" rx="12" fill="#3f8a36"/>
+    <rect x="88" y="100" width="100" height="132" rx="12" fill="#4a9740"/>
+    <rect x="80" y="108" width="100" height="132" rx="12" fill="#57a44b"/>
+    <!-- highlight on top card -->
+    <rect x="90" y="118" width="16" height="112" rx="8" fill="#6fb862" stroke="none"/>
+    <!-- resource dot icon on top card -->
+    <circle cx="130" cy="174" r="26" fill="#3f8a36"/>
+    <circle cx="130" cy="174" r="26" fill="none" stroke="#223948" stroke-width="5"/>
+    <circle cx="122" cy="166" r="7" fill="#6fb862" stroke="none"/>
+  </g>
+
+  <!-- grabbing hand reaching from lower right -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- fingers curling over the stack -->
+    <path d="M150 152 q22 -14 40 -4 q10 6 6 20 l-4 16 z" fill="#e8b98f"/>
+    <path d="M158 176 q24 -10 44 2 q9 7 3 19 l-8 14 z" fill="#e8b98f"/>
+    <!-- palm / hand mass -->
+    <path d="M150 196 C176 182 214 190 232 210 C250 230 246 262 224 274 C198 288 160 282 146 258 C138 244 140 210 150 196 Z" fill="#e8b98f"/>
+    <!-- thumb -->
+    <path d="M150 250 q-18 -2 -28 12 q-8 12 4 22 q14 10 30 -2 z" fill="#e0a97c"/>
+    <!-- knuckle shade -->
+    <path d="M224 216 C244 232 240 260 222 270 C238 258 240 232 224 216 Z" fill="#d69a6b" stroke="none"/>
+  </g>
+
+  <!-- effect badge x2 -->
+  <circle cx="146" cy="332" r="34" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <text x="146" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" fill="#223948">x2</text>
+</svg>

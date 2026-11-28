@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M7 278 H285 V380 Q285 400 265 400 H27 Q7 400 7 380 Z" fill="#41709f"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- crown emblem -->
+  <path d="M120 106 L120 100 L124 80 L135 96 L146 74 L157 96 L168 80 L172 100 L172 106 Z" fill="#f0c14b" stroke="#223948" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#d64c3f" stroke="#223948" stroke-width="3">
+    <circle cx="124" cy="80" r="4"/>
+    <circle cx="146" cy="74" r="4.5"/>
+    <circle cx="168" cy="80" r="4"/>
+  </g>
+
+  <!-- domed palace -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <path d="M100 150 A48 42 0 0 1 192 150 Z" fill="#cfd8de"/>
+    <rect x="104" y="150" width="84" height="18" fill="#d9cba6"/>
+    <rect x="40" y="168" width="212" height="20" rx="3" fill="#d9cba6"/>
+    <rect x="42" y="188" width="16" height="60" fill="#ece0c4"/>
+    <rect x="76" y="188" width="16" height="60" fill="#ece0c4"/>
+    <rect x="110" y="188" width="16" height="60" fill="#ece0c4"/>
+    <rect x="166" y="188" width="16" height="60" fill="#ece0c4"/>
+    <rect x="200" y="188" width="16" height="60" fill="#ece0c4"/>
+    <rect x="234" y="188" width="16" height="60" fill="#ece0c4"/>
+    <rect x="48" y="248" width="196" height="10" fill="#d9cba6"/>
+    <rect x="40" y="258" width="212" height="12" rx="3" fill="#c9b98f"/>
+  </g>
+
+  <!-- grand doorway -->
+  <path d="M126 248 V212 A20 20 0 0 1 166 212 V248 Z" fill="#2f5680" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- dome ribs -->
+  <g stroke="#a7b4be" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M146 110 V150"/>
+    <path d="M124 116 Q120 134 118 150"/>
+    <path d="M168 116 Q172 134 174 150"/>
+  </g>
+
+  <!-- level pips (5) -->
+  <g fill="#f4ecd4" stroke="#223948" stroke-width="3">
+    <circle cx="94" cy="360" r="10"/>
+    <circle cx="120" cy="360" r="10"/>
+    <circle cx="146" cy="360" r="10"/>
+    <circle cx="172" cy="360" r="10"/>
+    <circle cx="198" cy="360" r="10"/>
+  </g>
+</svg>

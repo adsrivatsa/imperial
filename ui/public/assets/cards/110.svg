@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="407" viewBox="0 0 292 407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 268H281V380a16 16 0 0 1-16 16H27a16 16 0 0 1-16-16Z" fill="#4b8f40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- fat golden wheat sheaf -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- splayed straw feet below the tie -->
+    <g stroke="#c58f2e" stroke-width="5" fill="none">
+      <path d="M140 216 Q120 236 116 256"/>
+      <path d="M144 218 Q136 238 134 258"/>
+      <path d="M148 218 Q156 238 158 258"/>
+      <path d="M152 216 Q172 236 176 256"/>
+    </g>
+
+    <!-- five grain ears fanned from the tie point (146,208) -->
+    <g transform="rotate(-42 146 208)">
+      <path d="M146,96 Q170,130 162,176 Q146,188 130,176 Q122,130 146,96 Z" fill="#d8a832"/>
+      <path d="M146,112 l16,10 M146,112 l-16,10 M146,134 l16,10 M146,134 l-16,10 M146,156 l14,9 M146,156 l-14,9" stroke="#a8741f" stroke-width="4"/>
+    </g>
+    <g transform="rotate(-21 146 208)">
+      <path d="M146,90 Q170,124 162,170 Q146,182 130,170 Q122,124 146,90 Z" fill="#e6b73e"/>
+      <path d="M146,106 l16,10 M146,106 l-16,10 M146,128 l16,10 M146,128 l-16,10 M146,150 l14,9 M146,150 l-14,9" stroke="#a8741f" stroke-width="4"/>
+    </g>
+    <g>
+      <path d="M146,84 Q172,120 163,168 Q146,182 129,168 Q120,120 146,84 Z" fill="#f0c64c"/>
+      <path d="M146,100 l17,10 M146,100 l-17,10 M146,124 l17,10 M146,124 l-17,10 M146,148 l15,9 M146,148 l-15,9" stroke="#a8741f" stroke-width="4"/>
+    </g>
+    <g transform="rotate(21 146 208)">
+      <path d="M146,90 Q170,124 162,170 Q146,182 130,170 Q122,124 146,90 Z" fill="#e6b73e"/>
+      <path d="M146,106 l16,10 M146,106 l-16,10 M146,128 l16,10 M146,128 l-16,10 M146,150 l14,9 M146,150 l-14,9" stroke="#a8741f" stroke-width="4"/>
+    </g>
+    <g transform="rotate(42 146 208)">
+      <path d="M146,96 Q170,130 162,176 Q146,188 130,176 Q122,130 146,96 Z" fill="#d8a832"/>
+      <path d="M146,112 l16,10 M146,112 l-16,10 M146,134 l16,10 M146,134 l-16,10 M146,156 l14,9 M146,156 l-14,9" stroke="#a8741f" stroke-width="4"/>
+    </g>
+
+    <!-- tie band -->
+    <rect x="126" y="196" width="40" height="26" rx="9" fill="#b5793a"/>
+    <line x1="146" y1="198" x2="146" y2="220" stroke="#8a5a28" stroke-width="4"/>
+
+    <!-- water drops falling from upper-left -->
+    <path d="M80,96 C92,114 93,132 80,132 C67,132 68,114 80,96 Z" fill="#7cc3ec"/>
+    <path d="M106,72 C116,88 117,104 106,104 C95,104 96,88 106,72 Z" fill="#9ad3f2"/>
+    <path d="M72,150 C82,166 83,182 72,182 C61,182 62,166 72,150 Z" fill="#7cc3ec"/>
+  </g>
+
+  <!-- highlight glints on drops (drawn without outline) -->
+  <g fill="#d6eefb">
+    <ellipse cx="76" cy="118" rx="3" ry="6"/>
+    <ellipse cx="102" cy="92" rx="3" ry="5"/>
+    <ellipse cx="68" cy="170" rx="3" ry="5"/>
+  </g>
+
+  <!-- badge -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <circle cx="146" cy="332" r="33" fill="#f4ecd4"/>
+    <text x="146" y="345" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" fill="#223948" text-anchor="middle" stroke="none">x2</text>
+  </g>
+</svg>

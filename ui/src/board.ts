@@ -441,26 +441,27 @@ export function renderVertexPlacement(vp: IVertexPlacement, removed = false) {
             break;
 
         case VertexPlacementType.City:
-            assets.assignTexture(sprite, assets.city[urlColor]);
+            // A metropolis replaces the city building outright (discipline-
+            // coloured), so swap the base texture rather than overlaying it —
+            // overlaying doubles the two building shapes.
+            if (vp.Metropolis) {
+                assets.assignTexture(
+                    sprite,
+                    assets.metropolis[vp.Metropolis],
+                );
+            } else {
+                assets.assignTexture(sprite, assets.city[urlColor]);
+            }
             sprite.scale.set(50 / sprite.width);
 
             if (vp.Wall) {
                 const wallSprite = new PIXI.Sprite();
-                assets.assignTexture(wallSprite, assets.wall);
+                assets.assignTexture(wallSprite, assets.wall[urlColor]);
                 wallSprite.anchor.x = sprite.anchor.x;
-                wallSprite.anchor.y = sprite.anchor.y;
+                // Seat the rampart low, in front of the building base, so the
+                // city/metropolis still reads clearly above it.
+                wallSprite.anchor.y = 0.34;
                 sprite.addChild(wallSprite);
-            }
-
-            if (vp.Metropolis) {
-                const metroSprite = new PIXI.Sprite();
-                assets.assignTexture(
-                    metroSprite,
-                    assets.metropolis[vp.Metropolis],
-                );
-                metroSprite.anchor.x = sprite.anchor.x;
-                metroSprite.anchor.y = sprite.anchor.y;
-                sprite.addChild(metroSprite);
             }
 
             break;

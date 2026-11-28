@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="407" viewBox="0 0 292 407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 268H281V380a16 16 0 0 1-16 16H27a16 16 0 0 1-16-16Z" fill="#4b8f40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- swap arrows behind tokens -->
+  <g fill="none" stroke="#e2833a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104,124 Q146,98 186,122"/>
+    <path d="M188,246 Q146,272 106,248"/>
+  </g>
+  <g fill="#e2833a" stroke="#223948" stroke-width="4" stroke-linejoin="round">
+    <path d="M186,122 l16,-6 -3,18 z"/>
+    <path d="M106,248 l-16,6 3,-18 z"/>
+  </g>
+
+  <!-- number tokens -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <circle cx="104" cy="185" r="42" fill="#f2e6c8"/>
+    <circle cx="104" cy="185" r="42" fill="none" stroke="#d8c398" stroke-width="0"/>
+    <text x="104" y="200" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="48" fill="#223948" text-anchor="middle" stroke="none">3</text>
+    <circle cx="188" cy="185" r="42" fill="#f2e6c8"/>
+    <text x="188" y="200" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="48" fill="#223948" text-anchor="middle" stroke="none">5</text>
+  </g>
+</svg>

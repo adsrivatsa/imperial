@@ -1,0 +1,52 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- frame -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d8b93a" stroke="#223948" stroke-width="8"/>
+  <path d="M7 269 L285 269 L285 380 A20 20 0 0 1 265 400 L27 400 A20 20 0 0 1 7 380 Z" fill="#bfa332"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- merchant head peeking behind fan -->
+  <g stroke="#223948" stroke-width="7" stroke-linejoin="round">
+    <!-- hat / cap -->
+    <path d="M112 120 Q146 92 180 120 L180 126 L112 126 Z" fill="#b5713a"/>
+    <path d="M108 124 L184 124 L184 132 L108 132 Z" fill="#8a5228"/>
+    <!-- face -->
+    <circle cx="146" cy="150" r="30" fill="#e8b98f"/>
+  </g>
+  <g fill="#223948">
+    <circle cx="136" cy="150" r="3.4"/>
+    <circle cx="156" cy="150" r="3.4"/>
+  </g>
+  <path d="M137 162 Q146 169 155 162" fill="none" stroke="#223948" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- fan of cards (pivot low center) -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <g transform="translate(146,300) rotate(-38)">
+      <rect x="-19" y="-112" width="38" height="118" rx="8" fill="#f4ecd4"/>
+      <circle cx="0" cy="-88" r="10" fill="#d0492b" stroke-width="4"/>
+    </g>
+    <g transform="translate(146,300) rotate(-19)">
+      <rect x="-19" y="-112" width="38" height="118" rx="8" fill="#f4ecd4"/>
+      <circle cx="0" cy="-88" r="10" fill="#57a44b" stroke-width="4"/>
+    </g>
+    <g transform="translate(146,300) rotate(0)">
+      <rect x="-19" y="-112" width="38" height="118" rx="8" fill="#f4ecd4"/>
+      <circle cx="0" cy="-88" r="10" fill="#f2c94c" stroke-width="4"/>
+    </g>
+    <g transform="translate(146,300) rotate(19)">
+      <rect x="-19" y="-112" width="38" height="118" rx="8" fill="#f4ecd4"/>
+      <circle cx="0" cy="-88" r="10" fill="#4a7fb5" stroke-width="4"/>
+    </g>
+    <g transform="translate(146,300) rotate(38)">
+      <rect x="-19" y="-112" width="38" height="118" rx="8" fill="#f4ecd4"/>
+      <circle cx="0" cy="-88" r="10" fill="#b5713a" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- coin purse peeking bottom right -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <path d="M212 322 Q198 322 196 344 Q196 372 224 372 Q252 372 252 344 Q250 322 236 322 Z" fill="#8a5228"/>
+    <path d="M212 322 L212 314 L236 314 L236 322 Z" fill="#6d4020"/>
+    <circle cx="224" cy="348" r="13" fill="#f2c94c"/>
+    <circle cx="224" cy="348" r="6.5" fill="none" stroke="#caa032" stroke-width="3"/>
+  </g>
+</svg>

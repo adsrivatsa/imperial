@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="407" viewBox="0 0 292 407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#57a44b" stroke="#223948" stroke-width="8"/>
+  <path d="M11 268H281V380a16 16 0 0 1-16 16H27a16 16 0 0 1-16-16Z" fill="#4b8f40"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pickaxe 1 -->
+    <g transform="rotate(-32 146 176)">
+      <rect x="138" y="108" width="16" height="150" rx="8" fill="#b5793a"/>
+      <path d="M100,116 Q146,86 192,116 L186,126 Q146,102 106,126 Z" fill="#b8c4cc"/>
+    </g>
+    <!-- pickaxe 2 -->
+    <g transform="rotate(32 146 176)">
+      <rect x="138" y="108" width="16" height="150" rx="8" fill="#a86a2f"/>
+      <path d="M100,116 Q146,86 192,116 L186,126 Q146,102 106,126 Z" fill="#a7b4bd"/>
+    </g>
+
+    <!-- ore chunks -->
+    <path d="M96,214 L120,200 L142,214 L134,246 L104,248 Z" fill="#8f9ba3"/>
+    <path d="M146,220 L172,206 L198,222 L190,250 L152,250 Z" fill="#7c888f"/>
+    <circle cx="116" cy="226" r="4" fill="#e8b83a" stroke="none"/>
+    <circle cx="126" cy="236" r="3.5" fill="#e8b83a" stroke="none"/>
+    <circle cx="170" cy="230" r="4" fill="#e8b83a" stroke="none"/>
+    <circle cx="180" cy="240" r="3.5" fill="#e8b83a" stroke="none"/>
+  </g>
+
+  <!-- badge -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <circle cx="146" cy="332" r="33" fill="#f4ecd4"/>
+    <text x="146" y="345" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" fill="#223948" text-anchor="middle" stroke="none">x2</text>
+  </g>
+</svg>

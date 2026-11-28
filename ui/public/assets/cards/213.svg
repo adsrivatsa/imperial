@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#4a7fb5" stroke="#223948" stroke-width="8"/>
+  <path d="M7 278 H285 V380 Q285 400 265 400 H27 Q7 400 7 380 Z" fill="#41709f"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- twin towers + curtain wall, crenellated -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <path d="M56 258 L56 138 L68 138 L68 148 L76 148 L76 138 L88 138 L88 148 L96 148 L96 138 L108 138 L108 258 Z" fill="#ece0c4"/>
+    <path d="M184 258 L184 138 L196 138 L196 148 L204 148 L204 138 L216 138 L216 148 L224 148 L224 138 L236 138 L236 258 Z" fill="#ece0c4"/>
+    <path d="M108 258 L108 178 L124 178 L124 188 L138 188 L138 178 L154 178 L154 188 L168 188 L168 178 L184 178 L184 258 Z" fill="#d9cba6"/>
+    <rect x="42" y="258" width="208" height="12" rx="3" fill="#c9b98f"/>
+  </g>
+
+  <!-- gate -->
+  <path d="M122 258 V214 A24 24 0 0 1 170 214 V258 Z" fill="#2f5680" stroke="#223948" stroke-width="6" stroke-linejoin="round"/>
+  <!-- portcullis -->
+  <g stroke="#9fb0bd" stroke-width="3" stroke-linecap="round">
+    <line x1="132" y1="216" x2="132" y2="258"/>
+    <line x1="146" y1="210" x2="146" y2="258"/>
+    <line x1="160" y1="216" x2="160" y2="258"/>
+    <line x1="124" y1="228" x2="168" y2="228"/>
+    <line x1="124" y1="243" x2="168" y2="243"/>
+  </g>
+
+  <!-- arrow slits -->
+  <g fill="#2f5680" stroke="#223948" stroke-width="3">
+    <rect x="76" y="176" width="12" height="26" rx="5"/>
+    <rect x="204" y="176" width="12" height="26" rx="5"/>
+  </g>
+
+  <!-- flags -->
+  <g stroke="#223948" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="82" y1="138" x2="82" y2="116"/>
+    <path d="M82 118 L104 124 L82 130 Z" fill="#d97c38"/>
+    <line x1="210" y1="138" x2="210" y2="116"/>
+    <path d="M210 118 L232 124 L210 130 Z" fill="#d97c38"/>
+  </g>
+
+  <!-- level pips (3) -->
+  <g fill="#f4ecd4" stroke="#223948" stroke-width="3">
+    <circle cx="120" cy="360" r="10"/>
+    <circle cx="146" cy="360" r="10"/>
+    <circle cx="172" cy="360" r="10"/>
+  </g>
+</svg>

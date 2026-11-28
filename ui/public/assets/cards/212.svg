@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 407" width="292" height="407">
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#d8b93a" stroke="#223948" stroke-width="8"/>
+  <path d="M7 278 H285 V380 Q285 400 265 400 H27 Q7 400 7 380 Z" fill="#c0a232"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#f4ecd4" stroke-width="5" opacity="0.9"/>
+
+  <!-- globe finial -->
+  <g stroke="#223948" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="146" y1="96" x2="146" y2="112"/>
+    <circle cx="146" cy="82" r="14" fill="#6fb7d8"/>
+  </g>
+  <g stroke="#2f6f95" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M132 82 h28"/>
+    <path d="M146 68 v28"/>
+    <path d="M146 68 C138 74 138 90 146 96"/>
+    <path d="M146 68 C154 74 154 90 146 96"/>
+  </g>
+
+  <!-- grand exchange hall -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round">
+    <path d="M46 158 L146 110 L246 158 Z" fill="#ece0c4"/>
+    <rect x="44" y="158" width="204" height="20" rx="3" fill="#d9cba6"/>
+    <rect x="60" y="178" width="172" height="80" fill="#ece0c4"/>
+    <path d="M74 258 V214 A19 19 0 0 1 112 214 V258 Z" fill="#8a5a24"/>
+    <path d="M122 258 V202 A24 24 0 0 1 170 202 V258 Z" fill="#8a5a24"/>
+    <path d="M180 258 V214 A19 19 0 0 1 218 214 V258 Z" fill="#8a5a24"/>
+    <rect x="42" y="258" width="208" height="12" rx="3" fill="#c9b98f"/>
+  </g>
+
+  <!-- hanging scales in central arch -->
+  <g stroke="#223948" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="146" y1="196" x2="146" y2="206"/>
+    <line x1="131" y1="206" x2="161" y2="206" stroke="#c99a2a" stroke-width="7"/>
+    <line x1="131" y1="206" x2="131" y2="220"/>
+    <line x1="161" y1="206" x2="161" y2="220"/>
+    <path d="M120 220 A11 7 0 0 0 142 220 Z" fill="#f0c14b"/>
+    <path d="M150 220 A11 7 0 0 0 172 220 Z" fill="#f0c14b"/>
+    <circle cx="146" cy="197" r="4" fill="#f0c14b"/>
+  </g>
+
+  <!-- level pips (5) -->
+  <g fill="#f4ecd4" stroke="#223948" stroke-width="3">
+    <circle cx="94" cy="360" r="10"/>
+    <circle cx="120" cy="360" r="10"/>
+    <circle cx="146" cy="360" r="10"/>
+    <circle cx="172" cy="360" r="10"/>
+    <circle cx="198" cy="360" r="10"/>
+  </g>
+</svg>

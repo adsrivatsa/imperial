@@ -1,0 +1,36 @@
+<svg width="292" height="407" viewBox="0 0 292 407" xmlns="http://www.w3.org/2000/svg">
+  <!-- ===== Award card frame ===== -->
+  <rect x="7" y="7" width="278" height="393" rx="20" fill="#efe3c3" stroke="#223948" stroke-width="8"/>
+  <path d="M7 269 L285 269 L285 380 A20 20 0 0 1 265 400 L27 400 A20 20 0 0 1 7 380 Z" fill="#d2c8ac"/>
+  <rect x="24" y="24" width="244" height="359" rx="12" fill="none" stroke="#c9a94a" stroke-width="5" opacity="0.9"/>
+
+  <!-- ===== Crossed swords (behind shield) ===== -->
+  <g stroke="#223948" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g id="sword-left" transform="translate(146,220) rotate(-42)">
+      <path d="M-9 -20 L0 -128 L9 -20 Z" fill="#c0c9d0"/>
+      <line x1="0" y1="-28" x2="0" y2="-118" stroke="#93a0aa" stroke-width="3"/>
+      <rect x="-31" y="-20" width="62" height="11" rx="3" fill="#e8b23a"/>
+      <rect x="-6" y="-9" width="12" height="48" fill="#8a5a2b"/>
+      <circle cx="0" cy="46" r="11" fill="#e8b23a"/>
+    </g>
+    <g id="sword-right" transform="translate(146,220) rotate(42)">
+      <path d="M-9 -20 L0 -128 L9 -20 Z" fill="#c0c9d0"/>
+      <line x1="0" y1="-28" x2="0" y2="-118" stroke="#93a0aa" stroke-width="3"/>
+      <rect x="-31" y="-20" width="62" height="11" rx="3" fill="#e8b23a"/>
+      <rect x="-6" y="-9" width="12" height="48" fill="#8a5a2b"/>
+      <circle cx="0" cy="46" r="11" fill="#e8b23a"/>
+    </g>
+  </g>
+
+  <!-- ===== Central shield ===== -->
+  <g stroke="#223948" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104 132 H188 V182 C188 218 168 242 146 254 C124 242 104 218 104 182 Z" fill="#e8b23a"/>
+    <path d="M146 132 H188 V182 C188 218 168 242 146 254 Z" fill="#c9902a" stroke="none"/>
+    <path d="M104 132 H188 V182 C188 218 168 242 146 254 C124 242 104 218 104 182 Z" fill="none"/>
+    <circle cx="146" cy="186" r="16" fill="#f4ecd4" stroke-width="5"/>
+  </g>
+
+  <!-- ===== VP badge ===== -->
+  <circle cx="146" cy="332" r="34" fill="#f4ecd4" stroke="#223948" stroke-width="6"/>
+  <text x="146" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="34" fill="#223948">+2</text>
+</svg>
