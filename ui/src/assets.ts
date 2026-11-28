@@ -69,7 +69,8 @@ export function assignTexture(
     const g = new PIXI.Graphics();
     g.beginFill(0xffffff, 0.1);
     g.drawRect(0, 0, s.width, s.height);
-    sprite.texture = canvas.app.generateRenderTexture(g);
+    dummyTex = canvas.app.generateRenderTexture(g);
+    sprite.texture = dummyTex;
 
     let fullLoaded = false;
     if (s.blurDataURL?.startsWith("data:")) {
@@ -77,14 +78,21 @@ export function assignTexture(
             width: s.width,
             height: s.height,
         }).then((tex) => {
-            if (!fullLoaded) {
-                sprite.texture = tex;
-                canvas.app.markDirty();
+            if (fullLoaded || sprite.destroyed) {
+                tex.destroy(true);
+                return;
             }
+            sprite.texture = tex;
+            if (dummyTex) {
+                dummyTex.destroy(true);
+                dummyTex = undefined;
+            }
+            blurTex = tex;
+            canvas.app.markDirty();
         });
     }
 
-    // Requet texture
+    // Request texture
     getTexture(s).then((tex) => {
         fullLoaded = true;
         setTexture(tex);
