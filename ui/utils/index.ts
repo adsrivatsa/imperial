@@ -115,6 +115,10 @@ export function hexToUrlString(hex: string): string {
             return "plum";
         case "26eded":
             return "cyan";
+        case "ffffff":
+            return "white";
+        case "000000":
+            return "black";
     }
 
     return "red";

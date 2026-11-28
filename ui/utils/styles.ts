@@ -9,6 +9,10 @@ export const playerColors: { [key: string]: string } = {
     green: "bg-green-200",
     yellow: "bg-yellow-200",
     blue: "bg-blue-200",
+    plum: "bg-fuchsia-200",
+    cyan: "bg-cyan-200",
+    white: "bg-slate-100",
+    black: "bg-slate-700",
 };
 
 export const seaBackgroundColor = "bg-blue-400";
