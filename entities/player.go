@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"math/rand"
+	"sync"
 	"sync/atomic"
 
 	"github.com/vmihailenco/msgpack/v5"
@@ -23,6 +24,7 @@ type (
 
 		PendingAction  *PlayerAction    `msgpack:"-"`
 		MessageChannel chan []byte      `msgpack:"-"`
+		msgMu          sync.RWMutex     `msgpack:"-"`
 		Expect         chan interface{} `msgpack:"-"`
 
 		BuildablesLeft map[BuildableType]int `msgpack:"-"`
@@ -376,10 +378,24 @@ func (p *Player) SendMessage(msg *Message) {
 }
 
 func (p *Player) SendBytes(bytes []byte) {
+	p.msgMu.RLock()
+	ch := p.MessageChannel
+	p.msgMu.RUnlock()
+	if ch == nil {
+		return
+	}
 	select {
-	case p.MessageChannel <- bytes:
+	case ch <- bytes:
 	default:
 	}
+}
+
+func (p *Player) ResetMessageChannel() chan []byte {
+	ch := make(chan []byte, 1024)
+	p.msgMu.Lock()
+	p.MessageChannel = ch
+	p.msgMu.Unlock()
+	return ch
 }
 
 func (p *Player) GetIsBot() bool {

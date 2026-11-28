@@ -49,10 +49,11 @@ type (
 		SpecialBuildPhase   bool
 		SpecialBuildStarter *entities.Player
 
-		Ticker      *time.Ticker
-		TickerPause bool
-		TickerStop  chan bool
-		TimerVals   TimerValues
+		Ticker         *time.Ticker
+		TickerPause    bool
+		TickerStop     chan bool
+		tickerStopOnce sync.Once
+		TimerVals      TimerValues
 
 		DispCoordMap map[entities.Coordinate]entities.FloatCoordinate
 
@@ -281,6 +282,9 @@ func (game *Game) InitGraph() {
 // Clean up and terminate the game
 // Mutex must be locked
 func (g *Game) Terminate() {
+	g.mutex.Lock()
+	defer g.mutex.Unlock()
+
 	log.Println("Terminating Game", g.ID)
 
 	if !g.Initialized {
@@ -288,7 +292,11 @@ func (g *Game) Terminate() {
 	}
 
 	g.Initialized = false
-	g.TickerStop <- true
+	g.tickerStopOnce.Do(func() {
+		if g.TickerStop != nil {
+			close(g.TickerStop)
+		}
+	})
 
 	for _, p := range g.Players {
 		p.Initialized = false
@@ -391,9 +399,9 @@ func (g *Game) ReplacePlayer(p *entities.Player) (*entities.Player, error) {
 
 	for _, player := range g.Players {
 		if player.Id == p.Id {
-			// Re-initialize the player's channel
-			close(player.MessageChannel)
-			player.MessageChannel = make(chan []byte, 1024)
+			// Re-initialize the player's channel safely without closing the old one
+			// (concurrent senders may still reference it; old WritePump exits via Disconnect).
+			player.ResetMessageChannel()
 			return player, nil
 		}
 	}
