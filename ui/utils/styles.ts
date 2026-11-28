@@ -9,6 +9,10 @@ export const playerColors: { [key: string]: string } = {
     green: "bg-green-200",
     yellow: "bg-yellow-200",
     blue: "bg-blue-200",
+    plum: "bg-fuchsia-200",
+    cyan: "bg-cyan-200",
+    orange: "bg-orange-200",
+    brown: "bg-amber-200",
 };
 
 export const seaBackgroundColor = "bg-blue-400";
@@ -20,4 +24,6 @@ export const gridCols: { [key: number]: string } = {
     4: "md:grid-cols-4",
     5: "md:grid-cols-5",
     6: "md:grid-cols-6",
+    7: "md:grid-cols-7",
+    8: "md:grid-cols-8",
 };

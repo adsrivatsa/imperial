@@ -85,9 +85,14 @@ function intialize(commandHub: CommandHub) {
     // State window
     const WINDOW_HEIGHT = lastKnownStates!.length * 80 + 15;
 
-    players = new Array(6);
-    if ((lastKnownStates?.length || 4) > 4) {
-        WINDOW_SCALE = 1;
+    players = new Array(8);
+    const numPlayers = lastKnownStates?.length || 4;
+    if (numPlayers > 6) {
+        WINDOW_SCALE = 0.68;
+    } else if (numPlayers > 4) {
+        WINDOW_SCALE = 0.95;
+    } else {
+        WINDOW_SCALE = 1.08;
     }
 
     container = new PIXI.Container();
@@ -146,8 +151,11 @@ function intialize(commandHub: CommandHub) {
     bankSprite.anchor.y = 0.5;
     bankSprite.x = 45;
     bankSprite.y = 45;
-    bankContainer.x = canvas.getWidth() - 20 - 90;
-    bankContainer.y = WINDOW_HEIGHT * WINDOW_SCALE + container.y + 20;
+    const bankScale = numPlayers > 6 ? 0.78 : 1;
+    bankContainer.scale.set(bankScale);
+    bankContainer.x = canvas.getWidth() - 20 - 90 * bankScale;
+    bankContainer.y =
+        WINDOW_HEIGHT * WINDOW_SCALE + container.y + (numPlayers > 6 ? 8 : 20);
     bankContainer.zIndex = 900;
     bankContainer.addChild(bankSprite);
     canvas.app.stage.addChild(bankContainer);

@@ -17,7 +17,7 @@ func (hub *WsHub) StartBot() error {
 	}
 
 	playerNumber := hub.DisconnectOtherClients(botname, "Remove duplicate bot.")
-	if playerNumber < 0 || playerNumber >= 6 || playerNumber >= hub.Game.Settings.MaxPlayers {
+	if playerNumber < 0 || playerNumber >= 8 || playerNumber >= hub.Game.Settings.MaxPlayers {
 		return errors.New("too many players to add bot")
 	}
 

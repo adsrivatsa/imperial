@@ -24,6 +24,8 @@ const AVATAR_BG: Record<string, string> = {
     blue: "bg-[#1E529B] text-white",
     orange: "bg-[#F6943F] text-white",
     purple: "bg-[#7C3AED] text-white",
+    cyan: "bg-[#26eded] text-[#0F2342]",
+    brown: "bg-[#9a5b25] text-white",
 };
 
 const PlayerList: FunctionComponent<{

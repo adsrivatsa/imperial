@@ -134,6 +134,8 @@ import roadGreen from "../public/assets/tile-tex/road-green.svg";
 import roadYellow from "../public/assets/tile-tex/road-yellow.svg";
 import roadPlum from "../public/assets/tile-tex/road-plum.svg";
 import roadCyan from "../public/assets/tile-tex/road-cyan.svg";
+import roadOrange from "../public/assets/tile-tex/road-orange.svg";
+import roadBrown from "../public/assets/tile-tex/road-brown.svg";
 
 export enum ROAD {
     ROAD = "road",
@@ -148,6 +150,8 @@ export const road: { [key: string | ROAD]: StaticImageData } = {
     yellow: roadYellow,
     plum: roadPlum,
     cyan: roadCyan,
+    orange: roadOrange,
+    brown: roadBrown,
 };
 road[ROAD.BEACH] = roadBeach;
 road[ROAD.ROAD] = roadRoad;
@@ -162,6 +166,8 @@ import houseGreen from "../public/assets/house/house-green.svg";
 import houseYellow from "../public/assets/house/house-yellow.svg";
 import housePlum from "../public/assets/house/house-plum.svg";
 import houseCyan from "../public/assets/house/house-cyan.svg";
+import houseOrange from "../public/assets/house/house-orange.svg";
+import houseBrown from "../public/assets/house/house-brown.svg";
 
 export const house: { [key: string]: StaticImageData } = {
     red: houseRed,
@@ -170,6 +176,8 @@ export const house: { [key: string]: StaticImageData } = {
     yellow: houseYellow,
     plum: housePlum,
     cyan: houseCyan,
+    orange: houseOrange,
+    brown: houseBrown,
 };
 
 /******************** City *******************************************/
@@ -180,6 +188,8 @@ import cityGreen from "../public/assets/city/city-green.svg";
 import cityYellow from "../public/assets/city/city-yellow.svg";
 import cityPlum from "../public/assets/city/city-plum.svg";
 import cityCyan from "../public/assets/city/city-cyan.svg";
+import cityOrange from "../public/assets/city/city-orange.svg";
+import cityBrown from "../public/assets/city/city-brown.svg";
 
 export const city: { [key: string]: StaticImageData } = {
     red: cityRed,
@@ -188,6 +198,8 @@ export const city: { [key: string]: StaticImageData } = {
     yellow: cityYellow,
     plum: cityPlum,
     cyan: cityCyan,
+    orange: cityOrange,
+    brown: cityBrown,
 };
 
 /******************** Knight *******************************************/
@@ -198,18 +210,24 @@ import knight1Green from "../public/assets/knight/1-green.svg";
 import knight1Yellow from "../public/assets/knight/1-yellow.svg";
 import knight1Plum from "../public/assets/knight/1-plum.svg";
 import knight1Cyan from "../public/assets/knight/1-cyan.svg";
+import knight1Orange from "../public/assets/knight/1-orange.svg";
+import knight1Brown from "../public/assets/knight/1-brown.svg";
 import knight2Red from "../public/assets/knight/2-red.svg";
 import knight2Blue from "../public/assets/knight/2-blue.svg";
 import knight2Green from "../public/assets/knight/2-green.svg";
 import knight2Yellow from "../public/assets/knight/2-yellow.svg";
 import knight2Plum from "../public/assets/knight/2-plum.svg";
 import knight2Cyan from "../public/assets/knight/2-cyan.svg";
+import knight2Orange from "../public/assets/knight/2-orange.svg";
+import knight2Brown from "../public/assets/knight/2-brown.svg";
 import knight3Red from "../public/assets/knight/3-red.svg";
 import knight3Blue from "../public/assets/knight/3-blue.svg";
 import knight3Green from "../public/assets/knight/3-green.svg";
 import knight3Yellow from "../public/assets/knight/3-yellow.svg";
 import knight3Plum from "../public/assets/knight/3-plum.svg";
 import knight3Cyan from "../public/assets/knight/3-cyan.svg";
+import knight3Orange from "../public/assets/knight/3-orange.svg";
+import knight3Brown from "../public/assets/knight/3-brown.svg";
 
 import knightDisabledS from "../public/assets/knight/disabled.svg";
 export const knightDisabled = knightDisabledS;
@@ -223,6 +241,8 @@ export const knight: { [level: number]: { [color: string]: StaticImageData } } =
             yellow: knight1Yellow,
             plum: knight1Plum,
             cyan: knight1Cyan,
+            orange: knight1Orange,
+            brown: knight1Brown,
         },
         2: {
             red: knight2Red,
@@ -231,6 +251,8 @@ export const knight: { [level: number]: { [color: string]: StaticImageData } } =
             yellow: knight2Yellow,
             plum: knight2Plum,
             cyan: knight2Cyan,
+            orange: knight2Orange,
+            brown: knight2Brown,
         },
         3: {
             red: knight3Red,
@@ -239,6 +261,8 @@ export const knight: { [level: number]: { [color: string]: StaticImageData } } =
             yellow: knight3Yellow,
             plum: knight3Plum,
             cyan: knight3Cyan,
+            orange: knight3Orange,
+            brown: knight3Brown,
         },
     };
 
@@ -250,6 +274,8 @@ import merchantGreen from "../public/assets/merchant/green.svg";
 import merchantYellow from "../public/assets/merchant/yellow.svg";
 import merchantPlum from "../public/assets/merchant/plum.svg";
 import merchantCyan from "../public/assets/merchant/cyan.svg";
+import merchantOrange from "../public/assets/merchant/orange.svg";
+import merchantBrown from "../public/assets/merchant/brown.svg";
 
 export const merchant: { [key: string]: StaticImageData } = {
     red: merchantRed,
@@ -258,6 +284,8 @@ export const merchant: { [key: string]: StaticImageData } = {
     yellow: merchantYellow,
     plum: merchantPlum,
     cyan: merchantCyan,
+    orange: merchantOrange,
+    brown: merchantBrown,
 };
 
 /******************************* Metropolis ***************************/
@@ -427,6 +455,8 @@ import buttonsBgGreen from "../public/assets/buttons/bg/green.svg";
 import buttonsBgYellow from "../public/assets/buttons/bg/yellow.svg";
 import buttonsBgPlum from "../public/assets/buttons/bg/plum.svg";
 import buttonsBgCyan from "../public/assets/buttons/bg/cyan.svg";
+import buttonsBgOrange from "../public/assets/buttons/bg/orange.svg";
+import buttonsBgBrown from "../public/assets/buttons/bg/brown.svg";
 
 export const buttonsBg: { [key: string]: StaticImageData } = {
     red: buttonsBgRed,
@@ -435,6 +465,8 @@ export const buttonsBg: { [key: string]: StaticImageData } = {
     yellow: buttonsBgYellow,
     plum: buttonsBgPlum,
     cyan: buttonsBgCyan,
+    orange: buttonsBgOrange,
+    brown: buttonsBgBrown,
 };
 
 /************************* Dice ************************************/
