@@ -85,11 +85,13 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
     };
 
     app.renderRecursive = (o: PIXI.DisplayObject) => {
-        o.render(app.renderer as PIXI.Renderer);
-
-        if (o instanceof PIXI.Container) {
-            o.children.forEach((s) => app.renderRecursive(s));
-        }
+        if (!o || o.destroyed) return;
+        const renderer = app.renderer as PIXI.Renderer;
+        renderer.render(o, {
+            clear: false,
+            skipUpdateTransform: true,
+        });
+        renderer.objectRenderer.lastObjectRendered = app.stage;
     };
 
     const invalidateCache = new Set<PIXI.DisplayObject>();

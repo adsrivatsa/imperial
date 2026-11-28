@@ -121,7 +121,7 @@ const diceFlashFun = (delta: number) => {
     }
     whiteDiceInner.tint = redDiceInner.tint;
 
-    diceContainer.render(canvas.app.renderer as PIXI.Renderer);
+    canvas.app.renderRecursive(diceContainer);
 };
 
 let flashing = false;
