@@ -71,6 +71,10 @@ type (
 		WhiteDie *entities.WeightedDie
 		EventDie *entities.WeightedDie
 
+		// Balanced dice decks (used when Settings.EnableKarma is true)
+		diceDeck      []dicePair
+		eventDiceDeck []int
+
 		mutex       sync.Mutex
 		ActionMutex sync.Mutex
 	}

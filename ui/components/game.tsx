@@ -629,7 +629,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                     "Special Build Phase",
                                     "SpecialBuild",
                                 )}
-                                {getCheckBox("Enable Karma", "EnableKarma")}
+                                {getCheckBox("Balanced Dice", "EnableKarma")}
                                 {getCheckBox("Advanced", "Advanced")}
                             </div>
 
