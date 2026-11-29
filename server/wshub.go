@@ -42,12 +42,23 @@ type WsHub struct {
 
 	// List of banned users
 	BannedUsers sync.Map
+
+	// Randomized color palette order for this lobby/game
+	ColorOrder []string
+}
+
+func (h *WsHub) GetColor(order uint16) string {
+	if len(h.ColorOrder) == 0 {
+		return entities.GetColor(order)
+	}
+	return h.ColorOrder[int(order)%len(h.ColorOrder)]
 }
 
 func (s *Server) NewWsHub(id string) *WsHub {
 	hub := &WsHub{
 		Clients:    sync.Map{},
 		NumClients: 0,
+		ColorOrder: entities.ShuffledColors(),
 		Game: game.Game{
 			ID:          id,
 			Initialized: false,
@@ -230,7 +241,7 @@ func (h *WsHub) Unregister(client *WsClient) {
 			p := key.(*WsClient).Player
 			if p != nil && p.Order > client.Player.Order {
 				p.Order--
-				p.Color = entities.GetColor(p.Order)
+				p.Color = h.GetColor(p.Order)
 			}
 			return true
 		})

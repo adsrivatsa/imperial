@@ -134,12 +134,32 @@ type (
 	}
 )
 
+var PlayerColors = []string{
+	"#ff0000",
+	"#00ff00",
+	"#0000ff",
+	"#ffff00",
+	"#fc41ec",
+	"#26eded",
+	"#ffffff",
+	"#000000",
+}
+
 func GetColor(order uint16) string {
-	colors := [8]string{"#ff0000", "#00ff00", "#0000ff", "#ffff00", "#fc41ec", "#26eded", "#ffffff", "#000000"}
-	if int(order) >= len(colors) {
-		return "#ff0000"
+	if int(order) >= len(PlayerColors) {
+		return PlayerColors[0]
 	}
-	return colors[order]
+	return PlayerColors[order]
+}
+
+// ShuffledColors returns a freshly shuffled copy of all available player colors.
+func ShuffledColors() []string {
+	colors := make([]string, len(PlayerColors))
+	copy(colors, PlayerColors)
+	rand.Shuffle(len(colors), func(i, j int) {
+		colors[i], colors[j] = colors[j], colors[i]
+	})
+	return colors
 }
 
 func NewPlayer(g GameMode, id, username string, order uint16) (*Player, error) {
@@ -181,12 +201,14 @@ func NewPlayer(g GameMode, id, username string, order uint16) (*Player, error) {
 
 func GetNewPlayers(g GameMode, numPlayers uint16) ([]*Player, error) {
 	players := make([]*Player, numPlayers)
+	colors := ShuffledColors()
 
 	for i := uint16(0); i < numPlayers; i++ {
 		player, err := NewPlayer(g, fmt.Sprintf("Player-%d", i), fmt.Sprintf("Player-%d", i), i)
 		if err != nil {
 			return nil, err
 		}
+		player.Color = colors[int(i)%len(colors)]
 
 		for j := uint16(0); j < numPlayers; j++ {
 			player.Embargos = append(player.Embargos, false)

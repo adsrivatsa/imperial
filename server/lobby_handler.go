@@ -241,6 +241,7 @@ func startGame(gameId string, numPlayers int32, hub *WsHub) {
 		for i, cp := range clientPlayers {
 			hub.Game.SetUsername(hub.Game.Players[playerOrder[i]], cp.Username)
 			hub.Game.SetId(hub.Game.Players[playerOrder[i]], cp.Id)
+			hub.Game.Players[playerOrder[i]].Color = cp.Color
 			cp.Order = uint16(playerOrder[i])
 			hub.Game.Store.WriteGameIdForUser(gameId, cp.Id, &hub.Game.Settings)
 		}
