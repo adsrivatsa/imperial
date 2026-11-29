@@ -643,6 +643,10 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                             "Re-roll on 7",
                                             "RerollOn7",
                                         )}
+                                        {getAdvancedCheckBox(
+                                            "No adjacent same numbers",
+                                            "NoAdjacentNumbers",
+                                        )}
                                     </div>
                                 </div>
                             )}
