@@ -679,26 +679,6 @@ export function renderPort(port: IPort) {
         portSprites[key].destroy({ children: true });
     }
 
-    const portShift = (orientation: number): { x: number; y: number } => {
-        const dist = 42;
-        switch (orientation) {
-            case 0:
-                return { x: dist * 0.5, y: -dist * 0.866 };
-            case 1:
-                return { x: dist, y: 0 };
-            case 2:
-                return { x: dist * 0.5, y: dist * 0.866 };
-            case 3:
-                return { x: -dist * 0.5, y: dist * 0.866 };
-            case 4:
-                return { x: -dist, y: 0 };
-            case 5:
-                return { x: -dist * 0.5, y: -dist * 0.866 };
-            default:
-                return { x: 0, y: 0 };
-        }
-    };
-
     const portContainer = new PIXI.Container();
     portContainer.zIndex = 400;
 
@@ -707,9 +687,35 @@ export function renderPort(port: IPort) {
     const v2 = canvas.getScaled(getDispCoord(port.Edge.C.C2.X, port.Edge.C.C2.Y));
     const midX = (v1.x + v2.x) / 2;
     const midY = (v1.y + v2.y) / 2;
-    const shift = portShift(port.Edge.Orientation);
-    const px = midX + shift.x;
-    const py = midY + shift.y;
+
+    // Compute exact perpendicular outward normal pointing away from the adjacent land tile
+    const dx = v2.x - v1.x;
+    const dy = v2.y - v1.y;
+    const edgeLen = Math.hypot(dx, dy) || 1;
+    let nx = -dy / edgeLen;
+    let ny = dx / edgeLen;
+
+    let nearestTile: { x: number; y: number } | null = null;
+    let nearestDist = Infinity;
+    for (const t of Object.values(board.tiles)) {
+        const tc = canvas.getScaled(getDispCoord(t.Center.X, t.Center.Y));
+        const d = Math.hypot(tc.x - midX, tc.y - midY);
+        if (d < nearestDist) {
+            nearestDist = d;
+            nearestTile = tc;
+        }
+    }
+    if (
+        nearestTile &&
+        nx * (midX - nearestTile.x) + ny * (midY - nearestTile.y) < 0
+    ) {
+        nx = -nx;
+        ny = -ny;
+    }
+
+    const dist = 48;
+    const px = midX + nx * dist;
+    const py = midY + ny * dist;
 
     // Wooden piers connecting both coastal vertices to the port medallion
     const piers = new PIXI.Graphics();
