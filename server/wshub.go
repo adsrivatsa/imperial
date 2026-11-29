@@ -100,6 +100,7 @@ func (s *Server) NewWsHub(id string) *WsHub {
 			AdvancedSettings: entities.AdvancedSettings{
 				RerollOn7:         false,
 				NoAdjacentNumbers: false,
+				NoAdjacentTiles:   false,
 			},
 		},
 		Server: s,

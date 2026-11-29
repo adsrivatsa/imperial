@@ -36,6 +36,7 @@ type GameSettings struct {
 type AdvancedSettings struct {
 	RerollOn7         bool
 	NoAdjacentNumbers bool
+	NoAdjacentTiles   bool
 }
 
 var SpeedMultiplier = map[string]float32{
