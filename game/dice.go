@@ -15,6 +15,52 @@ type GoldCall struct {
 	Quantity int
 }
 
+type dicePair struct {
+	red   int
+	white int
+}
+
+const (
+	diceDeckReshuffleThreshold  = 6
+	eventDeckReshuffleThreshold = 4
+)
+
+func (g *Game) drawBalancedDice() (int, int) {
+	if len(g.diceDeck) <= diceDeckReshuffleThreshold {
+		deck := make([]dicePair, 0, 36)
+		for r := 1; r <= 6; r++ {
+			for w := 1; w <= 6; w++ {
+				deck = append(deck, dicePair{red: r, white: w})
+			}
+		}
+		rand.Shuffle(len(deck), func(i, j int) {
+			deck[i], deck[j] = deck[j], deck[i]
+		})
+		g.diceDeck = deck
+	}
+	pair := g.diceDeck[0]
+	g.diceDeck = g.diceDeck[1:]
+	return pair.red, pair.white
+}
+
+func (g *Game) drawBalancedEventDie() int {
+	if len(g.eventDiceDeck) <= eventDeckReshuffleThreshold {
+		deck := make([]int, 0, 18)
+		for copyIdx := 0; copyIdx < 3; copyIdx++ {
+			for face := 1; face <= 6; face++ {
+				deck = append(deck, face)
+			}
+		}
+		rand.Shuffle(len(deck), func(i, j int) {
+			deck[i], deck[j] = deck[j], deck[i]
+		})
+		g.eventDiceDeck = deck
+	}
+	roll := g.eventDiceDeck[0]
+	g.eventDiceDeck = g.eventDiceDeck[1:]
+	return roll
+}
+
 func (g *Game) RollDice(p *entities.Player, givenRedRoll int, givenWhiteRoll int) error {
 	if err := g.EnsureCurrentPlayer(p); err != nil {
 		return err
@@ -23,15 +69,27 @@ func (g *Game) RollDice(p *entities.Player, givenRedRoll int, givenWhiteRoll int
 	g.ActionMutex.Lock()
 	defer g.ActionMutex.Unlock()
 
-	redRoll := rand.Intn(6) + 1
-	whiteRoll := rand.Intn(6) + 1
-
-	if givenRedRoll != 0 {
-		redRoll = givenRedRoll
+	if g.DiceState == 1 {
+		return errors.New("already rolled for this turn")
 	}
 
-	if givenWhiteRoll != 0 {
+	var redRoll, whiteRoll int
+	if givenRedRoll == 0 && givenWhiteRoll == 0 {
+		if g.Settings.EnableKarma {
+			redRoll, whiteRoll = g.drawBalancedDice()
+		} else {
+			redRoll = rand.Intn(6) + 1
+			whiteRoll = rand.Intn(6) + 1
+		}
+	} else {
+		redRoll = givenRedRoll
+		if redRoll == 0 {
+			redRoll = rand.Intn(6) + 1
+		}
 		whiteRoll = givenWhiteRoll
+		if whiteRoll == 0 {
+			whiteRoll = rand.Intn(6) + 1
+		}
 	}
 
 	dieRollState, err := g.RollDiceWith(redRoll, whiteRoll)
@@ -40,7 +98,11 @@ func (g *Game) RollDice(p *entities.Player, givenRedRoll int, givenWhiteRoll int
 	}
 
 	if g.Mode == entities.CitiesAndKnights {
-		dieRollState.EventRoll = rand.Intn(6) + 1
+		if g.Settings.EnableKarma {
+			dieRollState.EventRoll = g.drawBalancedEventDie()
+		} else {
+			dieRollState.EventRoll = rand.Intn(6) + 1
+		}
 	}
 
 	g.BroadcastMessage(&entities.Message{
