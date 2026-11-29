@@ -58,18 +58,22 @@ export type GameMode = number;
 export type IGameMode = number;
 export type IAdvancedSettings = {
     RerollOn7: boolean;
+    NoAdjacentNumbers: boolean;
 };
 
 export class AdvancedSettings implements IAdvancedSettings {
     public RerollOn7: boolean;
+    public NoAdjacentNumbers: boolean;
 
     constructor(input: any) {
         this.RerollOn7 = input.RerollOn7;
+        this.NoAdjacentNumbers = input.NoAdjacentNumbers;
     }
 
     public encode() {
         const out: any = {};
         out.RerollOn7 = this.RerollOn7;
+        out.NoAdjacentNumbers = this.NoAdjacentNumbers;
         return out;
     }
 }

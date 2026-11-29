@@ -4,8 +4,37 @@ import (
 	"imperials/entities"
 	"math/rand"
 	"reflect"
+	"sort"
 	"time"
 )
+
+var hexNeighborOffsets = [6]entities.Coordinate{
+	{X: 2, Y: -4},
+	{X: 4, Y: 0},
+	{X: 2, Y: 4},
+	{X: -2, Y: 4},
+	{X: -4, Y: 0},
+	{X: -2, Y: -4},
+}
+
+func isRedNumber(num uint16) bool {
+	return num == 6 || num == 8
+}
+
+func countNeighborConflicts(assigned map[entities.Coordinate]uint16, c entities.Coordinate, num uint16) int {
+	conflicts := 0
+	for _, off := range hexNeighborOffsets {
+		n := entities.Coordinate{X: c.X + off.X, Y: c.Y + off.Y}
+		other, ok := assigned[n]
+		if !ok {
+			continue
+		}
+		if (isRedNumber(num) && isRedNumber(other)) || other == num {
+			conflicts++
+		}
+	}
+	return conflicts
+}
 
 func (g *Game) assignTileTypes(types []entities.TileType) {
 	rand.Seed(time.Now().UnixNano())
@@ -64,6 +93,11 @@ func (g *Game) assignNumbers(allNumbers []uint16) {
 		}
 	}
 
+	if g.Settings.Advanced && g.AdvancedSettings.NoAdjacentNumbers {
+		g.assignNumbersNoAdjacent(allTileCoords, allNumbers)
+		return
+	}
+
 	for _, num := range redNumbers {
 		if len(tileCoords) == 0 {
 			whiteNumbers = append(whiteNumbers, num)
@@ -76,12 +110,9 @@ func (g *Game) assignNumbers(allNumbers []uint16) {
 		g.j.WSetTileType(tileCoords[C])
 		delete(tileCoords, C)
 		delete(allTileCoords, C)
-		delete(tileCoords, entities.Coordinate{X: C.X + 2, Y: C.Y - 4})
-		delete(tileCoords, entities.Coordinate{X: C.X + 4, Y: C.Y})
-		delete(tileCoords, entities.Coordinate{X: C.X + 2, Y: C.Y + 4})
-		delete(tileCoords, entities.Coordinate{X: C.X - 2, Y: C.Y + 4})
-		delete(tileCoords, entities.Coordinate{X: C.X - 4, Y: C.Y})
-		delete(tileCoords, entities.Coordinate{X: C.X - 2, Y: C.Y - 4})
+		for _, off := range hexNeighborOffsets {
+			delete(tileCoords, entities.Coordinate{X: C.X + off.X, Y: C.Y + off.Y})
+		}
 	}
 
 	for _, num := range whiteNumbers {
@@ -94,5 +125,90 @@ func (g *Game) assignNumbers(allNumbers []uint16) {
 		allTileCoords[C].Number = num
 		g.j.WSetTileType(allTileCoords[C])
 		delete(allTileCoords, C)
+	}
+}
+
+func (g *Game) assignNumbersNoAdjacent(allTileCoords map[entities.Coordinate]*entities.Tile, allNumbers []uint16) {
+	if len(allTileCoords) == 0 || len(allNumbers) == 0 {
+		return
+	}
+
+	coords := make([]entities.Coordinate, 0, len(allTileCoords))
+	for c := range allTileCoords {
+		coords = append(coords, c)
+	}
+
+	counts := make(map[uint16]int)
+	for _, num := range allNumbers {
+		counts[num]++
+	}
+
+	orderedNumbers := append([]uint16(nil), allNumbers...)
+
+	const maxAttempts = 500
+	var bestAssignment map[entities.Coordinate]uint16
+	bestConflicts := -1
+
+	for attempt := 0; attempt < maxAttempts; attempt++ {
+		// Shuffle before stable-sorting so ties are broken randomly each attempt.
+		rand.Shuffle(len(orderedNumbers), func(i, j int) {
+			orderedNumbers[i], orderedNumbers[j] = orderedNumbers[j], orderedNumbers[i]
+		})
+		sort.SliceStable(orderedNumbers, func(i, j int) bool {
+			ri, rj := isRedNumber(orderedNumbers[i]), isRedNumber(orderedNumbers[j])
+			if ri != rj {
+				return ri
+			}
+			return counts[orderedNumbers[i]] > counts[orderedNumbers[j]]
+		})
+
+		remaining := append([]entities.Coordinate(nil), coords...)
+		assigned := make(map[entities.Coordinate]uint16, len(coords))
+		totalConflicts := 0
+
+		for _, num := range orderedNumbers {
+			if len(remaining) == 0 {
+				break
+			}
+
+			validIdx := make([]int, 0, len(remaining))
+			bestIdx := 0
+			minC := -1
+			for idx, c := range remaining {
+				cf := countNeighborConflicts(assigned, c, num)
+				if cf == 0 {
+					validIdx = append(validIdx, idx)
+				}
+				if minC == -1 || cf < minC {
+					minC = cf
+					bestIdx = idx
+				}
+			}
+
+			chosenIdx := bestIdx
+			if len(validIdx) > 0 {
+				chosenIdx = validIdx[rand.Intn(len(validIdx))]
+			} else {
+				totalConflicts += minC
+			}
+
+			chosen := remaining[chosenIdx]
+			assigned[chosen] = num
+			remaining[chosenIdx] = remaining[len(remaining)-1]
+			remaining = remaining[:len(remaining)-1]
+		}
+
+		if bestConflicts == -1 || totalConflicts < bestConflicts {
+			bestConflicts = totalConflicts
+			bestAssignment = assigned
+			if bestConflicts == 0 {
+				break
+			}
+		}
+	}
+
+	for c, num := range bestAssignment {
+		allTileCoords[c].Number = num
+		g.j.WSetTileType(allTileCoords[c])
 	}
 }

@@ -126,6 +126,7 @@ export const getInitialLobbyState = (): LobbyState => ({
     },
     advanced: {
         RerollOn7: false,
+        NoAdjacentNumbers: false,
     },
     ready: false,
     canStart: false,
