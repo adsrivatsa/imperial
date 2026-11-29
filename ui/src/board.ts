@@ -433,14 +433,14 @@ export async function renderTile(tile: UITile) {
         const numAsset = assets.numberTokens[tile.Number];
         assets.assignTexture(numSprite, numAsset, () => {
             if (numSprite.destroyed) return;
-            numSprite.scale.set(46 / Math.max(1, numSprite.texture.width));
+            numSprite.scale.set(65 / Math.max(1, numSprite.texture.width));
             canvas.app.markDirty();
         });
-        numSprite.scale.set(46 / Math.max(1, numAsset.width));
+        numSprite.scale.set(65 / Math.max(1, numAsset.width));
 
-        // Number on token
+        // Number on token (sits in the open lower half of the hex)
         numSprite.x = fc.x;
-        numSprite.y = fc.y;
+        numSprite.y = fc.y + 21;
         numSprite.anchor.x = 0.5;
         numSprite.anchor.y = 0.5;
         tile.numberSprite = numSprite;
