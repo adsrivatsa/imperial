@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import { FONT_DISPLAY } from "./fonts";
 import * as assets from "./assets";
 import * as windows from "./windows";
 import * as canvas from "./canvas";
@@ -63,12 +64,12 @@ export function handleGameOver(msg: GameOverMessage) {
     const rank =
         msg.Players.findIndex((p) => p.Order === getThisPlayerOrder()) + 1;
     const title = new PIXI.Text(positionToMessage(rank), {
-        fontFamily: "sans-serif",
-        fontSize: 32,
-        fill: 0x000000,
+        fontFamily: FONT_DISPLAY,
+        fontSize: 30,
+        fontWeight: "700",
+        fill: 0x0f2342,
         align: "center",
     });
-    title.style.fontWeight = "bold";
     title.anchor.x = 0.5;
     title.x = width / 2;
     title.y = 30;
@@ -96,11 +97,11 @@ export function handleGameOver(msg: GameOverMessage) {
             container.addChild(avatar);
 
             const username = new PIXI.Text(p.Username, {
-                fontFamily: "sans-serif",
-                fontSize: 13,
-                fill: 0x000000,
+                fontFamily: FONT_DISPLAY,
+                fontSize: 13.5,
+                fill: 0x0f2342,
                 align: "left",
-                fontWeight: "bold",
+                fontWeight: "600",
             });
             username.anchor.x = 0.5;
             username.x = 70;
@@ -118,9 +119,10 @@ export function handleGameOver(msg: GameOverMessage) {
                 field.scale.set(0.15);
             } else {
                 field = new PIXI.Text(String(p[fields[fid]]), {
-                    fontFamily: "sans-serif",
-                    fontSize: 24,
-                    fill: 0x000000,
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 22,
+                    fontWeight: "600",
+                    fill: 0x0f2342,
                     align: "center",
                 });
             }

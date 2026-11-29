@@ -10,6 +10,7 @@ import { BuildableType, CardType } from "./entities";
 import CommandHub from "./commands";
 import { PlayerSecretState } from "../tsg";
 import { hexToUrlString } from "../utils";
+import { FONT_DISPLAY } from "./fonts";
 
 /** Main button container */
 export let container: PIXI.Container;
@@ -385,8 +386,9 @@ export function getCountSprite(
     sprite.texture = countBgTextures[countKey];
 
     const text = new PIXI.Text("0", {
-        fontFamily: "sans-serif",
+        fontFamily: FONT_DISPLAY,
         fontSize: fontsize,
+        fontWeight: "700",
         fill: 0xffffff,
         align: "center",
     });

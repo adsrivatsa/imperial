@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import { FONT_BODY, FONT_DISPLAY } from "./fonts";
 import * as canvas from "./canvas";
 import * as buttons from "./buttons";
 import { getCardTexture } from "./hand";
@@ -156,21 +157,22 @@ export function showErrorWindow(titleMessage: string, message: string) {
     currentErrorWindow = errorWindow;
 
     const title = new PIXI.Text(titleMessage, {
-        fontFamily: "sans-serif",
-        fontSize: 28,
-        fill: 0x000000,
+        fontFamily: FONT_DISPLAY,
+        fontSize: 26,
+        fontWeight: "700",
+        fill: 0x0f2342,
         align: "center",
     });
-    title.style.fontWeight = "bold";
     title.anchor.x = 0.5;
     title.x = 300 / 2;
     title.y = 30;
     errorWindow.addChild(title);
 
     const description = new PIXI.Text(message, {
-        fontFamily: "sans-serif",
-        fontSize: 16,
-        fill: 0x000000,
+        fontFamily: FONT_BODY,
+        fontSize: 15,
+        fontWeight: "500",
+        fill: 0x1e293b,
         align: "left",
         wordWrap: true,
         wordWrapWidth: 260,
@@ -254,9 +256,11 @@ export class TooltipHandler {
      */
     private makeWindow() {
         const style = new PIXI.TextStyle({
-            fontSize: 14,
+            fontSize: 13.5,
+            fontWeight: "500",
+            fill: 0x0f2342,
             align: "left",
-            fontFamily: "sans-serif",
+            fontFamily: FONT_BODY,
             wordWrap: true,
             wordWrapWidth: 200,
         });

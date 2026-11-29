@@ -1,4 +1,5 @@
 import * as PIXI from "pixi.js";
+import { FONT_BODY, FONT_DISPLAY } from "./fonts";
 import * as assets from "./assets";
 import * as canvas from "./canvas";
 import * as windows from "./windows";
@@ -37,11 +38,11 @@ export function initialize(s: GameSettings) {
 
     const addSettingsText = (text: string, idx: number) => {
         const t = new PIXI.Text(text, {
-            fontFamily: "sans-serif",
-            fontSize: 13,
-            fill: 0x000000,
+            fontFamily: idx === 0 ? FONT_DISPLAY : FONT_BODY,
+            fontSize: idx === 0 ? 15 : 13,
+            fill: 0x0f2342,
             align: "left",
-            fontWeight: "bold",
+            fontWeight: idx === 0 ? "700" : "500",
         });
         t.x = 10;
         t.y = idx === 0 ? 10 : 10 + 20 * idx;
