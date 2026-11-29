@@ -228,7 +228,7 @@ func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(500)
 		return
 	}
-	player.Color = hub.GetColor(player.Order)
+	player.Color = hub.GetAvailableColor(player.Order)
 
 	client.Player = player
 

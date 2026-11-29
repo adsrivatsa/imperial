@@ -30,7 +30,7 @@ func (hub *WsHub) StartBot() error {
 	if err != nil {
 		return err
 	}
-	player.Color = hub.GetColor(player.Order)
+	player.Color = hub.GetAvailableColor(player.Order)
 	client.Player = player
 
 	if hub.Game.Initialized {
