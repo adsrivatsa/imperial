@@ -33,7 +33,7 @@ let usingDevCardType: number;
 export function getCardTexture(
     t: CardType,
     sprite: PIXI.Sprite,
-    width = 50,
+    width = 56,
     _borderWidth = 0,
 ) {
     const simg = assets.cards[t];
@@ -82,7 +82,7 @@ export class HandWindow {
      * Width of each card in the hand.
      * Must be set before the hand is rendered.
      */
-    public cardWidth = 50;
+    public cardWidth = 56;
 
     private readonly X_DELTA = 8;
     private readonly MAX_SOFT = 2;
@@ -221,7 +221,8 @@ export class HandWindow {
             for (let i = 0; i < quantity; i++) {
                 const s = this.cardSprites[ct][i];
                 s.targetX = dx;
-                s.targetY = (this.height - 72 * (this.cardWidth / 48)) / 2;
+                s.targetY =
+                    (this.height - this.cardWidth * (407 / 292)) / 2;
 
                 dx += this.X_DELTA;
                 if (quantity > this.MAX_SOFT && i != quantity - 1) {
@@ -302,7 +303,7 @@ export class HandWindow {
                 }
             }
 
-            dx += (44 * this.cardWidth) / 48;
+            dx += this.cardWidth - this.X_DELTA + 2;
         };
 
         for (let c = 1; c < this.cards.length; c++) {
@@ -353,10 +354,12 @@ export class HandWindow {
         const r = ratio;
         const color = r == 4 ? 0xaa0000 : r == 3 ? 0x777700 : 0x007700;
 
+        const cw = this.cardWidth;
+        const ch = Math.round(this.cardWidth * (407 / 292));
         c.addChild(
             new PIXI.Graphics()
                 .beginFill(color)
-                .drawRoundedRect(48 - 25, 73 - 16, 25, 16, 4),
+                .drawRoundedRect(cw - 25, ch - 16, 25, 16, 4),
         );
 
         const text = new PIXI.Text(`${ratio}:1`, {
@@ -365,8 +368,8 @@ export class HandWindow {
             fontWeight: "700",
             fill: 0xffffff,
         });
-        text.x = 48 - text.width / 2 - 25 / 2;
-        text.y = 73 - 16;
+        text.x = cw - text.width / 2 - 25 / 2;
+        text.y = ch - 16;
         c.addChild(text);
         return c;
     }
