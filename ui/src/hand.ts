@@ -14,7 +14,6 @@ import { CardType, DevelopmentCardType } from "./entities";
 
 export let handWindow: HandWindow | undefined;
 
-const cardTextures: { [key: string]: PIXI.Texture } = {};
 const currentCards: number[] = [];
 
 /** Development card confirmation */
@@ -34,8 +33,8 @@ let usingDevCardType: number;
 export function getCardTexture(
     t: CardType,
     sprite: PIXI.Sprite,
-    width = 48,
-    borderWidth = 12,
+    width = 50,
+    _borderWidth = 0,
 ) {
     const simg = assets.cards[t];
     const scale = width / simg.width;
@@ -45,31 +44,11 @@ export function getCardTexture(
     sprite.addChild(inner);
     sprite.sortableChildren = true;
 
-    const cacheKey = `${t}_${borderWidth}`;
-
-    if (cardTextures[cacheKey]?.valid) {
-        inner.texture = cardTextures[cacheKey];
-    } else {
-        assets.assignTexture(inner, simg, () => {
-            if (inner.destroyed) return;
-            if (cardTextures[cacheKey]?.valid) {
-                inner.texture = cardTextures[cacheKey];
-                return;
-            }
-            // Mask the card texture to remove corners
-            const g = new PIXI.Graphics()
-                .lineStyle({ color: 0, width: borderWidth })
-                .beginTextureFill({ texture: inner.texture })
-                .drawRoundedRect(0, 0, simg.width, simg.height, simg.width / 12)
-                .endFill();
-
-            // Generate texture from masked graphic
-            inner.texture = canvas.app.generateRenderTexture(g);
-
-            // Cache texture
-            cardTextures[cacheKey] = inner.texture;
-        });
-    }
+    assets.assignTexture(inner, simg, () => {
+        if (inner.destroyed) return;
+        inner.scale.set(width / Math.max(1, inner.texture.width));
+        canvas.app.markDirty();
+    });
 
     inner.scale.set(scale);
 }
@@ -103,7 +82,7 @@ export class HandWindow {
      * Width of each card in the hand.
      * Must be set before the hand is rendered.
      */
-    public cardWidth = 48;
+    public cardWidth = 50;
 
     private readonly X_DELTA = 8;
     private readonly MAX_SOFT = 2;
