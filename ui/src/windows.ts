@@ -13,15 +13,35 @@ let currentErrorWindow: PIXI.Container | undefined;
  */
 export function getWindowSprite(width: number, height: number) {
     const s = new PIXI.Sprite();
+    const radius = 10;
+
+    // Soft drop shadow behind panel
+    const shadow = new PIXI.Graphics();
+    shadow.beginFill(0x071b30, 0.24);
+    shadow.drawRoundedRect(0, 4, width, height, radius);
+    shadow.endFill();
+    s.addChild(shadow);
+
+    // Warm Colonist sand-cream panel with 3px earthy border
     const g = new PIXI.Graphics();
     g.lineStyle({
-        color: 0,
-        width: 2,
+        color: 0x7a6852,
+        width: 3,
+        alignment: 1,
     });
-    g.beginFill(0xffffff);
-    g.alpha = 0.9;
-    g.drawRoundedRect(0, 0, width, height, 4);
+    g.beginFill(0xf5efe2, 1);
+    g.drawRoundedRect(0, 0, width, height, radius);
     g.endFill();
+
+    // Subtle inner highlight bevel
+    g.lineStyle({
+        color: 0xffffff,
+        width: 1.5,
+        alpha: 0.75,
+        alignment: 1,
+    });
+    g.drawRoundedRect(3, 3, Math.max(0, width - 6), Math.max(0, height - 6), Math.max(2, radius - 2));
+
     s.addChild(g);
     return s;
 }
