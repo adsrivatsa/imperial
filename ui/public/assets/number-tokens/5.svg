@@ -6,8 +6,8 @@
     </filter>
   </defs>
   <g filter="url(#sh)">
-    <rect x="9" y="8" width="102" height="100" rx="22" fill="#f7ebd2" stroke="#b89355" stroke-width="6"/>
-    <text x="60" y="72" text-anchor="middle" fill="#15253b" font-family="Rubik, sans-serif" font-weight="800" font-size="52">5</text>
-    <circle cx="39.8" cy="91" r="4.3" fill="#15253b"/><circle cx="53.2" cy="91" r="4.3" fill="#15253b"/><circle cx="66.8" cy="91" r="4.3" fill="#15253b"/><circle cx="80.2" cy="91" r="4.3" fill="#15253b"/>
+    <rect x="9" y="8" width="102" height="100" rx="16" fill="#f7ebd2" stroke="#b89355" stroke-width="6"/>
+    <text x="60" y="72.8" text-anchor="middle" fill="#15253b" font-family="Rubik, sans-serif" font-weight="800" font-size="60">5</text>
+    <circle cx="39.3" cy="94" r="5" fill="#15253b"/><circle cx="53.1" cy="94" r="5" fill="#15253b"/><circle cx="66.9" cy="94" r="5" fill="#15253b"/><circle cx="80.7" cy="94" r="5" fill="#15253b"/>
   </g>
 </svg>
