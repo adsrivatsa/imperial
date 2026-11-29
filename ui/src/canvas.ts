@@ -23,6 +23,7 @@ type AppType = PIXI.Application & {
         opts?: {
             height?: number;
             width?: number;
+            resolution?: number;
         },
     ) => PIXI.RenderTexture;
     /** Render texture */
@@ -42,13 +43,15 @@ export { app };
  * @param done Callback when done
  */
 export async function initialize(div: HTMLDivElement, done?: () => void) {
+    const dpr =
+        typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
     const newApp = new PIXI.Application({
         backgroundColor: 0x0077be,
         width: 1200,
         height: 800,
         antialias: true,
         autoDensity: true,
-        resolution: 4,
+        resolution: Math.min(dpr, 2),
         sharedTicker: false,
         autoStart: false,
         clearBeforeRender: false,
@@ -106,11 +109,13 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
         opts?: {
             height?: number;
             width?: number;
+            resolution?: number;
         },
     ) => {
         const renderTexture = PIXI.RenderTexture.create({
             width: opts?.width ?? container.width,
             height: opts?.height ?? container.height,
+            resolution: opts?.resolution ?? app.renderer.resolution,
         });
         app.renderer.render(container, {
             renderTexture: renderTexture,

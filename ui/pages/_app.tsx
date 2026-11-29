@@ -141,7 +141,10 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
 
             <SessionProvider session={session}>
                 <div className="relative h-screen w-full overflow-hidden bg-[#EEF4FA]">
-                    <WavyBackground animated palette="tiles" />
+                    <WavyBackground
+                        animated={router.pathname !== "/[gameId]"}
+                        palette="tiles"
+                    />
                     <div className="relative z-10 h-full w-full">
                         <Component {...pageProps} />
                     </div>
