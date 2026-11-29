@@ -77,3 +77,81 @@ func TestAssignNumbersNoAdjacent(t *testing.T) {
 		})
 	}
 }
+
+func TestAssignTilesNoAdjacent(t *testing.T) {
+	fourTileBase := &entities.MapDefinition{
+		Map: [][]int{
+			{8, 8, 9, 9, 9, 9, 8},
+			{8, 9, 9, 9, 9, 9, 8},
+			{8, 9, 9, 9, 9, 9, 9},
+			{9, 9, 9, 9, 9, 9, 9},
+			{8, 9, 9, 9, 9, 9, 9},
+			{8, 9, 9, 9, 9, 9, 8},
+			{8, 8, 9, 9, 9, 9, 8},
+		},
+		Order: []bool{false, true, false, true, false, true, false},
+		RandomTiles: []entities.TileType{
+			0, 0,
+			1, 1, 1, 1, 1, 1, 1,
+			2, 2, 2, 2, 2, 2, 2,
+			3, 3, 3, 3, 3, 3, 3,
+			4, 4, 4, 4, 4, 4, 4,
+			5, 5, 5, 5, 5, 5, 5,
+		},
+		Numbers: []uint16{
+			2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5,
+			6, 6, 6, 6, 6, 8, 8, 8, 8, 8,
+			9, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 12,
+		},
+	}
+
+	testMaps := []struct {
+		name string
+		defn *entities.MapDefinition
+	}{
+		{"Base", maps.GetBaseMap()},
+		{"4TileBase", fourTileBase},
+	}
+
+	for _, tm := range testMaps {
+		t.Run(tm.name, func(t *testing.T) {
+			for run := 0; run < 50; run++ {
+				g := &Game{
+					Settings: entities.GameSettings{
+						Mode:     entities.Base,
+						MapName:  tm.name,
+						MapDefn:  tm.defn,
+						Advanced: true,
+					},
+					AdvancedSettings: entities.AdvancedSettings{
+						NoAdjacentNumbers: true,
+						NoAdjacentTiles:   true,
+					},
+				}
+				g.InitGraph()
+				g.j.Init()
+				g.j.g = g
+
+				if err := generateNewMap(g); err != nil {
+					t.Fatalf("generateNewMap failed: %v", err)
+				}
+
+				for c, tile := range g.Tiles {
+					if tile.Type == entities.TileTypeSea {
+						continue
+					}
+					for _, off := range hexNeighborOffsets {
+						n := entities.Coordinate{X: c.X + off.X, Y: c.Y + off.Y}
+						other, ok := g.Tiles[n]
+						if !ok || other.Type == entities.TileTypeSea {
+							continue
+						}
+						if tile.Type == other.Type {
+							t.Fatalf("run %d: adjacent tiles %v and %v share type %d", run, c, n, tile.Type)
+						}
+					}
+				}
+			}
+		})
+	}
+}

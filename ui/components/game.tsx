@@ -647,6 +647,10 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                             "No adjacent same numbers",
                                             "NoAdjacentNumbers",
                                         )}
+                                        {getAdvancedCheckBox(
+                                            "No adjacent same tiles",
+                                            "NoAdjacentTiles",
+                                        )}
                                     </div>
                                 </div>
                             )}
