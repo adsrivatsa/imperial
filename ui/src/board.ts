@@ -82,6 +82,7 @@ export function initialize() {
     });
 
     boardContainer = new PIXI.Container();
+    boardContainer.sortableChildren = true;
     container.addChild(boardContainer);
 
     container
@@ -104,10 +105,13 @@ export function initialize() {
 
     const background = new PIXI.Sprite();
     PIXI.Texture.fromURL(assets.sea.src).then((tex) => {
+        if (background.destroyed) return;
         background.texture = tex;
+        background.width = canvas.getWidth();
+        background.height = canvas.getHeight();
+        canvas.app.markDirty();
     });
     background.zIndex = -1;
-    background.scale.set(1);
     canvas.app.stage.addChild(background);
 
     dice.render(1, 1, 0);
@@ -227,6 +231,72 @@ export function setDispMapping(mapping: any) {
     }
 }
 
+/** Cached hex coastline layer textures (Sunlit Foam + Golden Sand) */
+let coastLayerTextures:
+    | { foam: PIXI.RenderTexture; surf: PIXI.RenderTexture; sand: PIXI.RenderTexture }
+    | undefined;
+
+function getCoastLayerTextures() {
+    if (
+        coastLayerTextures &&
+        coastLayerTextures.foam.valid &&
+        coastLayerTextures.surf.valid &&
+        coastLayerTextures.sand.valid
+    ) {
+        return coastLayerTextures;
+    }
+
+    const S3B2 = Math.sqrt(3) / 2;
+    const makeHexTex = (
+        radius: number,
+        fillColor: number,
+        fillAlpha: number,
+        strokeColor: number,
+        strokeWidth: number,
+        strokeAlpha = 1,
+    ) => {
+        const pad = strokeWidth + 4;
+        const cx = radius + pad;
+        const cy = radius + pad;
+        const g = new PIXI.Graphics()
+            .lineStyle({
+                width: strokeWidth,
+                color: strokeColor,
+                alpha: strokeAlpha,
+                join: PIXI.LINE_JOIN.ROUND,
+            })
+            .beginFill(fillColor, fillAlpha)
+            .drawPolygon([
+                cx,
+                cy - radius,
+                cx + radius * S3B2,
+                cy - radius / 2,
+                cx + radius * S3B2,
+                cy + radius / 2,
+                cx,
+                cy + radius,
+                cx - radius * S3B2,
+                cy + radius / 2,
+                cx - radius * S3B2,
+                cy - radius / 2,
+                cx,
+                cy - radius,
+            ])
+            .endFill();
+        return canvas.app.generateRenderTexture(g, {
+            width: Math.ceil(cx * 2),
+            height: Math.ceil(cy * 2),
+        });
+    };
+
+    coastLayerTextures = {
+        foam: makeHexTex(104, 0x62d2de, 0.36, 0x9beaf0, 3, 0.55),
+        surf: makeHexTex(92, 0xe8fbff, 0.85, 0xffffff, 4, 0.9),
+        sand: makeHexTex(86.5, 0xf5d996, 1, 0xcfa95d, 3, 1),
+    };
+    return coastLayerTextures;
+}
+
 /**
  * Render a tile on the board
  * @param tile server response
@@ -277,15 +347,14 @@ export async function renderTile(tile: UITile) {
 
     const c = tile.Center;
     const SIDE_HALF = 300;
-    const HEX_DIAG = 229;
+    const HEX_DIAG = 231; // 231 * 0.35 = 80.85px -> seamless flush hexes (0.85px overlap prevents hairline seams)
     const S3B2 = Math.sqrt(3) / 2;
     const texType = tile.Fog ? assets.TILE_TEX.FOG : tile.Type;
 
     const tex = PIXI.Assets.get(assets.tileTex[texType].src);
 
-    // 1. Calculate the scale needed so the image height matches the hex height
-    // Your hex height is HEX_DIAG * 2
-    const targetHeight = HEX_DIAG * 2;
+    // 1. Scale slightly above 1.0 to crop any outer bevel baked into the tile PNGs so hexes sit cleanly flush
+    const targetHeight = HEX_DIAG * 2 * 1.07;
     const scale = targetHeight / tex.height;
 
     // 2. Create a matrix to center and scale the texture
@@ -293,31 +362,33 @@ export async function renderTile(tile: UITile) {
     matrix.scale(scale, scale);
 
     // 3. Translate the texture so its center aligns with SIDE_HALF (300)
-    // We subtract half the scaled dimension from the center point
     matrix.tx = SIDE_HALF - (tex.width * scale) / 2;
     matrix.ty = SIDE_HALF - (tex.height * scale) / 2;
+
+    const hexPoly = [
+        SIDE_HALF,
+        SIDE_HALF - HEX_DIAG,
+        SIDE_HALF + HEX_DIAG * S3B2,
+        SIDE_HALF - HEX_DIAG / 2,
+        SIDE_HALF + HEX_DIAG * S3B2,
+        SIDE_HALF + HEX_DIAG / 2,
+        SIDE_HALF,
+        SIDE_HALF + HEX_DIAG,
+        SIDE_HALF - HEX_DIAG * S3B2,
+        SIDE_HALF + HEX_DIAG / 2,
+        SIDE_HALF - HEX_DIAG * S3B2,
+        SIDE_HALF - HEX_DIAG / 2,
+        SIDE_HALF,
+        SIDE_HALF - HEX_DIAG,
+    ];
 
     const hex = new PIXI.Graphics()
         .beginTextureFill({
             texture: tex,
             matrix: matrix,
         })
-        .drawPolygon([
-            SIDE_HALF,
-            SIDE_HALF - HEX_DIAG,
-            SIDE_HALF + HEX_DIAG * S3B2,
-            SIDE_HALF - HEX_DIAG / 2,
-            SIDE_HALF + HEX_DIAG * S3B2,
-            SIDE_HALF + HEX_DIAG / 2,
-            SIDE_HALF,
-            SIDE_HALF + HEX_DIAG,
-            SIDE_HALF - HEX_DIAG * S3B2,
-            SIDE_HALF + HEX_DIAG / 2,
-            SIDE_HALF - HEX_DIAG * S3B2,
-            SIDE_HALF - HEX_DIAG / 2,
-            SIDE_HALF,
-            SIDE_HALF - HEX_DIAG,
-        ])
+        .lineStyle({ width: 3.5, color: 0x000000, alpha: 0.16 })
+        .drawPolygon(hexPoly)
         .endFill();
 
     const tileSprite = new PIXI.Sprite();
@@ -326,6 +397,7 @@ export async function renderTile(tile: UITile) {
         width: 2 * SIDE_HALF,
     });
     tile.sprite = tileSprite;
+    tileSprite.zIndex = 0;
     boardContainer.addChild(tileSprite);
     tileSprite.scale.set(0.35);
 
@@ -335,14 +407,36 @@ export async function renderTile(tile: UITile) {
     tileSprite.x = fc.x;
     tileSprite.y = fc.y;
 
+    // Layered Mediterranean coastline (only add once per tile coordinate)
+    if (!curr) {
+        const coast = getCoastLayerTextures();
+        const addCoastLayer = (t: PIXI.RenderTexture, z: number) => {
+            const s = new PIXI.Sprite(t);
+            s.anchor.set(0.5);
+            s.x = fc.x;
+            s.y = fc.y;
+            s.zIndex = z;
+            boardContainer.addChild(s);
+            destroyBeforeReinit.push(s);
+        };
+        addCoastLayer(coast.foam, -30);
+        addCoastLayer(coast.surf, -20);
+        addCoastLayer(coast.sand, -10);
+    }
+
     {
-        // Number token
+        // Number token (Parchment rounded square)
         const fc = canvas.getScaled(getDispCoord(c.X, c.Y));
         const numSprite = new PIXI.Sprite();
         container.addChild(numSprite);
 
-        assets.assignTexture(numSprite, assets.numberTokens[tile.Number]);
-        numSprite.scale.set(48 / numSprite.width);
+        const numAsset = assets.numberTokens[tile.Number];
+        assets.assignTexture(numSprite, numAsset, () => {
+            if (numSprite.destroyed) return;
+            numSprite.scale.set(46 / Math.max(1, numSprite.texture.width));
+            canvas.app.markDirty();
+        });
+        numSprite.scale.set(46 / Math.max(1, numAsset.width));
 
         // Number on token
         numSprite.x = fc.x;
@@ -586,44 +680,58 @@ export function renderPort(port: IPort) {
     }
 
     const portShift = (orientation: number): { x: number; y: number } => {
-        const scale = 25;
+        const dist = 42;
         switch (orientation) {
             case 0:
-                return { x: scale * 0.6, y: -scale * 1.4 };
+                return { x: dist * 0.5, y: -dist * 0.866 };
             case 1:
-                return { x: scale * 1.4, y: 0 };
+                return { x: dist, y: 0 };
             case 2:
-                return { x: scale * 0.8, y: scale * 1.2 };
+                return { x: dist * 0.5, y: dist * 0.866 };
             case 3:
-                return { x: -scale * 0.6, y: scale * 1.2 };
+                return { x: -dist * 0.5, y: dist * 0.866 };
             case 4:
-                return { x: -scale * 1.4, y: 0 };
+                return { x: -dist, y: 0 };
             case 5:
-                return { x: -scale, y: -scale };
+                return { x: -dist * 0.5, y: -dist * 0.866 };
             default:
                 return { x: 0, y: 0 };
         }
     };
 
     const portContainer = new PIXI.Container();
-
-    // Center point of vertices
-    const fc1 = getDispCoord(port.Edge.C.C1.X, port.Edge.C.C1.Y);
-    const fc2 = getDispCoord(port.Edge.C.C2.X, port.Edge.C.C2.Y);
-    const fc = canvas.getScaled({
-        X: (fc1.X + fc2.X) / 2,
-        Y: (fc1.Y + fc2.Y) / 2,
-    });
-    const shift = portShift(port.Edge.Orientation);
-    portContainer.x = fc.x + shift.x;
-    portContainer.y = fc.y + shift.y;
     portContainer.zIndex = 400;
 
+    // Scaled coordinates of the two coastal vertices and edge midpoint
+    const v1 = canvas.getScaled(getDispCoord(port.Edge.C.C1.X, port.Edge.C.C1.Y));
+    const v2 = canvas.getScaled(getDispCoord(port.Edge.C.C2.X, port.Edge.C.C2.Y));
+    const midX = (v1.x + v2.x) / 2;
+    const midY = (v1.y + v2.y) / 2;
+    const shift = portShift(port.Edge.Orientation);
+    const px = midX + shift.x;
+    const py = midY + shift.y;
+
+    // Wooden piers connecting both coastal vertices to the port medallion
+    const piers = new PIXI.Graphics();
+    piers.lineStyle({ width: 5.5, color: 0x8c5828, cap: PIXI.LINE_CAP.ROUND });
+    piers.moveTo(v1.x, v1.y).lineTo(px, py);
+    piers.moveTo(v2.x, v2.y).lineTo(px, py);
+    piers.lineStyle({ width: 2.5, color: 0xc99357, cap: PIXI.LINE_CAP.ROUND });
+    piers.moveTo(v1.x, v1.y).lineTo(px, py);
+    piers.moveTo(v2.x, v2.y).lineTo(px, py);
+    portContainer.addChild(piers);
+
+    const portAsset = assets.ports[port.Type];
     const portSprite = new PIXI.Sprite();
-    assets.assignTexture(portSprite, assets.ports[port.Type]);
-    portSprite.scale.set(0.075);
-    portSprite.anchor.x = 0.5;
-    portSprite.anchor.y = 0.5;
+    portSprite.x = px;
+    portSprite.y = py;
+    portSprite.anchor.set(0.5);
+    assets.assignTexture(portSprite, portAsset, () => {
+        if (portSprite.destroyed) return;
+        portSprite.scale.set(56 / Math.max(1, portSprite.texture.width));
+        canvas.app.markDirty();
+    });
+    portSprite.scale.set(56 / Math.max(1, portAsset.width));
     portContainer.addChild(portSprite);
 
     boardContainer.addChild(portContainer);
@@ -704,37 +812,6 @@ function renderEdgeHighlightSprite(edge: UIEdge) {
     });
     container.addChild(highlightSprite);
     edge.highlightSprite = highlightSprite;
-
-    let texType, beachzIndex;
-    if (edge.IsBeach) {
-        if (edge.Orientation == 2) {
-            texType = assets.ROAD.ISLAND_R;
-            beachzIndex = 85;
-        } else if (edge.Orientation == 3) {
-            texType = assets.ROAD.ISLAND_L;
-            beachzIndex = 86;
-        }
-    }
-
-    if (texType && beachzIndex) {
-        // Create border
-        const b = new PIXI.Sprite();
-        b.zIndex = beachzIndex;
-        assets.assignTexture(b, assets.road[texType]);
-
-        const fc = canvas.getScaled({
-            X: (fc1.X + fc2.X) / 2,
-            Y: (fc1.Y + fc2.Y) / 2,
-        });
-        b.x = fc.x;
-        b.y = fc.y;
-        b.anchor.x = 0.5;
-        b.anchor.y = 0.5;
-        b.rotation = (((-60 * (1 - edge.Orientation)) % 360) * Math.PI) / 180.0;
-        b.scale.set(110 / b.height);
-        boardContainer.addChild(b);
-        destroyBeforeReinit.push(b);
-    }
 }
 
 /**
@@ -777,7 +854,8 @@ export function renderClickHighlights() {
         bottom: container.worldHeight * 1.5,
         underflow: "none",
     });
-    container.moveCenter(ss.x / 2 + 90, ss.y / 2 + 60);
+    container.setZoom(0.84, true);
+    container.moveCenter(ss.x / 2 + 145, ss.y / 2 + 75);
     canvas.app.markDirty();
 
     Object.values(board.vertices).forEach(renderVertexHighlightSprite);

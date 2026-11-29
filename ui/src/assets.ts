@@ -350,18 +350,18 @@ export const barbarianShip = barbarianShipS;
 
 /*************************** Number Tokens ****************************/
 
-import num0 from "../public/assets/number-tokens/0.png";
-import num1 from "../public/assets/number-tokens/1.png";
-import num2 from "../public/assets/number-tokens/2.png";
-import num3 from "../public/assets/number-tokens/3.png";
-import num4 from "../public/assets/number-tokens/4.png";
-import num5 from "../public/assets/number-tokens/5.png";
-import num6 from "../public/assets/number-tokens/6.png";
-import num8 from "../public/assets/number-tokens/8.png";
-import num9 from "../public/assets/number-tokens/9.png";
-import num10 from "../public/assets/number-tokens/10.png";
-import num11 from "../public/assets/number-tokens/11.png";
-import num12 from "../public/assets/number-tokens/12.png";
+import num0 from "../public/assets/number-tokens/0.svg";
+import num1 from "../public/assets/number-tokens/1.svg";
+import num2 from "../public/assets/number-tokens/2.svg";
+import num3 from "../public/assets/number-tokens/3.svg";
+import num4 from "../public/assets/number-tokens/4.svg";
+import num5 from "../public/assets/number-tokens/5.svg";
+import num6 from "../public/assets/number-tokens/6.svg";
+import num8 from "../public/assets/number-tokens/8.svg";
+import num9 from "../public/assets/number-tokens/9.svg";
+import num10 from "../public/assets/number-tokens/10.svg";
+import num11 from "../public/assets/number-tokens/11.svg";
+import num12 from "../public/assets/number-tokens/12.svg";
 
 export const numberTokens: { [key: number]: StaticImageData } = {
     0: num0,
@@ -404,12 +404,12 @@ export const icons: { [key in ICON]: StaticImageData } = {
 
 /************************* Icons **************************************/
 
-import port1 from "../public/assets/ports/1.png";
-import port2 from "../public/assets/ports/2.png";
-import port3 from "../public/assets/ports/3.png";
-import port4 from "../public/assets/ports/4.png";
-import port5 from "../public/assets/ports/5.png";
-import port6 from "../public/assets/ports/6.png";
+import port1 from "../public/assets/ports/1.svg";
+import port2 from "../public/assets/ports/2.svg";
+import port3 from "../public/assets/ports/3.svg";
+import port4 from "../public/assets/ports/4.svg";
+import port5 from "../public/assets/ports/5.svg";
+import port6 from "../public/assets/ports/6.svg";
 
 export const ports: { [key: number]: StaticImageData } = {
     1: port1,

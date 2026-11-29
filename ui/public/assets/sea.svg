@@ -1,3 +1,10 @@
-<svg width="2400" height="1800" viewBox="0 0 4 3" xmlns="http://www.w3.org/2000/svg">
-  <rect width="4" height="3" fill="#0967a6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <radialGradient id="oceanMed" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#2fa4c7"/>
+      <stop offset="45%" stop-color="#1f7bb0"/>
+      <stop offset="100%" stop-color="#165788"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#oceanMed)"/>
 </svg>
