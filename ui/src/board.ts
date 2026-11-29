@@ -61,6 +61,9 @@ const portSprites: { [key: string]: PIXI.Container } = {};
 /** Containers to destroy before re-init */
 const destroyBeforeReinit: PIXI.Container[] = [];
 
+/** Cached coastline container (bakes all shoreline layers into 1 GPU quad) */
+let coastContainer: PIXI.Container;
+
 // Board is initialized
 let isInitComplete = false;
 
@@ -79,11 +82,17 @@ export function initialize() {
 
     container = new Viewport({
         events: canvas.app.renderer.events,
+        ticker: canvas.app.ticker,
     });
 
     boardContainer = new PIXI.Container();
     boardContainer.sortableChildren = true;
     container.addChild(boardContainer);
+
+    coastContainer = new PIXI.Container();
+    coastContainer.sortableChildren = true;
+    coastContainer.zIndex = -10;
+    boardContainer.addChild(coastContainer);
 
     container
         .drag()
@@ -286,6 +295,7 @@ function getCoastLayerTextures() {
         return canvas.app.generateRenderTexture(g, {
             width: Math.ceil(cx * 2),
             height: Math.ceil(cy * 2),
+            resolution: 1,
         });
     };
 
@@ -395,6 +405,7 @@ export async function renderTile(tile: UITile) {
     tileSprite.texture = canvas.app.generateRenderTexture(hex, {
         height: 2 * SIDE_HALF,
         width: 2 * SIDE_HALF,
+        resolution: 1,
     });
     tile.sprite = tileSprite;
     tileSprite.zIndex = 0;
@@ -409,6 +420,7 @@ export async function renderTile(tile: UITile) {
 
     // Layered Mediterranean coastline (only add once per tile coordinate)
     if (!curr) {
+        coastContainer.cacheAsBitmap = false;
         const coast = getCoastLayerTextures();
         const addCoastLayer = (t: PIXI.RenderTexture, z: number) => {
             const s = new PIXI.Sprite(t);
@@ -416,7 +428,7 @@ export async function renderTile(tile: UITile) {
             s.x = fc.x;
             s.y = fc.y;
             s.zIndex = z;
-            boardContainer.addChild(s);
+            coastContainer.addChild(s);
             destroyBeforeReinit.push(s);
         };
         addCoastLayer(coast.foam, -30);
@@ -862,6 +874,12 @@ export function renderClickHighlights() {
     });
     container.setZoom(0.84, true);
     container.moveCenter(ss.x / 2 + 145, ss.y / 2 + 75);
+
+    // Bake all coastline sprites into 1 cached GPU texture once all tiles are placed
+    if (coastContainer && !coastContainer.destroyed) {
+        coastContainer.cacheAsBitmap = false;
+        coastContainer.cacheAsBitmap = true;
+    }
     canvas.app.markDirty();
 
     Object.values(board.vertices).forEach(renderVertexHighlightSprite);

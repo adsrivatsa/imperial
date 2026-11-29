@@ -94,8 +94,6 @@ function intialize(commandHub: CommandHub) {
     container = new PIXI.Container();
     container.x = canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20;
     container.y = 20;
-    container.cacheAsBitmapResolution = 2;
-    container.cacheAsBitmapMultisample = PIXI.MSAA_QUALITY.HIGH;
     canvas.app.stage.addChild(container);
     container.scale.set(WINDOW_SCALE);
 
@@ -187,7 +185,7 @@ function intialize(commandHub: CommandHub) {
  * Invalidate the cache of player list
  */
 function rerender() {
-    canvas.app.invalidateBitmapCache(container);
+    canvas.app.markDirty();
 }
 
 /**
