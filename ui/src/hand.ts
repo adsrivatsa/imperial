@@ -1,5 +1,5 @@
 import * as PIXI from "pixi.js";
-import { FONT_DISPLAY } from "./fonts";
+import { FONT_BODY, FONT_DISPLAY } from "./fonts";
 import * as assets from "./assets";
 import * as trade from "./trade";
 import * as canvas from "./canvas";
@@ -18,7 +18,7 @@ const currentCards: number[] = [];
 
 /** Development card confirmation */
 let devConfirmationWindow: PIXI.Container;
-let devConfirmationSprite: PIXI.Sprite;
+let devConfirmationToast: PIXI.Container | undefined;
 let devConfirmationYesNoWindow: windows.YesNoWindow;
 let usingDevCardType: number;
 
@@ -525,10 +525,11 @@ export function renderPlayerHand(secret: tsg.PlayerSecretState) {
     if (!devConfirmationWindow || devConfirmationWindow.destroyed) {
         devConfirmationWindow = new PIXI.Container();
         devConfirmationWindow.x = 20;
-        devConfirmationWindow.y = canvas.getHeight() - WINDOW_HEIGHT - 360;
+        devConfirmationWindow.y = canvas.getHeight() - WINDOW_HEIGHT - 260;
+        devConfirmationWindow.zIndex = 1900;
         devConfirmationWindow.visible = false;
 
-        devConfirmationYesNoWindow = new windows.YesNoWindow(210, 100)
+        devConfirmationYesNoWindow = new windows.YesNoWindow(400, 50)
             .onYes(() => {
                 devConfirmationWindow.visible = false;
                 getCommandHub().useDevelopmentCard(usingDevCardType);
@@ -572,15 +573,186 @@ function cardClick(cardType: number) {
     usingDevCardType = cardType;
     devConfirmationWindow.visible = true;
 
-    if (devConfirmationSprite && !devConfirmationSprite.destroyed) {
-        devConfirmationSprite?.destroy({ children: true });
+    if (devConfirmationToast && !devConfirmationToast.destroyed) {
+        devConfirmationToast.destroy({ children: true });
     }
-    devConfirmationSprite = new PIXI.Sprite();
-    getCardTexture(cardType + 100, devConfirmationSprite, 200, 4);
-    devConfirmationWindow.addChild(devConfirmationSprite);
+
+    const toast = createCardInfoToast(cardType, {
+        cardWidth: 115,
+        toastWidth: 390,
+        titleSize: 16,
+        descSize: 13,
+        showCategory: true,
+    });
+    devConfirmationToast = toast.container;
+    devConfirmationWindow.addChild(devConfirmationToast);
+
+    // Anchor cleanly above the hand tray with Yes/No centered to the right
+    const handTopY = handWindow
+        ? handWindow.container.y
+        : canvas.getHeight() - 120;
+    devConfirmationWindow.x = 20;
+    devConfirmationWindow.y = Math.max(20, handTopY - toast.height - 14);
+    devConfirmationYesNoWindow.container.x = toast.width + 10;
+    devConfirmationYesNoWindow.container.y = Math.round(
+        (toast.height - 80) / 2,
+    );
 
     const usable = handWindow!.developmentCardsUsable[cardType];
     devConfirmationYesNoWindow.yesEnabled = usable;
+}
+
+export type CardInfoToastOptions = {
+    cardWidth?: number;
+    toastWidth?: number;
+    titleSize?: number;
+    descSize?: number;
+    showCategory?: boolean;
+    eyebrow?: string;
+};
+
+export type DevCardMeta = {
+    category: string;
+    categoryColor: number;
+    title: string;
+    description: string;
+};
+
+/**
+ * Get structured category, title, and description for a development/progress card
+ */
+export function getDevCardMeta(type: DevelopmentCardType): DevCardMeta {
+    let category = "Development";
+    let categoryColor = 0x7c5aba;
+    if (type >= 6 && type <= 15) {
+        category = "Science";
+        categoryColor = 0x2e8b43;
+    } else if (type >= 16 && type <= 21) {
+        category = "Trade";
+        categoryColor = 0xd99b00;
+    } else if (type >= 22 && type <= 30) {
+        category = "Politics";
+        categoryColor = 0x2b78c5;
+    }
+
+    const raw = getDevCardText(type);
+    const sep = raw.indexOf(": ");
+    const title = sep >= 0 ? raw.slice(0, sep) : raw;
+    const description = sep >= 0 ? raw.slice(sep + 2) : "";
+
+    return { category, categoryColor, title, description };
+}
+
+/**
+ * Build a side-by-side sand toast showing a card sprite with its title and description
+ */
+export function createCardInfoToast(
+    type: DevelopmentCardType,
+    opts: CardInfoToastOptions = {},
+): {
+    container: PIXI.Container;
+    cardSprite: PIXI.Sprite;
+    width: number;
+    height: number;
+} {
+    const cardWidth = opts.cardWidth ?? 115;
+    const toastWidth = opts.toastWidth ?? 390;
+    const titleSize = opts.titleSize ?? 16;
+    const descSize = opts.descSize ?? 13;
+    const showCategory = opts.showCategory ?? true;
+    const padX = 14;
+    const padY = 12;
+    const gap = 14;
+
+    const cardHeight = Math.round(cardWidth * (407 / 292));
+    const textX = padX + cardWidth + gap;
+    const textMaxW = Math.max(120, toastWidth - textX - padX);
+    const meta = getDevCardMeta(type);
+
+    const textGroup = new PIXI.Container();
+    textGroup.x = textX;
+    let cursorY = 0;
+
+    if (opts.eyebrow) {
+        const eyebrowText = new PIXI.Text(opts.eyebrow, {
+            fontFamily: FONT_BODY,
+            fontSize: 11,
+            fontWeight: "700",
+            fill: 0x6b5c49,
+            wordWrap: true,
+            wordWrapWidth: textMaxW,
+        });
+        eyebrowText.y = cursorY;
+        textGroup.addChild(eyebrowText);
+        cursorY += eyebrowText.height + 5;
+    }
+
+    if (showCategory && meta.category) {
+        const pillLabel = new PIXI.Text(meta.category.toUpperCase(), {
+            fontFamily: FONT_DISPLAY,
+            fontSize: 10,
+            fontWeight: "700",
+            fill: 0xffffff,
+            letterSpacing: 0.4,
+        });
+        const pillW = Math.ceil(pillLabel.width) + 16;
+        const pillH = 18;
+        const pillBg = new PIXI.Graphics();
+        pillBg.beginFill(meta.categoryColor, 1);
+        pillBg.drawRoundedRect(0, cursorY, pillW, pillH, pillH / 2);
+        pillBg.endFill();
+        pillLabel.x = 8;
+        pillLabel.y = cursorY + Math.round((pillH - pillLabel.height) / 2);
+        textGroup.addChild(pillBg);
+        textGroup.addChild(pillLabel);
+        cursorY += pillH + 6;
+    }
+
+    if (meta.title) {
+        const titleText = new PIXI.Text(meta.title, {
+            fontFamily: FONT_DISPLAY,
+            fontSize: titleSize,
+            fontWeight: "800",
+            fill: 0x1e293b,
+            wordWrap: true,
+            wordWrapWidth: textMaxW,
+        });
+        titleText.y = cursorY;
+        textGroup.addChild(titleText);
+        cursorY += titleText.height + 5;
+    }
+
+    if (meta.description) {
+        const descText = new PIXI.Text(meta.description, {
+            fontFamily: FONT_BODY,
+            fontSize: descSize,
+            fontWeight: "500",
+            fill: 0x3b4859,
+            lineHeight: Math.round(descSize * 1.35),
+            wordWrap: true,
+            wordWrapWidth: textMaxW,
+        });
+        descText.y = cursorY;
+        textGroup.addChild(descText);
+        cursorY += descText.height;
+    }
+
+    const contentH = Math.max(cardHeight, cursorY);
+    const totalH = contentH + padY * 2;
+
+    const container = new PIXI.Container();
+    container.addChild(windows.getWindowSprite(toastWidth, totalH));
+
+    const cardSprite = new PIXI.Sprite();
+    getCardTexture(type + 100, cardSprite, cardWidth, 0);
+    cardSprite.x = padX;
+    cardSprite.y = Math.round(padY + (contentH - cardHeight) / 2);
+    container.addChild(cardSprite);
+
+    textGroup.y = Math.round(padY + (contentH - cursorY) / 2);
+    container.addChild(textGroup);
+
+    return { container, cardSprite, width: toastWidth, height: totalH };
 }
 
 /**

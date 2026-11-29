@@ -4,13 +4,32 @@ import * as PIXI from "pixi.js";
 import * as anim from "./animation";
 import * as state from "./state";
 import { sound } from "@pixi/sound";
-import { getCardTexture } from "./hand";
+import { createCardInfoToast } from "./hand";
 
-let devCardSprite:
-    | (PIXI.Sprite & { info?: tsg.DevCardUseInfo } & anim.Translatable)
+let devCardToast:
+    | (PIXI.Container & {
+          info?: tsg.DevCardUseInfo;
+          cardSprite?: PIXI.Sprite;
+      })
     | undefined;
+let hideTimer: ReturnType<typeof setTimeout> | undefined;
 
-const CARD_WIDTH = 150;
+const BROADCAST_CARD_WIDTH = 95;
+const BROADCAST_TOAST_WIDTH = 340;
+
+/**
+ * Build an eyebrow label identifying who played or received the card
+ */
+function getBroadcastEyebrow(info: tsg.DevCardUseInfo): string {
+    if (info.DestOrder !== undefined && info.DestOrder >= 0) {
+        const dest = state.lastKnownStates?.find(
+            (p) => p.Order === info.DestOrder,
+        );
+        return dest ? `${dest.Username} received` : "Card received";
+    }
+    const cur = state.lastKnownStates?.find((p) => p.Current);
+    return cur ? `${cur.Username} played` : "Card played";
+}
 
 /**
  * Show a development card while it is being used
@@ -22,32 +41,48 @@ export function showDevCardUse(info: tsg.DevCardUseInfo) {
         return;
     }
 
-    if (devCardSprite?.info?.CardType != info.CardType) {
+    if (devCardToast?.info?.CardType != info.CardType) {
         removeCard();
-        devCardSprite = new PIXI.Sprite();
-        getCardTexture(info.CardType + 100, devCardSprite, CARD_WIDTH, 4);
-        devCardSprite.info = info;
 
-        devCardSprite.x = canvas.getWidth() - 480;
-        devCardSprite.y = 40;
-        devCardSprite.zIndex = 2000;
+        const toast = createCardInfoToast(info.CardType, {
+            cardWidth: BROADCAST_CARD_WIDTH,
+            toastWidth: BROADCAST_TOAST_WIDTH,
+            titleSize: 16,
+            descSize: 13,
+            showCategory: true,
+            eyebrow: getBroadcastEyebrow(info),
+        });
 
-        canvas.app.stage.addChild(devCardSprite);
+        devCardToast = toast.container;
+        devCardToast.info = info;
+        devCardToast.cardSprite = toast.cardSprite;
+
+        // Place top-right, just left of the player list HUD
+        const rightHudWidth =
+            (state.lastKnownStates?.length || 4) > 4 ? 270 : 290;
+        devCardToast.x = Math.max(
+            20,
+            canvas.getWidth() - rightHudWidth - 18 - toast.width,
+        );
+        devCardToast.y = 20;
+        devCardToast.zIndex = 2000;
+
+        canvas.app.stage.addChild(devCardToast);
         canvas.app.markDirty();
 
-        // Animate blur
+        // Animate blur-in
         const filter = new PIXI.filters.BlurFilter(16);
-        const sprite = devCardSprite;
-        sprite.filters = [filter];
+        const target = devCardToast;
+        target.filters = [filter];
         const interval = setInterval(() => {
-            if (sprite.destroyed) {
+            if (target.destroyed) {
                 window.clearInterval(interval);
                 return;
             }
             filter.blur -= 2;
             if (filter.blur <= 0) {
                 window.clearInterval(interval);
-                sprite.filters = [];
+                target.filters = [];
             }
             canvas.app.markDirty();
         }, 14);
@@ -56,39 +91,77 @@ export function showDevCardUse(info: tsg.DevCardUseInfo) {
         sound.play("soundPlayCard");
     }
 
+    if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = undefined;
+    }
     if (info.Time) {
-        setTimeout(() => removeCard(), info.Time);
+        hideTimer = setTimeout(() => {
+            hideTimer = undefined;
+            removeCard();
+        }, info.Time);
     }
 }
 
 /**
- * Clear the development card use sprite
+ * Clear the development card use toast and animate the card sprite to its destination
  */
 function removeCard() {
-    if (!devCardSprite || devCardSprite.destroyed) {
+    if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = undefined;
+    }
+    if (!devCardToast || devCardToast.destroyed) {
+        devCardToast = undefined;
         return;
     }
 
-    const destOrder = devCardSprite?.info?.DestOrder;
-    if (destOrder !== undefined) {
-        devCardSprite.targetScale = 40 / CARD_WIDTH;
-        if (destOrder == -1) {
-            devCardSprite.targetX = state.bankContainer.x;
-            devCardSprite.targetY = state.bankContainer.y;
-        } else {
+    const toast = devCardToast;
+    devCardToast = undefined;
+
+    const destOrder = toast.info?.DestOrder;
+    const cardSprite = toast.cardSprite as
+        | (PIXI.Sprite & anim.Translatable)
+        | undefined;
+
+    if (destOrder !== undefined && cardSprite && !cardSprite.destroyed) {
+        let targetX: number | undefined;
+        let targetY: number | undefined;
+
+        if (destOrder == -1 && state.bankContainer) {
+            targetX = state.bankContainer.x;
+            targetY = state.bankContainer.y;
+        } else if (state.players?.[destOrder]?.avatar) {
             const pos = state.players[destOrder].avatar.getGlobalPosition();
-            devCardSprite.targetX = pos.x;
-            devCardSprite.targetY = pos.y;
+            targetX = pos.x;
+            targetY = pos.y;
         }
 
-        anim.requestTranslationAnimation([devCardSprite], undefined, (s) => {
-            s?.destroy({ children: true });
-            canvas.app.markDirty();
-        });
-    } else {
-        devCardSprite.destroy({ children: true });
-        canvas.app.markDirty();
+        if (targetX !== undefined && targetY !== undefined) {
+            const globalPos = cardSprite.getGlobalPosition();
+            toast.removeChild(cardSprite);
+            toast.destroy({ children: true });
+
+            cardSprite.x = globalPos.x;
+            cardSprite.y = globalPos.y;
+            cardSprite.zIndex = 2000;
+            cardSprite.targetScale = 40 / BROADCAST_CARD_WIDTH;
+            cardSprite.targetX = targetX;
+            cardSprite.targetY = targetY;
+
+            canvas.app.stage.addChild(cardSprite);
+            anim.requestTranslationAnimation(
+                [cardSprite],
+                undefined,
+                (s) => {
+                    s?.destroy({ children: true });
+                    canvas.app.markDirty();
+                },
+            );
+            return;
+        }
     }
 
-    devCardSprite = undefined;
+    toast.destroy({ children: true });
+    canvas.app.markDirty();
 }
