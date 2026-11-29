@@ -26,6 +26,7 @@ export enum MSG_TYPE {
 
     // Lobby messages
     UPDATE_USERNAME = "uu",
+    SET_COLOR = "sc",
     SET_SETTINGS = "ss",
     SET_ADVANCED_SETTINGS = "sas",
     BOT_ADD = "bot_a",
@@ -103,6 +104,7 @@ export interface WsDataMessage {
 
     // Lobby params
     username?: string;
+    color?: string;
     settings?: any;
     advanced?: any;
     ready?: boolean;

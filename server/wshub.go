@@ -54,6 +54,30 @@ func (h *WsHub) GetColor(order uint16) string {
 	return h.ColorOrder[int(order)%len(h.ColorOrder)]
 }
 
+// GetAvailableColor returns the first color from this hub's randomized ColorOrder
+// not currently held by any connected player, starting from preferredOrder.
+func (h *WsHub) GetAvailableColor(preferredOrder uint16) string {
+	order := h.ColorOrder
+	if len(order) == 0 {
+		order = entities.PlayerColors
+	}
+	taken := make(map[string]bool)
+	h.Clients.Range(func(key interface{}, value interface{}) bool {
+		c := key.(*WsClient)
+		if c.Player != nil && c.Player.Color != "" {
+			taken[c.Player.Color] = true
+		}
+		return true
+	})
+	for i := 0; i < len(order); i++ {
+		candidate := order[(int(preferredOrder)+i)%len(order)]
+		if !taken[candidate] {
+			return candidate
+		}
+	}
+	return h.GetColor(preferredOrder)
+}
+
 func (s *Server) NewWsHub(id string) *WsHub {
 	hub := &WsHub{
 		Clients:    sync.Map{},
@@ -241,7 +265,6 @@ func (h *WsHub) Unregister(client *WsClient) {
 			p := key.(*WsClient).Player
 			if p != nil && p.Order > client.Player.Order {
 				p.Order--
-				p.Color = h.GetColor(p.Order)
 			}
 			return true
 		})

@@ -152,6 +152,16 @@ func GetColor(order uint16) string {
 	return PlayerColors[order]
 }
 
+// IsValidColor reports whether hex is one of the supported player colors.
+func IsValidColor(hex string) bool {
+	for _, c := range PlayerColors {
+		if c == hex {
+			return true
+		}
+	}
+	return false
+}
+
 // ShuffledColors returns a freshly shuffled copy of all available player colors.
 func ShuffledColors() []string {
 	colors := make([]string, len(PlayerColors))

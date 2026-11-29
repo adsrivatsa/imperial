@@ -5,6 +5,7 @@ import (
 	"log"
 	"math/rand"
 	"sort"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -17,6 +18,7 @@ const (
 	WsLobbyRequestTypeInit                string = "i"
 	WsLobbyRequestTypeSinglePlayer        string = "sp"
 	WsLobbyRequestTypeUpdateUsername      string = "uu"
+	WsLobbyRequestTypeSetColor            string = "sc"
 	WsLobbyRequestTypeSetSettings         string = "ss"
 	WsLobbyRequestTypeSetAdvancedSettings string = "sas"
 	WsLobbyRequestTypeBotAdd              string = "bot_a"
@@ -73,6 +75,39 @@ func (ws *WsClient) handleLobby(msg map[string]interface{}) {
 			return
 		}
 		ws.Player.Username = username
+		ws.Hub.BroadcastLobbyMessage(ws.Hub.GetLobbyPlayersMessage())
+
+	case WsLobbyRequestTypeSetColor:
+		var color string
+		mapstructure.Decode(msg["color"], &color)
+		color = strings.ToLower(strings.TrimSpace(color))
+		if !entities.IsValidColor(color) {
+			ws.sendLobbyMessage(&entities.Message{
+				Type: entities.MessageTypeError,
+				Data: "invalid color",
+			})
+			return
+		}
+		if strings.EqualFold(ws.Player.Color, color) {
+			return
+		}
+		taken := false
+		ws.Hub.Clients.Range(func(key interface{}, value interface{}) bool {
+			other := key.(*WsClient)
+			if other != ws && other.Player != nil && strings.EqualFold(other.Player.Color, color) {
+				taken = true
+				return false
+			}
+			return true
+		})
+		if taken {
+			ws.sendLobbyMessage(&entities.Message{
+				Type: entities.MessageTypeError,
+				Data: "color is already taken",
+			})
+			return
+		}
+		ws.Player.Color = color
 		ws.Hub.BroadcastLobbyMessage(ws.Hub.GetLobbyPlayersMessage())
 
 	case WsLobbyRequestTypeSetSettings:
