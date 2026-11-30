@@ -12,11 +12,13 @@ import { getWindowSprite, YesNoWindow } from "./windows";
 import { CardType } from "./entities";
 import { getThisPlayerOrder, getCommandHub, isSpectator } from "./ws";
 
-const WINDOW_WIDTH = 380;
+const WINDOW_WIDTH = 350;
 const WINDOW_HEIGHT = 90;
+const TRADE_CARD_WIDTH = 46;
 
 type OfferObject = tsg.TradeOffer & {
     container: PIXI.Container & anim.Translatable;
+    rightEdge?: number;
 };
 
 /** Currently available trade offers */
@@ -65,49 +67,87 @@ export function clearOfferEditor() {
     hand.resetWindow();
 }
 
+function getRightHudWidth() {
+    return (state.lastKnownStates?.length || 4) > 4 ? 270 : 290;
+}
+
 /**
  * Initialize the trade windows
  */
 export function initialize() {
     const isCK = state.settings.Mode == state.GameMode.CitiesAndKnights;
     const isCK_1 = isCK ? 1 : 0;
-    const cardWidth = 52;
+    const cardCount = isCK ? 8 : 5;
+    // Exact box width: 10px left pad + N cards + (N-1)*2px group gaps + 10px right pad
+    const possibleAskWidth =
+        10 + cardCount * TRADE_CARD_WIDTH + (cardCount - 1) * 2 + 10;
+    const askWidth = isCK ? 340 : 268;
 
     offerWindow = new hand.HandWindow(
         canvas.app.stage,
         WINDOW_WIDTH,
         WINDOW_HEIGHT,
     );
-    askWindow = new hand.HandWindow(
-        canvas.app.stage,
-        isCK ? 16 + cardWidth * 6 + 30 : 16 + cardWidth * 5,
-        WINDOW_HEIGHT,
-    );
+    offerWindow.cardWidth = TRADE_CARD_WIDTH;
+
+    askWindow = new hand.HandWindow(canvas.app.stage, askWidth, WINDOW_HEIGHT);
+    askWindow.cardWidth = TRADE_CARD_WIDTH;
+
     possibleAskWindow = new hand.HandWindow(
         canvas.app.stage,
-        isCK ? 16 + cardWidth * 8 : 16 + cardWidth * 5,
+        possibleAskWidth,
         WINDOW_HEIGHT,
         false,
         false,
     );
+    possibleAskWindow.cardWidth = TRADE_CARD_WIDTH;
 
-    offerWindow.container.x = 20;
-    offerWindow.container.y = canvas.getHeight() - 110 - WINDOW_HEIGHT - 20;
+    const askX = 20 + WINDOW_WIDTH + 16;
+
+    const layoutTradeWindows = () => {
+        const h = canvas.getHeight();
+        const w = canvas.getWidth();
+        const topRowY = h - 110 - WINDOW_HEIGHT - 20;
+        const bottomRowY = h - 20 - WINDOW_HEIGHT - 10;
+
+        if (offerWindow && !offerWindow.container.destroyed) {
+            offerWindow.container.x = 20;
+            offerWindow.container.y = topRowY;
+        }
+        if (askWindow && !askWindow.container.destroyed) {
+            askWindow.container.x = askX;
+            askWindow.container.y = topRowY;
+        }
+        if (possibleAskWindow && !possibleAskWindow.container.destroyed) {
+            possibleAskWindow.container.x = askX;
+            possibleAskWindow.container.y = bottomRowY;
+        }
+        if (offerYesNoWindow && !offerYesNoWindow.container.destroyed) {
+            offerYesNoWindow.container.x = askX + askWidth + 8;
+            offerYesNoWindow.container.y = topRowY;
+        }
+
+        const rightHudW = getRightHudWidth();
+        for (const c of currentOffers) {
+            if (c.container && !c.container.destroyed && c.rightEdge) {
+                c.container.x = Math.max(
+                    70,
+                    w - rightHudW - 18 - c.rightEdge,
+                );
+            }
+        }
+    };
+
     offerWindow.container.visible = false;
     offerWindow.clickCallback = removeFromCurrentOffer;
     offerWindow.interactive = true;
     offerWindow.showRatios();
 
-    askWindow.container.x = 20 + WINDOW_WIDTH + 20;
-    askWindow.container.y = canvas.getHeight() - 110 - WINDOW_HEIGHT - 20;
     askWindow.container.visible = false;
     askWindow.container.zIndex = 1400;
     askWindow.clickCallback = removeFromCurrentAsk;
     askWindow.interactive = true;
 
-    possibleAskWindow.container.x = 20 + WINDOW_WIDTH + 20;
-    possibleAskWindow.container.y =
-        canvas.getHeight() - 20 - WINDOW_HEIGHT - 10;
     possibleAskWindow.container.zIndex = 100;
     possibleAskWindow.container.visible = false;
     possibleAskWindow.clickCallback = addToCurrentAsk;
@@ -115,10 +155,11 @@ export function initialize() {
     possibleAskWindow.showRatios();
     possibleAskWindow.noRatioStride = true;
     possibleAskWindow.interactive = true;
+    possibleAskWindow.render(true);
 
     offerYesNoWindow = new YesNoWindow(
-        askWindow.container.x + askWindow.container.width + 5,
-        askWindow.container.y,
+        askX + askWidth + 8,
+        canvas.getHeight() - 110 - WINDOW_HEIGHT - 20,
     )
         .onYes(makeOffer)
         .onNo(clearOfferEditor)
@@ -127,6 +168,9 @@ export function initialize() {
     offerYesNoWindow.container.zIndex = 1400;
     offerYesNoWindow._yesButton!.reactDisable = true;
     canvas.app.stage.addChild(offerYesNoWindow.container);
+
+    layoutTradeWindows();
+    canvas.onResize(layoutTradeWindows);
 }
 
 /**
@@ -440,14 +484,6 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
         }
     }
 
-    // Get position of container before putting in respond window
-    // This ensures that the offers are lined up
-    offerContainer.x = canvas.getWidth() - 430;
-    offerContainer.y = getY(index);
-    offerContainer.zIndex = 1500;
-    offerContainer.scale.set(0.8);
-    offerContainer.pivot.x = offerContainer.width + 100;
-
     // Respond window
     const respondWindow = new YesNoWindow(
         closeOfferContainer.x + closeOfferContainer.width + 10,
@@ -475,11 +511,13 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
     offerContainer.addChild(respondWindow.container);
 
     // Counter offer button
+    let rightmostLocalX = respondWindow.container.x + 42;
     if (offer.CreatedBy != getThisPlayerOrder() && !isSpectator()) {
         const counterWindow = getWindowSprite(42, 42);
         counterWindow.x =
             respondWindow.container.x + respondWindow.container.width + 5;
         counterWindow.y = 20;
+        rightmostLocalX = counterWindow.x + 42;
         const counterButton = buttons.getButtonSprite(
             buttons.ButtonType.Edit,
             32,
@@ -527,6 +565,18 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
         offererWindow.addChild(offererAvatar);
         offerContainer.addChild(offererWindow);
     }
+
+    // Anchor right edge cleanly 18px left of the top-right Player List HUD
+    const OFFER_SCALE = 0.8;
+    const rightEdge = rightmostLocalX * OFFER_SCALE;
+    offerObject.rightEdge = rightEdge;
+    offerContainer.scale.set(OFFER_SCALE);
+    offerContainer.x = Math.max(
+        70,
+        canvas.getWidth() - getRightHudWidth() - 18 - rightEdge,
+    );
+    offerContainer.y = getY(index);
+    offerContainer.zIndex = 1500;
 
     // Request animation
     if (isNewOffer) {

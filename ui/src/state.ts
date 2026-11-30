@@ -102,6 +102,17 @@ function intialize(commandHub: CommandHub) {
     canvas.app.stage.addChild(container);
     container.scale.set(WINDOW_SCALE);
 
+    const layoutPendingAction = () => {
+        if (pendingActionContainer && !pendingActionContainer.destroyed) {
+            const rightHudW = WINDOW_WIDTH * WINDOW_SCALE + 20;
+            pendingActionContainer.x = Math.max(
+                85,
+                Math.round((canvas.getWidth() - rightHudW - 450) / 2),
+            );
+            pendingActionContainer.y = 18;
+        }
+    };
+
     canvas.onResize(() => {
         if (container && !container.destroyed) {
             container.x = canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20;
@@ -109,15 +120,15 @@ function intialize(commandHub: CommandHub) {
         if (bankContainer && !bankContainer.destroyed) {
             bankContainer.x = canvas.getWidth() - 20 - 90;
         }
+        layoutPendingAction();
     });
 
     // Window
     container.addChild(windows.getWindowSprite(WINDOW_WIDTH, WINDOW_HEIGHT));
 
-    // Pending action window
+    // Pending action window (top-center so top-left settings & barbarian counters stay visible)
     pendingActionContainer = new PIXI.Container();
-    pendingActionContainer.x = 20;
-    pendingActionContainer.y = 20;
+    layoutPendingAction();
     pendingActionContainer.zIndex = 1300;
     pendingActionContainer.visible = false;
 

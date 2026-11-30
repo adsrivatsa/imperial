@@ -130,26 +130,26 @@ const PlayerList: FunctionComponent<{
 
                             {/* Player info */}
                             <div className="min-w-0 flex-1 text-left">
-                                <div className="flex items-center gap-1.5">
-                                    <p className="text-sm font-bold text-[#0F2342] truncate">
-                                        {player.Username}
-                                    </p>
+                                <p className="text-sm font-bold text-[#0F2342] truncate">
+                                    {player.Username}
+                                </p>
+                                <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                                     {isSelf && (
-                                        <span className="px-1.5 py-0.5 rounded-md bg-[#1E529B]/10 text-[#1E529B] text-[10px] font-bold uppercase tracking-wide">
+                                        <span className="px-1.5 py-0.5 rounded-md bg-[#1E529B]/10 text-[#1E529B] text-[10px] font-bold uppercase tracking-wide leading-none">
                                             You
                                         </span>
                                     )}
                                     {player.Order === 0 && (
-                                        <span className="px-1.5 py-0.5 rounded-md bg-[#FFF1E6] text-[#B82D1A] text-[10px] font-bold uppercase tracking-wide">
+                                        <span className="px-1.5 py-0.5 rounded-md bg-[#FFF1E6] text-[#B82D1A] text-[10px] font-bold uppercase tracking-wide leading-none">
                                             Host
                                         </span>
                                     )}
+                                    <p className="text-xs font-medium text-[#475D7A] truncate">
+                                        {isBot
+                                            ? "AI Player"
+                                            : `${player.GamesFinished}/${player.GamesStarted} finished`}
+                                    </p>
                                 </div>
-                                <p className="text-xs font-medium text-[#475D7A]">
-                                    {isBot
-                                        ? "AI Player"
-                                        : `${player.GamesFinished}/${player.GamesStarted} finished`}
-                                </p>
                             </div>
 
                             {/* Status + Actions */}
@@ -196,7 +196,7 @@ const PlayerList: FunctionComponent<{
                                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#475D7A]">
                                     Color
                                 </span>
-                                <div className="flex items-center gap-1.5 flex-wrap">
+                                <div className="flex items-center gap-1 flex-nowrap">
                                     {COLOR_OPTIONS.map((opt) => {
                                         const isSelected =
                                             player.Color?.toLowerCase() ===
@@ -220,7 +220,7 @@ const PlayerList: FunctionComponent<{
                                                 }
                                                 aria-label={`Choose ${opt.name}`}
                                                 className={classNames(
-                                                    "relative flex h-6 w-6 items-center justify-center rounded-lg transition-transform",
+                                                    "relative flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md transition-transform",
                                                     opt.swatch,
                                                     isSelected
                                                         ? "ring-2 ring-offset-2 ring-[#1E529B] scale-105"
