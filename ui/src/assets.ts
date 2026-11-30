@@ -125,10 +125,6 @@ export const tileTex: { [key: number]: StaticImageData } = {
 tileTex[TILE_TEX.FOG] = tileTexFog;
 
 /************************* Roads *******************************/
-import roadBeach from "../public/assets/tile-tex/beach.png";
-import roadRoad from "../public/assets/tile-tex/road.png";
-import roadIslandR from "../public/assets/tile-tex/island-r.png";
-import roadIslandL from "../public/assets/tile-tex/island-l.png";
 import roadRed from "../public/assets/tile-tex/road-red.svg";
 import roadBlue from "../public/assets/tile-tex/road-blue.svg";
 import roadGreen from "../public/assets/tile-tex/road-green.svg";
@@ -138,13 +134,7 @@ import roadCyan from "../public/assets/tile-tex/road-cyan.svg";
 import roadWhite from "../public/assets/tile-tex/road-white.svg";
 import roadBlack from "../public/assets/tile-tex/road-black.svg";
 
-export enum ROAD {
-    ROAD = "road",
-    ISLAND_R = "island_r",
-    ISLAND_L = "island_l",
-    BEACH = "beach",
-}
-export const road: { [key: string | ROAD]: StaticImageData } = {
+export const road: { [key: string]: StaticImageData } = {
     red: roadRed,
     blue: roadBlue,
     green: roadGreen,
@@ -154,10 +144,6 @@ export const road: { [key: string | ROAD]: StaticImageData } = {
     white: roadWhite,
     black: roadBlack,
 };
-road[ROAD.BEACH] = roadBeach;
-road[ROAD.ROAD] = roadRoad;
-road[ROAD.ISLAND_R] = roadIslandR;
-road[ROAD.ISLAND_L] = roadIslandL;
 
 /******************** House *******************************************/
 
