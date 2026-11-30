@@ -343,9 +343,9 @@ export const spectate = spectateS;
 import seaS from "../public/assets/sea.svg";
 export const sea = seaS;
 
-import barbarianTrackS from "../public/assets/barbarian/track.png";
+import barbarianTrackS from "../public/assets/barbarian/track.svg";
 export const barbarianTrack = barbarianTrackS;
-import barbarianShipS from "../public/assets/barbarian/ship.png";
+import barbarianShipS from "../public/assets/barbarian/ship.svg";
 export const barbarianShip = barbarianShipS;
 
 /*************************** Number Tokens ****************************/
@@ -534,7 +534,7 @@ export const diceEvent: { [key: number]: StaticImageData } = {
 
 /****************** Cards *********************************************/
 
-import cards0 from "../public/assets/cards/0.jpg";
+import cards0 from "../public/assets/cards/0.svg";
 import cards1 from "../public/assets/cards/1.svg";
 import cards2 from "../public/assets/cards/2.svg";
 import cards3 from "../public/assets/cards/3.svg";

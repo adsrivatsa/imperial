@@ -1,0 +1,17 @@
+<svg width="188" height="189" viewBox="0 0 188 189" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(0 3.5)">
+    <rect x="89" y="18" width="12" height="124" rx="5" fill="#4A5568" stroke="#18232E" stroke-width="6"/>
+    <path d="M98 20 L144 30 L98 40 Z" fill="#F2B830" stroke="#18232E" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Dark sail -->
+    <path d="M48 44 Q96 34 146 44 Q162 84 144 124 Q96 113 44 124 Q60 84 48 44 Z" fill="#2B3645" stroke="#18232E" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Gold & Red crossed emblem -->
+    <path d="M78 64 L118 102 M118 64 L78 102" stroke="#E84A3C" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="98" cy="83" r="11" fill="#F2B830" stroke="#18232E" stroke-width="4.5"/>
+    <line x1="42" y1="45" x2="152" y2="45" stroke="#18232E" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Dark ironclad hull -->
+    <path d="M18 122 L44 126 H144 L172 114 C170 138 158 156 142 164 H46 C30 156 20 140 18 122 Z" fill="#3B4758" stroke="#18232E" stroke-width="7.5" stroke-linejoin="round"/>
+    <path d="M36 142 H154" stroke="#F2B830" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>
