@@ -9,6 +9,7 @@ import {
 import { Popover, Transition } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/router";
 import { useSession, signIn, signOut } from "next-auth/react";
 import { jwtDecode } from "jwt-decode";
@@ -120,9 +121,12 @@ const Header: FunctionComponent<{
                         href="/"
                         className="flex items-center gap-2.5 group focus:outline-none"
                     >
-                        <img
+                        <Image
                             src="/icon.png"
                             alt="Imperials"
+                            width={36}
+                            height={36}
+                            priority
                             className="h-9 w-9 object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
                         />
                         <span className="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#0F2342]">
@@ -193,9 +197,11 @@ const Header: FunctionComponent<{
                                 href="/"
                                 className="flex items-center gap-2.5"
                             >
-                                <img
+                                <Image
                                     src="/icon.png"
                                     alt="Imperials"
+                                    width={32}
+                                    height={32}
                                     className="h-8 w-8 object-contain"
                                 />
                                 <span className="font-display font-bold text-xl text-[#0F2342]">

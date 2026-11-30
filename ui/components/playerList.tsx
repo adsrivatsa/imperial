@@ -15,6 +15,7 @@ import {
     sendMessage,
     WsMessage,
 } from "../src/sock";
+import Image from "next/image";
 import botImage from "../public/assets/bot.svg";
 
 const AVATAR_BG: Record<string, string> = {
@@ -118,9 +119,11 @@ const PlayerList: FunctionComponent<{
                                 )}
                             >
                                 {isBot ? (
-                                    <img
-                                        src={botImage.src}
+                                    <Image
+                                        src={botImage}
                                         alt="Bot"
+                                        width={24}
+                                        height={24}
                                         className="h-6 w-6 object-contain"
                                     />
                                 ) : (

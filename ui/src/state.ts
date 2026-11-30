@@ -741,9 +741,10 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
 
     const character = getUniqueAvatarCharacter(order);
 
-    PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png?v=3`).then(
+    PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png?v=4`).then(
         (t) => {
             if (button.destroyed) return;
+            t.baseTexture.mipmap = PIXI.MIPMAP_MODES.ON;
 
             // Composite tinted player-color card + meeple PNG + matching dark border
             const card = new PIXI.Container();
@@ -785,6 +786,7 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
             card.addChild(border);
 
             button.texture = canvas.app.generateRenderTexture(card);
+            button.texture.baseTexture.mipmap = PIXI.MIPMAP_MODES.ON;
             card.destroy({ children: true });
 
             // Add live mouse-tracking googly pupils for every eye on this meeple

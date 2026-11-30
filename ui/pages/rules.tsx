@@ -1,4 +1,5 @@
 import { NextPage } from "next";
+import Image from "next/image";
 import { useState } from "react";
 import Header from "../components/header";
 import { classNames } from "../utils/styles";
@@ -292,14 +293,14 @@ const Rules: NextPage = () => {
                                                     key={t.name}
                                                     className="flex items-center gap-3 p-3 rounded-2xl bg-[#F4F8FD] border border-[#0F2342]/10"
                                                 >
-                                                    <img
-                                                        src={t.tile.src}
+                                                    <Image
+                                                        src={t.tile}
                                                         alt={t.name}
                                                         className="h-16 w-16 rounded-xl object-cover shrink-0 shadow-sm"
                                                     />
                                                     {t.card && (
-                                                        <img
-                                                            src={t.card.src}
+                                                        <Image
+                                                            src={t.card}
                                                             alt={t.produces}
                                                             className="h-14 w-auto rounded-lg shrink-0"
                                                         />
@@ -353,15 +354,15 @@ const Rules: NextPage = () => {
                                                     player&apos;s settlement).
                                                 </p>
                                                 <div className="flex items-center gap-1.5 pt-1">
-                                                    <img
-                                                        src={cards1.src}
+                                                    <Image
+                                                        src={cards1}
                                                         alt="Wood"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards2.src}
+                                                    <Image
+                                                        src={cards2}
                                                         alt="Brick"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
                                                 </div>
                                             </div>
@@ -382,25 +383,25 @@ const Rules: NextPage = () => {
                                                     adjacent tile.
                                                 </p>
                                                 <div className="flex items-center gap-1.5 pt-1">
-                                                    <img
-                                                        src={cards1.src}
+                                                    <Image
+                                                        src={cards1}
                                                         alt="Wood"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards2.src}
+                                                    <Image
+                                                        src={cards2}
                                                         alt="Brick"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards3.src}
+                                                    <Image
+                                                        src={cards3}
                                                         alt="Wool"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards4.src}
+                                                    <Image
+                                                        src={cards4}
                                                         alt="Wheat"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
                                                 </div>
                                             </div>
@@ -420,30 +421,30 @@ const Rules: NextPage = () => {
                                                     resources per adjacent tile.
                                                 </p>
                                                 <div className="flex items-center gap-1.5 pt-1">
-                                                    <img
-                                                        src={cards4.src}
+                                                    <Image
+                                                        src={cards4}
                                                         alt="Wheat"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards4.src}
+                                                    <Image
+                                                        src={cards4}
                                                         alt="Wheat"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards5.src}
+                                                    <Image
+                                                        src={cards5}
                                                         alt="Ore"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards5.src}
+                                                    <Image
+                                                        src={cards5}
                                                         alt="Ore"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards5.src}
+                                                    <Image
+                                                        src={cards5}
                                                         alt="Ore"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
                                                 </div>
                                             </div>
@@ -465,20 +466,20 @@ const Rules: NextPage = () => {
                                                     automatically).
                                                 </p>
                                                 <div className="flex items-center gap-1.5 pt-1">
-                                                    <img
-                                                        src={cards3.src}
+                                                    <Image
+                                                        src={cards3}
                                                         alt="Wool"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards4.src}
+                                                    <Image
+                                                        src={cards4}
                                                         alt="Wheat"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards5.src}
+                                                    <Image
+                                                        src={cards5}
                                                         alt="Ore"
-                                                        className="h-11 rounded-md"
+                                                        className="h-11 rounded-md w-auto"
                                                     />
                                                 </div>
                                             </div>
@@ -528,10 +529,10 @@ const Rules: NextPage = () => {
                                                     Trade any 3 identical cards
                                                     for 1 card of your choice.
                                                 </p>
-                                                <img
-                                                    src={port6.src}
+                                                <Image
+                                                    src={port6}
                                                     alt="3:1 port"
-                                                    className="h-12 rounded-md pt-1"
+                                                    className="h-12 rounded-md pt-1 w-auto"
                                                 />
                                             </div>
                                             <div className="p-4 rounded-2xl bg-[#F4F8FD] border border-[#0F2342]/10 space-y-2">
@@ -550,11 +551,11 @@ const Rules: NextPage = () => {
                                                         port4,
                                                         port5,
                                                     ].map((p, i) => (
-                                                        <img
+                                                        <Image
                                                             key={i}
-                                                            src={p.src}
+                                                            src={p}
                                                             alt="2:1 resource port"
-                                                            className="h-12 rounded-md"
+                                                            className="h-12 rounded-md w-auto"
                                                         />
                                                     ))}
                                                 </div>
@@ -599,13 +600,13 @@ const Rules: NextPage = () => {
                                         </ul>
 
                                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-1">
-                                            <img
-                                                src={cards205.src}
+                                            <Image
+                                                src={cards205}
                                                 alt="Longest Trade Route"
                                                 className="w-full rounded-2xl shadow-sm"
                                             />
-                                            <img
-                                                src={cards206.src}
+                                            <Image
+                                                src={cards206}
                                                 alt="Strongest Army"
                                                 className="w-full rounded-2xl shadow-sm"
                                             />
@@ -651,9 +652,9 @@ const Rules: NextPage = () => {
                                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
                                             {BASIC_ACTION_CARDS.map(
                                                 (card, i) => (
-                                                    <img
+                                                    <Image
                                                         key={i}
-                                                        src={card.src}
+                                                        src={card}
                                                         alt={`Action card ${i + 1}`}
                                                         className="w-full rounded-2xl shadow-sm hover:scale-[1.03] transition-transform"
                                                     />
@@ -694,22 +695,20 @@ const Rules: NextPage = () => {
                                                         {c.detail}
                                                     </p>
                                                     <div className="flex items-center gap-1.5 pt-1">
-                                                        <img
-                                                            src={c.tile.src}
+                                                        <Image
+                                                            src={c.tile}
                                                             alt={c.title}
                                                             className="h-12 w-12 rounded-lg object-cover"
                                                         />
-                                                        <img
-                                                            src={c.resource.src}
+                                                        <Image
+                                                            src={c.resource}
                                                             alt="Resource"
-                                                            className="h-12 rounded-md"
+                                                            className="h-12 rounded-md w-auto"
                                                         />
-                                                        <img
-                                                            src={
-                                                                c.commodity.src
-                                                            }
+                                                        <Image
+                                                            src={c.commodity}
                                                             alt="Commodity"
-                                                            className="h-12 rounded-md"
+                                                            className="h-12 rounded-md w-auto"
                                                         />
                                                     </div>
                                                 </div>
@@ -765,8 +764,8 @@ const Rules: NextPage = () => {
                                                     key={item.title}
                                                     className="p-3.5 rounded-2xl bg-[#F4F8FD] border border-[#0F2342]/10 space-y-2.5"
                                                 >
-                                                    <img
-                                                        src={item.img.src}
+                                                    <Image
+                                                        src={item.img}
                                                         alt={item.title}
                                                         className="w-full rounded-xl shadow-sm"
                                                     />
@@ -803,9 +802,9 @@ const Rules: NextPage = () => {
                                         </p>
                                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                                             {WONDER_CARDS.map((card, i) => (
-                                                <img
+                                                <Image
                                                     key={i}
-                                                    src={card.src}
+                                                    src={card}
                                                     alt={`Wonder card ${i + 1}`}
                                                     className="w-full rounded-xl shadow-sm hover:scale-[1.03] transition-transform"
                                                 />
@@ -832,15 +831,15 @@ const Rules: NextPage = () => {
                                                     (1 → 2 → 3 with Barracks).
                                                 </p>
                                                 <div className="flex items-center gap-1.5 pt-1">
-                                                    <img
-                                                        src={cards3.src}
+                                                    <Image
+                                                        src={cards3}
                                                         alt="Wool"
-                                                        className="h-10 rounded-md"
+                                                        className="h-10 rounded-md w-auto"
                                                     />
-                                                    <img
-                                                        src={cards5.src}
+                                                    <Image
+                                                        src={cards5}
                                                         alt="Ore"
-                                                        className="h-10 rounded-md"
+                                                        className="h-10 rounded-md w-auto"
                                                     />
                                                 </div>
                                             </div>
@@ -855,10 +854,10 @@ const Rules: NextPage = () => {
                                                     turn.
                                                 </p>
                                                 <div className="flex items-center gap-1.5 pt-1">
-                                                    <img
-                                                        src={cards4.src}
+                                                    <Image
+                                                        src={cards4}
                                                         alt="Wheat"
-                                                        className="h-10 rounded-md"
+                                                        className="h-10 rounded-md w-auto"
                                                     />
                                                 </div>
                                             </div>
@@ -936,8 +935,8 @@ const Rules: NextPage = () => {
                                                 </ul>
                                             </div>
                                             <div className="md:col-span-3">
-                                                <img
-                                                    src={cards204.src}
+                                                <Image
+                                                    src={cards204}
                                                     alt="Dragonslayer"
                                                     className="w-full max-w-[180px] rounded-2xl shadow-sm"
                                                 />
@@ -961,9 +960,9 @@ const Rules: NextPage = () => {
                                         </p>
                                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
                                             {WW_ACTION_CARDS.map((card, i) => (
-                                                <img
+                                                <Image
                                                     key={i}
-                                                    src={card.src}
+                                                    src={card}
                                                     alt={`Wonders & Warriors action card ${i + 1}`}
                                                     className="w-full rounded-xl shadow-sm hover:scale-[1.03] transition-transform"
                                                 />
