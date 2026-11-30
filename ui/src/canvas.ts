@@ -33,7 +33,30 @@ type AppType = PIXI.Application & {
 };
 
 let app: AppType;
+let fsbtn: buttons.ButtonSprite | undefined;
 PIXI.Application.prototype.render = () => undefined;
+
+const BASE_HEIGHT = 800;
+const MIN_WIDTH = 1200;
+
+function getTargetLogicalSize() {
+    if (typeof window === "undefined") {
+        return { width: MIN_WIDTH, height: BASE_HEIGHT };
+    }
+    const vw = Math.max(1, window.innerWidth);
+    const vh = Math.max(1, window.innerHeight);
+    const aspect = vw / vh;
+    if (aspect >= MIN_WIDTH / BASE_HEIGHT) {
+        return {
+            width: Math.round(BASE_HEIGHT * aspect),
+            height: BASE_HEIGHT,
+        };
+    }
+    return {
+        width: MIN_WIDTH,
+        height: Math.round(MIN_WIDTH / Math.max(0.5, aspect)),
+    };
+}
 
 export { app };
 
@@ -45,10 +68,11 @@ export { app };
 export async function initialize(div: HTMLDivElement, done?: () => void) {
     const dpr =
         typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+    const initialSize = getTargetLogicalSize();
     const newApp = new PIXI.Application({
         backgroundColor: 0x0077be,
-        width: 1200,
-        height: 800,
+        width: initialSize.width,
+        height: initialSize.height,
         antialias: true,
         autoDensity: true,
         resolution: Math.min(dpr, 2),
@@ -227,7 +251,7 @@ async function startup(done?: () => void) {
  * Initialize the fullscreen button
  */
 function addFullscreenButton() {
-    const fsbtn = buttons.getButtonSprite(
+    fsbtn = buttons.getButtonSprite(
         buttons.ButtonType.Fullscreen,
         30,
         30,
@@ -250,17 +274,29 @@ export function getScaleRatio() {
 }
 
 /**
- * Resize the canvas to the current window size
+ * Resize the canvas to fill the full browser viewport
  */
 const resize = () => {
-    if (!app?.view) return;
+    if (!app?.view || !app.renderer) return;
 
-    const ratio = getScaleRatio();
+    const { width, height } = getTargetLogicalSize();
+    if (getWidth() !== width || getHeight() !== height) {
+        app.renderer.resize(width, height);
+    }
+
     const canvas = app.view as HTMLCanvasElement;
-    canvas.style!.height = `${800 * ratio}px`;
-    canvas.style!.width = `${1200 * ratio}px`;
-    canvas.parentElement!.style.height = canvas.style.height;
-    canvas.parentElement!.style.width = canvas.style.width;
+    canvas.style!.width = `${window.innerWidth}px`;
+    canvas.style!.height = `${window.innerHeight}px`;
+    if (canvas.parentElement) {
+        canvas.parentElement.style.width = `${window.innerWidth}px`;
+        canvas.parentElement.style.height = `${window.innerHeight}px`;
+    }
+
+    if (fsbtn && !fsbtn.destroyed) {
+        fsbtn.x = getWidth() - 38;
+        fsbtn.y = getHeight() - 38;
+    }
+    board.handleResize();
     app.markDirty();
 };
 

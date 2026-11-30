@@ -63,9 +63,21 @@ const destroyBeforeReinit: PIXI.Container[] = [];
 
 /** Cached coastline container (bakes all shoreline layers into 1 GPU quad) */
 let coastContainer: PIXI.Container;
+let backgroundSprite: PIXI.Sprite | undefined;
 
 // Board is initialized
 let isInitComplete = false;
+
+/** Resize background and viewport when canvas dimensions change */
+export function handleResize() {
+    if (backgroundSprite && !backgroundSprite.destroyed) {
+        backgroundSprite.width = canvas.getWidth();
+        backgroundSprite.height = canvas.getHeight();
+    }
+    if (container && !container.destroyed) {
+        container.resize(canvas.getWidth(), canvas.getHeight());
+    }
+}
 
 /** Initialize the container */
 export function initialize() {
@@ -113,6 +125,7 @@ export function initialize() {
     canvas.app.stage.addChild(container);
 
     const background = new PIXI.Sprite();
+    backgroundSprite = background;
     PIXI.Texture.fromURL(assets.sea.src).then((tex) => {
         if (background.destroyed) return;
         background.texture = tex;
