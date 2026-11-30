@@ -1,6 +1,7 @@
 import * as PIXI from "pixi.js";
 import type { StaticImageData } from "next/image";
 import * as canvas from "./canvas";
+import * as chat from "./chat";
 import * as trade from "./trade";
 import * as ws from "./ws";
 import * as state from "./state";
@@ -447,6 +448,29 @@ export function render(commandHub: CommandHub) {
     );
     container.x = canvas.getWidth() - (BUTTON_Y + BUTTON_X_DELTA * 5) - 30;
     container.y = canvas.getHeight() - 120;
+    canvas.onResize(() => {
+        if (container && !container.destroyed) {
+            container.x =
+                canvas.getWidth() - (BUTTON_Y + BUTTON_X_DELTA * 5) - 30;
+            container.y = canvas.getHeight() - 120;
+        }
+        if (container1 && !container1.destroyed) {
+            container1.x = container.x + BUTTON_X_DELTA * 1 - 18;
+            container1.y = container.y - C_HEIGHT - 10;
+        }
+        if (buttons.knightBox?.container && !buttons.knightBox.container.destroyed) {
+            buttons.knightBox.container.x = container.x;
+            buttons.knightBox.container.y = container1.y - C_HEIGHT - 10;
+        }
+        if (buttons.improveBox?.container && !buttons.improveBox.container.destroyed) {
+            buttons.improveBox.container.x = container.x;
+            buttons.improveBox.container.y = container1.y - C_HEIGHT - 10;
+        }
+        if (buttons.specialBuild && !buttons.specialBuild.destroyed) {
+            buttons.specialBuild.x = canvas.getWidth() - 40 - 100;
+            buttons.specialBuild.y = canvas.getHeight() - 260;
+        }
+    });
 
     // Build settlement
     {
@@ -629,11 +653,11 @@ export function render(commandHub: CommandHub) {
             if (buttons.knightBox?.container) {
                 buttons.knightBox.container.visible =
                     !buttons.knightBox.container.visible;
-                if (
-                    buttons.knightBox.container.visible &&
-                    buttons.improveBox?.container
-                ) {
-                    buttons.improveBox.container.visible = false;
+                if (buttons.knightBox.container.visible) {
+                    if (buttons.improveBox?.container) {
+                        buttons.improveBox.container.visible = false;
+                    }
+                    chat.setVisible(false);
                 }
             }
             canvas.app.markDirty();
@@ -772,11 +796,11 @@ export function render(commandHub: CommandHub) {
             if (buttons.improveBox?.container) {
                 buttons.improveBox.container.visible =
                     !buttons.improveBox.container.visible;
-                if (
-                    buttons.improveBox.container.visible &&
-                    buttons.knightBox?.container
-                ) {
-                    buttons.knightBox.container.visible = false;
+                if (buttons.improveBox.container.visible) {
+                    if (buttons.knightBox?.container) {
+                        buttons.knightBox.container.visible = false;
+                    }
+                    chat.setVisible(false);
                 }
             }
             canvas.app.markDirty();

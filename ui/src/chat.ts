@@ -145,6 +145,18 @@ export function initialize() {
         chatButton.zIndex = 1000;
         chatButton.onClick(() => setVisible(true));
         canvas.app.stage.addChild(chatButton);
+
+        canvas.onResize(() => {
+            if (windowSprite && !windowSprite.destroyed) {
+                windowSprite.x = canvas.getWidth() - 20;
+                windowSprite.y = canvas.getHeight() - G_X;
+            }
+            if (chatButton && !chatButton.destroyed) {
+                chatButton.x = canvas.getWidth() - 20;
+                chatButton.y = canvas.getHeight() - 285;
+            }
+            resize();
+        });
     }
 }
 
@@ -223,9 +235,22 @@ function renderMessages() {
  * Show or hide the chat window.
  * @param visible Chat window visibility
  */
-function setVisible(visible: boolean) {
+export function setVisible(visible: boolean) {
+    if (!windowSprite || windowSprite.destroyed) {
+        return;
+    }
     windowSprite.visible = visible;
-    inputBox.style.display = visible ? "block" : "none";
+    if (inputBox) {
+        inputBox.style.display = visible ? "block" : "none";
+    }
+    if (visible) {
+        if (buttons.buttons.knightBox?.container) {
+            buttons.buttons.knightBox.container.visible = false;
+        }
+        if (buttons.buttons.improveBox?.container) {
+            buttons.buttons.improveBox.container.visible = false;
+        }
+    }
     renderMessages();
     canvas.app.markDirty();
 }

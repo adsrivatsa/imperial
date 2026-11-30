@@ -495,6 +495,12 @@ export function renderPlayerHand(secret: tsg.PlayerSecretState) {
         handWindow.container.y = canvas.getHeight() - WINDOW_HEIGHT - 30;
         handWindow.clickCallback = cardClick;
         handWindow.container.visible = !isSpectator();
+        canvas.onResize(() => {
+            if (handWindow && !handWindow.container.destroyed) {
+                handWindow.container.y =
+                    canvas.getHeight() - WINDOW_HEIGHT - 30;
+            }
+        });
     }
 
     // Store actual cards
