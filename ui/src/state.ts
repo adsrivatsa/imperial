@@ -1043,7 +1043,7 @@ function renderBarbarian(gs: GameState) {
         barbarianSprite = new PIXI.Container();
         const shipSprite = new PIXI.Sprite();
         assets.assignTexture(shipSprite, assets.barbarianShip);
-        shipSprite.scale.set(0.31);
+        shipSprite.scale.set(0.27);
         barbarianSprite.addChild(shipSprite);
         barbarianSprite.x = 30;
         barbarianSprite.pivot.x = shipSprite.width / 2;
@@ -1079,8 +1079,8 @@ function renderBarbarian(gs: GameState) {
         {
             // Barbarian strength
             barbarianStrength = new PIXI.Sprite();
-            barbarianStrength.x = 62;
-            barbarianStrength.y = 19;
+            barbarianStrength.x = 56;
+            barbarianStrength.y = 16;
 
             const text = new PIXI.Text(`${gs.BarbarianStrength}`, style);
             barbarianStrength.addChild(text);
@@ -1100,8 +1100,8 @@ function renderBarbarian(gs: GameState) {
         {
             // Barbarian knights
             barbarianKnights = new PIXI.Sprite();
-            barbarianKnights.x = 86;
-            barbarianKnights.y = 19;
+            barbarianKnights.x = 80;
+            barbarianKnights.y = 16;
 
             const text = new PIXI.Text(`${gs.BarbarianKnights}`, style);
             barbarianKnights.addChild(text);
