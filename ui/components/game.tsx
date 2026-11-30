@@ -276,7 +276,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
             <>
                 <Pixi gameId={gameId} order={lobbyState.order} />
                 {/* We don't do portrait */}
-                <div className="bg-white p-2 invisible portrait:visible">
+                <div className="fixed inset-0 z-50 hidden portrait:flex flex-col items-center justify-center bg-white p-6 text-center">
                     <div>
                         The game is best played in landscape mode on a mobile
                         device.
