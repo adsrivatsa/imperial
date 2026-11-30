@@ -61,8 +61,6 @@ const portSprites: { [key: string]: PIXI.Container } = {};
 /** Containers to destroy before re-init */
 const destroyBeforeReinit: PIXI.Container[] = [];
 
-/** Cached coastline container (bakes all shoreline layers into 1 GPU quad) */
-let coastContainer: PIXI.Container;
 let backgroundSprite: PIXI.Sprite | undefined;
 
 // Board is initialized
@@ -100,11 +98,6 @@ export function initialize() {
     boardContainer = new PIXI.Container();
     boardContainer.sortableChildren = true;
     container.addChild(boardContainer);
-
-    coastContainer = new PIXI.Container();
-    coastContainer.sortableChildren = true;
-    coastContainer.zIndex = -10;
-    boardContainer.addChild(coastContainer);
 
     container
         .drag()
@@ -253,73 +246,6 @@ export function setDispMapping(mapping: any) {
     }
 }
 
-/** Cached hex coastline layer textures (Sunlit Foam + Golden Sand) */
-let coastLayerTextures:
-    | { foam: PIXI.RenderTexture; surf: PIXI.RenderTexture; sand: PIXI.RenderTexture }
-    | undefined;
-
-function getCoastLayerTextures() {
-    if (
-        coastLayerTextures &&
-        coastLayerTextures.foam.valid &&
-        coastLayerTextures.surf.valid &&
-        coastLayerTextures.sand.valid
-    ) {
-        return coastLayerTextures;
-    }
-
-    const S3B2 = Math.sqrt(3) / 2;
-    const makeHexTex = (
-        radius: number,
-        fillColor: number,
-        fillAlpha: number,
-        strokeColor: number,
-        strokeWidth: number,
-        strokeAlpha = 1,
-    ) => {
-        const pad = strokeWidth + 4;
-        const cx = radius + pad;
-        const cy = radius + pad;
-        const g = new PIXI.Graphics()
-            .lineStyle({
-                width: strokeWidth,
-                color: strokeColor,
-                alpha: strokeAlpha,
-                join: PIXI.LINE_JOIN.ROUND,
-            })
-            .beginFill(fillColor, fillAlpha)
-            .drawPolygon([
-                cx,
-                cy - radius,
-                cx + radius * S3B2,
-                cy - radius / 2,
-                cx + radius * S3B2,
-                cy + radius / 2,
-                cx,
-                cy + radius,
-                cx - radius * S3B2,
-                cy + radius / 2,
-                cx - radius * S3B2,
-                cy - radius / 2,
-                cx,
-                cy - radius,
-            ])
-            .endFill();
-        return canvas.app.generateRenderTexture(g, {
-            width: Math.ceil(cx * 2),
-            height: Math.ceil(cy * 2),
-            resolution: 1,
-        });
-    };
-
-    coastLayerTextures = {
-        foam: makeHexTex(104, 0x62d2de, 0.36, 0x9beaf0, 3, 0.55),
-        surf: makeHexTex(92, 0xe8fbff, 0.85, 0xffffff, 4, 0.9),
-        sand: makeHexTex(86.5, 0xf5d996, 1, 0xcfa95d, 3, 1),
-    };
-    return coastLayerTextures;
-}
-
 /**
  * Render a tile on the board
  * @param tile server response
@@ -450,14 +376,7 @@ export async function renderTile(tile: UITile) {
             alpha: 0.9,
             join: PIXI.LINE_JOIN.MITER,
         })
-        .drawPolygon(midRimPoly)
-        .lineStyle({
-            width: 5.5,
-            color: 0x000000,
-            alpha: 0.22,
-            join: PIXI.LINE_JOIN.ROUND,
-        })
-        .drawPolygon(hexPoly);
+        .drawPolygon(midRimPoly);
 
     const tileSprite = new PIXI.Sprite();
     tileSprite.texture = canvas.app.generateRenderTexture(hex, {
@@ -475,24 +394,6 @@ export async function renderTile(tile: UITile) {
     tileSprite.anchor.y = 0.5;
     tileSprite.x = fc.x;
     tileSprite.y = fc.y;
-
-    // Layered Mediterranean coastline (only add once per tile coordinate)
-    if (!curr) {
-        coastContainer.cacheAsBitmap = false;
-        const coast = getCoastLayerTextures();
-        const addCoastLayer = (t: PIXI.RenderTexture, z: number) => {
-            const s = new PIXI.Sprite(t);
-            s.anchor.set(0.5);
-            s.x = fc.x;
-            s.y = fc.y;
-            s.zIndex = z;
-            coastContainer.addChild(s);
-            destroyBeforeReinit.push(s);
-        };
-        addCoastLayer(coast.foam, -30);
-        addCoastLayer(coast.surf, -20);
-        addCoastLayer(coast.sand, -10);
-    }
 
     {
         // Number token (Parchment rounded square)
@@ -932,12 +833,6 @@ export function renderClickHighlights() {
     });
     container.setZoom(0.84, true);
     container.moveCenter(ss.x / 2 + 145, ss.y / 2 + 75);
-
-    // Bake all coastline sprites into 1 cached GPU texture once all tiles are placed
-    if (coastContainer && !coastContainer.destroyed) {
-        coastContainer.cacheAsBitmap = false;
-        coastContainer.cacheAsBitmap = true;
-    }
     canvas.app.markDirty();
 
     Object.values(board.vertices).forEach(renderVertexHighlightSprite);
