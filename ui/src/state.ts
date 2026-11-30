@@ -23,6 +23,11 @@ import {
 import { CardType } from "./entities";
 import CommandHub from "./commands";
 import { hexToUrlString } from "../utils";
+import {
+    ANIME_MEEPLE_AVATARS,
+    AVATAR_EYES,
+    AvatarEyeSpec,
+} from "./avatarEyes";
 
 type InitializableSprite = PIXI.Sprite & { initialized?: boolean };
 
@@ -520,42 +525,6 @@ export function highlightPlayers(boolmatrix?: boolean[]) {
     rerender();
 }
 
-const ANIME_MEEPLE_AVATARS = [
-    "luffy",
-    "zoro",
-    "shanks",
-    "law",
-    "kaido",
-    "blackbeard",
-    "naruto",
-    "sasuke",
-    "kakashi",
-    "minato",
-    "itachi",
-    "pain",
-    "madara",
-    "ichigo",
-    "rukia",
-    "kenpachi",
-    "ulquiorra",
-    "aizen",
-    "yhwach",
-    "gojo",
-    "yuji",
-    "toji",
-    "sukuna",
-    "geto",
-    "mahito",
-    "tanjiro",
-    "nezuko",
-    "zenitsu",
-    "inosuke",
-    "rengoku",
-    "muzan",
-    "asta",
-    "yuno",
-] as const;
-
 const AVATAR_COLOR_PALETTES: Record<
     string,
     { hex: number; light: number; dark: number }
@@ -569,6 +538,153 @@ const AVATAR_COLOR_PALETTES: Record<
     white: { hex: 0xe2e8f0, light: 0xf8fafc, dark: 0x64748b },
     black: { hex: 0x334155, light: 0xcbd5e1, dark: 0x0f172a },
 };
+
+type TrackedEye = {
+    avatar: PIXI.Sprite;
+    pupil: PIXI.Graphics;
+    spec: AvatarEyeSpec;
+    maxOffset: number;
+};
+
+let trackedEyes: TrackedEye[] = [];
+let eyeTrackerAttached = false;
+let eyeTrackerRaf = 0;
+let lastPointerClientX = 0;
+let lastPointerClientY = 0;
+
+function buildPupilGraphic(spec: AvatarEyeSpec): PIXI.Graphics {
+    const g = new PIXI.Graphics();
+    const pr = Math.max(3.2, spec.r * 0.48);
+
+    if (spec.style === "sharingan") {
+        g.lineStyle({ color: 0x1e1b18, width: 2 });
+        g.beginFill(spec.iris ?? 0xdc2626);
+        g.drawCircle(0, 0, pr * 1.08);
+        g.endFill();
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawCircle(0, 0, pr * 0.36);
+        for (let i = 0; i < 3; i++) {
+            const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
+            g.drawCircle(
+                Math.cos(a) * pr * 0.65,
+                Math.sin(a) * pr * 0.65,
+                Math.max(1.4, pr * 0.17),
+            );
+        }
+        g.endFill();
+        return g;
+    }
+
+    if (spec.style === "rinnegan") {
+        g.lineStyle({ color: 0x4b3a62, width: 2 });
+        g.beginFill(spec.iris ?? 0xc4b5fd);
+        g.drawCircle(0, 0, pr * 1.15);
+        g.endFill();
+        g.drawCircle(0, 0, pr * 0.68);
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawCircle(0, 0, pr * 0.3);
+        g.endFill();
+        return g;
+    }
+
+    if (spec.style === "slit") {
+        g.lineStyle({ color: 0x1e1b18, width: 1.8 });
+        g.beginFill(spec.iris ?? 0xef4444);
+        g.drawCircle(0, 0, pr * 1.05);
+        g.endFill();
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawEllipse(0, 0, Math.max(1.8, pr * 0.24), pr * 0.78);
+        g.endFill();
+        return g;
+    }
+
+    if (spec.iris !== undefined) {
+        g.lineStyle({ color: 0x1e1b18, width: 1.8 });
+        g.beginFill(spec.iris);
+        g.drawCircle(0, 0, pr * 1.05);
+        g.endFill();
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawCircle(0, 0, pr * 0.48);
+        g.endFill();
+        g.beginFill(0xffffff, 0.9);
+        g.drawCircle(-pr * 0.28, -pr * 0.28, Math.max(1.2, pr * 0.2));
+        g.endFill();
+        return g;
+    }
+
+    g.beginFill(0x1e1b18);
+    g.drawCircle(0, 0, pr * 0.88);
+    g.endFill();
+    return g;
+}
+
+function updateTrackedEyes() {
+    eyeTrackerRaf = 0;
+    const view = canvas.app?.view as HTMLCanvasElement | undefined;
+    if (!view?.getBoundingClientRect || trackedEyes.length === 0) return;
+
+    const rect = view.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const mx =
+        ((lastPointerClientX - rect.left) / rect.width) * canvas.getWidth();
+    const my =
+        ((lastPointerClientY - rect.top) / rect.height) * canvas.getHeight();
+
+    let changed = false;
+    trackedEyes = trackedEyes.filter(
+        (e) => !e.avatar.destroyed && !e.pupil.destroyed,
+    );
+
+    for (const item of trackedEyes) {
+        if (!item.avatar.worldVisible) continue;
+        const pos = item.avatar.getGlobalPosition();
+        const scaleX = item.avatar.worldTransform.a || 0.1;
+        const scaleY = item.avatar.worldTransform.d || 0.1;
+        const eyeGlobalX = pos.x + item.spec.x * scaleX;
+        const eyeGlobalY = pos.y + item.spec.y * scaleY;
+
+        const dx = mx - eyeGlobalX;
+        const dy = my - eyeGlobalY;
+        const dist = Math.hypot(dx, dy);
+        const angle = Math.atan2(dy, dx);
+        const pull = Math.min(1, dist / 28) * item.maxOffset;
+
+        const nextX = item.spec.x + Math.cos(angle) * pull;
+        const nextY = item.spec.y + Math.sin(angle) * pull;
+        if (
+            Math.abs(item.pupil.x - nextX) > 0.25 ||
+            Math.abs(item.pupil.y - nextY) > 0.25
+        ) {
+            item.pupil.x = nextX;
+            item.pupil.y = nextY;
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        canvas.app.markDirty();
+    }
+}
+
+function ensureEyeTracker() {
+    if (eyeTrackerAttached || typeof window === "undefined") return;
+    eyeTrackerAttached = true;
+    window.addEventListener(
+        "pointermove",
+        (e) => {
+            lastPointerClientX = e.clientX;
+            lastPointerClientY = e.clientY;
+            if (!eyeTrackerRaf && trackedEyes.length > 0) {
+                eyeTrackerRaf = window.requestAnimationFrame(updateTrackedEyes);
+            }
+        },
+        { passive: true },
+    );
+}
 
 /**
  * Get the avatar image for a player
@@ -631,6 +747,22 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
 
             button.texture = canvas.app.generateRenderTexture(card);
             card.destroy({ children: true });
+
+            // Add live mouse-tracking googly pupils for every eye on this meeple
+            const specs = AVATAR_EYES[character] ?? [];
+            for (const spec of specs) {
+                const pupil = buildPupilGraphic(spec);
+                pupil.x = spec.x;
+                pupil.y = spec.y;
+                button.addChild(pupil);
+                trackedEyes.push({
+                    avatar: button,
+                    pupil,
+                    spec,
+                    maxOffset: Math.max(2, spec.r * 0.42),
+                });
+            }
+            ensureEyeTracker();
 
             // set scale and flags
             button.scale.set(0.1);
