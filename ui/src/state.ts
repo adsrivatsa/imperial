@@ -719,7 +719,7 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
 
     const character = getUniqueAvatarCharacter(order);
 
-    PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png?v=2`).then(
+    PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png?v=3`).then(
         (t) => {
             if (button.destroyed) return;
 
