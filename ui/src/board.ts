@@ -713,18 +713,33 @@ export function renderPort(port: IPort) {
         ny = -ny;
     }
 
-    const dist = 48;
+    const dist = 52;
     const px = midX + nx * dist;
     const py = midY + ny * dist;
 
-    // Wooden piers connecting both coastal vertices to the port medallion
+    // Anchor piers on the outer edge of the island boundary halo (R = 88) rather than the tile edge
+    const haloScale = 88 / (231 * 0.35);
+    const b1x = nearestTile
+        ? nearestTile.x + (v1.x - nearestTile.x) * haloScale
+        : v1.x;
+    const b1y = nearestTile
+        ? nearestTile.y + (v1.y - nearestTile.y) * haloScale
+        : v1.y;
+    const b2x = nearestTile
+        ? nearestTile.x + (v2.x - nearestTile.x) * haloScale
+        : v2.x;
+    const b2y = nearestTile
+        ? nearestTile.y + (v2.y - nearestTile.y) * haloScale
+        : v2.y;
+
+    // Wooden piers connecting the outer boundary edge to the port medallion
     const piers = new PIXI.Graphics();
     piers.lineStyle({ width: 5.5, color: 0x8c5828, cap: PIXI.LINE_CAP.ROUND });
-    piers.moveTo(v1.x, v1.y).lineTo(px, py);
-    piers.moveTo(v2.x, v2.y).lineTo(px, py);
+    piers.moveTo(b1x, b1y).lineTo(px, py);
+    piers.moveTo(b2x, b2y).lineTo(px, py);
     piers.lineStyle({ width: 2.5, color: 0xc99357, cap: PIXI.LINE_CAP.ROUND });
-    piers.moveTo(v1.x, v1.y).lineTo(px, py);
-    piers.moveTo(v2.x, v2.y).lineTo(px, py);
+    piers.moveTo(b1x, b1y).lineTo(px, py);
+    piers.moveTo(b2x, b2y).lineTo(px, py);
     portContainer.addChild(piers);
 
     const portAsset = assets.ports[port.Type];
