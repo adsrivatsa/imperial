@@ -406,25 +406,37 @@ export async function renderTile(tile: UITile) {
         SIDE_HALF - HEX_DIAG,
     ];
 
-    const INNER_DIAG = HEX_DIAG * 0.936;
-    const innerHexPoly = [
+    const MID_RIM_DIAG = HEX_DIAG * 0.9589;
+    const midRimPoly = [
         SIDE_HALF,
-        SIDE_HALF - INNER_DIAG,
-        SIDE_HALF + INNER_DIAG * S3B2,
-        SIDE_HALF - INNER_DIAG / 2,
-        SIDE_HALF + INNER_DIAG * S3B2,
-        SIDE_HALF + INNER_DIAG / 2,
+        SIDE_HALF - MID_RIM_DIAG,
+        SIDE_HALF + MID_RIM_DIAG * S3B2,
+        SIDE_HALF - MID_RIM_DIAG / 2,
+        SIDE_HALF + MID_RIM_DIAG * S3B2,
+        SIDE_HALF + MID_RIM_DIAG / 2,
         SIDE_HALF,
-        SIDE_HALF + INNER_DIAG,
-        SIDE_HALF - INNER_DIAG * S3B2,
-        SIDE_HALF + INNER_DIAG / 2,
-        SIDE_HALF - INNER_DIAG * S3B2,
-        SIDE_HALF - INNER_DIAG / 2,
+        SIDE_HALF + MID_RIM_DIAG,
+        SIDE_HALF - MID_RIM_DIAG * S3B2,
+        SIDE_HALF + MID_RIM_DIAG / 2,
+        SIDE_HALF - MID_RIM_DIAG * S3B2,
+        SIDE_HALF - MID_RIM_DIAG / 2,
         SIDE_HALF,
-        SIDE_HALF - INNER_DIAG,
+        SIDE_HALF - MID_RIM_DIAG,
     ];
 
-    // Soft sunlit inner rim + crisp dark outer seam (borderStyle = soft-tile-rim, borderWidth = 10.0)
+    // Bright tile-colored flat rim (bevelStyle = tile-colored-flat, rimWidth = 6.5)
+    const TILE_RIM_COLORS: { [key: number]: number } = {
+        0: 0xf3e4bc, // Desert
+        1: 0x8fe05a, // Forest
+        2: 0xffb84d, // Brick
+        3: 0xddf038, // Pasture
+        4: 0xffeb94, // Wheat
+        5: 0xd6ddd8, // Ore
+        21: 0xf7d360, // Gold
+        [assets.TILE_TEX.FOG]: 0xeaf4fa, // Fog
+    };
+    const rimColor = TILE_RIM_COLORS[texType] ?? 0xf3e4bc;
+
     const hex = new PIXI.Graphics()
         .beginTextureFill({
             texture: tex,
@@ -433,16 +445,16 @@ export async function renderTile(tile: UITile) {
         .drawPolygon(hexPoly)
         .endFill()
         .lineStyle({
-            width: 18.8,
-            color: 0xffffff,
-            alpha: 0.28,
-            join: PIXI.LINE_JOIN.ROUND,
+            width: 19,
+            color: rimColor,
+            alpha: 0.9,
+            join: PIXI.LINE_JOIN.MITER,
         })
-        .drawPolygon(innerHexPoly)
+        .drawPolygon(midRimPoly)
         .lineStyle({
-            width: 22.2,
-            color: 0x182a38,
-            alpha: 0.52,
+            width: 5.5,
+            color: 0x000000,
+            alpha: 0.22,
             join: PIXI.LINE_JOIN.ROUND,
         })
         .drawPolygon(hexPoly);
