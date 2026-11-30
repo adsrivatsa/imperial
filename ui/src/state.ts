@@ -622,6 +622,8 @@ function buildPupilGraphic(spec: AvatarEyeSpec): PIXI.Graphics {
     return g;
 }
 
+const MEEPLE_OFFSET_Y = -42;
+
 function updateTrackedEyes() {
     eyeTrackerRaf = 0;
     const view = canvas.app?.view as HTMLCanvasElement | undefined;
@@ -646,7 +648,7 @@ function updateTrackedEyes() {
         const scaleY = item.avatar.worldTransform.d || 0.1;
         // Compute gaze from the center of the meeple's head so both eyes track symmetrically in parallel
         const headGlobalX = pos.x + 200 * scaleX;
-        const headGlobalY = pos.y + 215 * scaleY;
+        const headGlobalY = pos.y + (215 + MEEPLE_OFFSET_Y) * scaleY;
 
         const dx = mx - headGlobalX;
         const dy = my - headGlobalY;
@@ -655,7 +657,7 @@ function updateTrackedEyes() {
         const pull = Math.min(1, dist / 45) * item.maxOffset;
 
         const nextX = item.spec.x + Math.cos(angle) * pull;
-        const nextY = item.spec.y + Math.sin(angle) * pull;
+        const nextY = item.spec.y + MEEPLE_OFFSET_Y + Math.sin(angle) * pull;
         if (
             Math.abs(item.pupil.x - nextX) > 0.25 ||
             Math.abs(item.pupil.y - nextY) > 0.25
@@ -753,6 +755,7 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
             const meeple = new PIXI.Sprite(t);
             meeple.width = 400;
             meeple.height = 600;
+            meeple.y = MEEPLE_OFFSET_Y;
             content.addChild(meeple);
             card.addChild(content);
 
@@ -769,7 +772,7 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
             for (const spec of specs) {
                 const pupil = buildPupilGraphic(spec);
                 pupil.x = spec.x;
-                pupil.y = spec.y;
+                pupil.y = spec.y + MEEPLE_OFFSET_Y;
                 button.addChild(pupil);
                 trackedEyes.push({
                     avatar: button,
