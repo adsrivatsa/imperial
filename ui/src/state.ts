@@ -687,6 +687,24 @@ function ensureEyeTracker() {
     );
 }
 
+function getUniqueAvatarCharacter(order: number): string {
+    const total = ANIME_MEEPLE_AVATARS.length;
+    const used = new Set<number>();
+    let chosen = 0;
+
+    for (let i = 0; i <= order; i++) {
+        const randInt = lastKnownStates?.[i]?.RandInt ?? 10;
+        let idx = Math.abs(randInt + i * 7) % total;
+        while (used.has(idx)) {
+            idx = (idx + 1) % total;
+        }
+        used.add(idx);
+        chosen = idx;
+    }
+
+    return ANIME_MEEPLE_AVATARS[chosen];
+}
+
 /**
  * Get the avatar image for a player
  * @param order player order
@@ -695,14 +713,11 @@ function ensureEyeTracker() {
 export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
     const button: InitializableSprite = new PIXI.Sprite();
     const color = lastKnownStates ? lastKnownStates[order].Color : "black";
-    const randInt = lastKnownStates ? lastKnownStates[order].RandInt : 10;
     const cstr = hexToUrlString(color);
     const palette =
         AVATAR_COLOR_PALETTES[cstr] ?? AVATAR_COLOR_PALETTES.black;
 
-    const idx =
-        Math.abs((randInt || 0) + order * 7) % ANIME_MEEPLE_AVATARS.length;
-    const character = ANIME_MEEPLE_AVATARS[idx];
+    const character = getUniqueAvatarCharacter(order);
 
     PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png?v=2`).then(
         (t) => {
