@@ -1,5 +1,6 @@
 import type { NextPage } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import {
     BookOpenIcon,
     MapIcon,
@@ -95,9 +96,10 @@ const Index: NextPage = () => {
                                 aria-hidden="true"
                                 className="absolute inset-8 rounded-full bg-white/55 blur-2xl"
                             />
-                            <img
-                                src={catanMap.src}
+                            <Image
+                                src={catanMap}
                                 alt="Imperials hexagonal island board"
+                                priority
                                 className="relative w-full h-auto object-contain drop-shadow-[0_24px_36px_rgba(15,45,92,0.24)] select-none transition-transform duration-300 hover:scale-[1.02] animate-island-float"
                             />
                         </div>
