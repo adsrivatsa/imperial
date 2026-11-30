@@ -1,17 +1,18 @@
 <svg width="188" height="189" viewBox="0 0 188 189" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g transform="translate(0 3.5)">
-    <rect x="89" y="18" width="12" height="124" rx="5" fill="#4A5568" stroke="#18232E" stroke-width="6"/>
-    <path d="M98 20 L144 30 L98 40 Z" fill="#F2B830" stroke="#18232E" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Mast -->
+  <rect x="88" y="14" width="12" height="126" rx="5" fill="#4A5568" stroke="#18232E" stroke-width="6"/>
+  <!-- Top pennant -->
+  <path d="M97 16 L146 27 L97 38 Z" fill="#F2B830" stroke="#18232E" stroke-width="5.5" stroke-linejoin="round"/>
 
-    <!-- Dark sail -->
-    <path d="M48 44 Q96 34 146 44 Q162 84 144 124 Q96 113 44 124 Q60 84 48 44 Z" fill="#2B3645" stroke="#18232E" stroke-width="7.5" stroke-linejoin="round"/>
-    <!-- Gold & Red crossed emblem -->
-    <path d="M78 64 L118 102 M118 64 L78 102" stroke="#E84A3C" stroke-width="14" stroke-linecap="round"/>
-    <circle cx="98" cy="83" r="11" fill="#F2B830" stroke="#18232E" stroke-width="4.5"/>
-    <line x1="42" y1="45" x2="152" y2="45" stroke="#18232E" stroke-width="11" stroke-linecap="round"/>
+  <!-- Fuller dark sail spanning wide enough to fully cover track circles -->
+  <path d="M26 42 Q94 30 162 42 Q174 86 158 128 Q94 118 30 128 Q16 86 26 42 Z" fill="#2B3645" stroke="#18232E" stroke-width="7.5" stroke-linejoin="round"/>
+  <!-- Gold & Red crossed emblem -->
+  <path d="M68 62 L120 106 M120 62 L68 106" stroke="#E84A3C" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="94" cy="84" r="12" fill="#F2B830" stroke="#18232E" stroke-width="5"/>
+  <!-- Yardarm -->
+  <line x1="20" y1="43" x2="168" y2="43" stroke="#18232E" stroke-width="11" stroke-linecap="round"/>
 
-    <!-- Dark ironclad hull -->
-    <path d="M18 122 L44 126 H144 L172 114 C170 138 158 156 142 164 H46 C30 156 20 140 18 122 Z" fill="#3B4758" stroke="#18232E" stroke-width="7.5" stroke-linejoin="round"/>
-    <path d="M36 142 H154" stroke="#F2B830" stroke-width="7" stroke-linecap="round"/>
-  </g>
+  <!-- Fuller dark ironclad hull -->
+  <path d="M12 118 L40 124 H148 L176 112 C174 142 160 164 140 172 H48 C28 164 14 142 12 118 Z" fill="#3B4758" stroke="#18232E" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M32 146 H156" stroke="#F2B830" stroke-width="7.5" stroke-linecap="round"/>
 </svg>
