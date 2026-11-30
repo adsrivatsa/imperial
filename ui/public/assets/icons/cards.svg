@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Back card (left, slightly tilted, tucked cleanly behind front card with thin 10px seam) -->
+  <path d="M84 44 L44 54 C30 58 22 72 26 86 L56 198 C60 212 74 220 88 216 L90 215 L90 44 Z" fill="#FFFFFF"/>
+  <!-- Front card (upright, solid frame with crisp evenodd inner cutout matching dcard.svg) -->
+  <path fill="#FFFFFF" fill-rule="evenodd" d="
+    M116 32 L212 32 C224 32 234 42 234 54 L234 202 C234 214 224 224 212 224 L116 224 C104 224 94 214 94 202 L94 54 C94 42 104 32 116 32 Z
+    M124 54 C118 54 114 58 114 64 L114 192 C114 198 118 202 124 202 L204 202 C210 202 214 198 214 192 L214 64 C214 58 210 54 204 54 Z
+  "/>
+</svg>

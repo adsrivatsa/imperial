@@ -278,6 +278,7 @@ function addFullscreenButton() {
     fsbtn.onClick(toggleFullscreen);
     fsbtn.x = getWidth() - 38;
     fsbtn.y = getHeight() - 38;
+    fsbtn.zIndex = 3000;
     app.stage.addChild(fsbtn);
 }
 
