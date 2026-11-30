@@ -61,6 +61,12 @@ export async function render(
         diceContainer.y = canvas.getHeight() - 174;
         diceContainer.zIndex = 1100;
         canvas.app.stage.addChild(diceContainer);
+        canvas.onResize(() => {
+            if (diceContainer && !diceContainer.destroyed) {
+                diceContainer.x = canvas.getWidth() - 108;
+                diceContainer.y = canvas.getHeight() - 174;
+            }
+        });
 
         redDiceSprite = new PIXI.Sprite();
         redDiceInner = new PIXI.Sprite();

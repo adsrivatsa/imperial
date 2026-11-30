@@ -145,6 +145,18 @@ export function initialize() {
         chatButton.zIndex = 1000;
         chatButton.onClick(() => setVisible(true));
         canvas.app.stage.addChild(chatButton);
+
+        canvas.onResize(() => {
+            if (windowSprite && !windowSprite.destroyed) {
+                windowSprite.x = canvas.getWidth() - 20;
+                windowSprite.y = canvas.getHeight() - G_X;
+            }
+            if (chatButton && !chatButton.destroyed) {
+                chatButton.x = canvas.getWidth() - 20;
+                chatButton.y = canvas.getHeight() - 285;
+            }
+            resize();
+        });
     }
 }
 

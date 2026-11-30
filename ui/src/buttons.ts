@@ -447,6 +447,13 @@ export function render(commandHub: CommandHub) {
     );
     container.x = canvas.getWidth() - (BUTTON_Y + BUTTON_X_DELTA * 5) - 30;
     container.y = canvas.getHeight() - 120;
+    canvas.onResize(() => {
+        if (container && !container.destroyed) {
+            container.x =
+                canvas.getWidth() - (BUTTON_Y + BUTTON_X_DELTA * 5) - 30;
+            container.y = canvas.getHeight() - 120;
+        }
+    });
 
     // Build settlement
     {

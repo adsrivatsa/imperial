@@ -34,17 +34,32 @@ type AppType = PIXI.Application & {
 
 let app: AppType;
 let fsbtn: buttons.ButtonSprite | undefined;
+const resizeListeners = new Set<() => void>();
 PIXI.Application.prototype.render = () => undefined;
 
 const BASE_HEIGHT = 800;
 const MIN_WIDTH = 1200;
 
-function getTargetLogicalSize() {
+/** Register a callback invoked whenever the canvas logical size changes */
+export function onResize(cb: () => void) {
+    resizeListeners.add(cb);
+    return () => {
+        resizeListeners.delete(cb);
+    };
+}
+
+function getViewportSize() {
     if (typeof window === "undefined") {
-        return { width: MIN_WIDTH, height: BASE_HEIGHT };
+        return { vw: MIN_WIDTH, vh: BASE_HEIGHT };
     }
-    const vw = Math.max(1, window.innerWidth);
-    const vh = Math.max(1, window.innerHeight);
+    const parent = (app?.view as HTMLCanvasElement | undefined)?.parentElement;
+    const vw = Math.max(1, parent?.clientWidth || window.innerWidth);
+    const vh = Math.max(1, parent?.clientHeight || window.innerHeight);
+    return { vw, vh };
+}
+
+function getTargetLogicalSize() {
+    const { vw, vh } = getViewportSize();
     const aspect = vw / vh;
     if (aspect >= MIN_WIDTH / BASE_HEIGHT) {
         return {
@@ -88,6 +103,7 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
     (<any>window).imperialsApp = newApp;
 
     window.addEventListener("resize", resize);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
 
     // Slow ticker
     app.slowTicker = new PIXI.Ticker();
@@ -233,6 +249,8 @@ export function cleanup(done?: () => void) {
 
     (wapp?.view as HTMLCanvasElement)?.remove();
     window.removeEventListener("resize", resize);
+    document.removeEventListener("fullscreenchange", onFullscreenChange);
+    resizeListeners.clear();
     done?.();
 }
 
@@ -267,11 +285,14 @@ function addFullscreenButton() {
  * Get scaling ratio for display coordinates
  */
 export function getScaleRatio() {
-    return Math.min(
-        window.innerWidth / getWidth(),
-        window.innerHeight / getHeight(),
-    );
+    const { vw, vh } = getViewportSize();
+    return Math.min(vw / getWidth(), vh / getHeight());
 }
+
+const onFullscreenChange = () => {
+    resize();
+    window.requestAnimationFrame(resize);
+};
 
 /**
  * Resize the canvas to fill the full browser viewport
@@ -285,18 +306,15 @@ const resize = () => {
     }
 
     const canvas = app.view as HTMLCanvasElement;
-    canvas.style!.width = `${window.innerWidth}px`;
-    canvas.style!.height = `${window.innerHeight}px`;
-    if (canvas.parentElement) {
-        canvas.parentElement.style.width = `${window.innerWidth}px`;
-        canvas.parentElement.style.height = `${window.innerHeight}px`;
-    }
+    canvas.style!.width = "100%";
+    canvas.style!.height = "100%";
 
     if (fsbtn && !fsbtn.destroyed) {
         fsbtn.x = getWidth() - 38;
         fsbtn.y = getHeight() - 38;
     }
     board.handleResize();
+    resizeListeners.forEach((cb) => cb());
     app.markDirty();
 };
 

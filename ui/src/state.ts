@@ -102,6 +102,15 @@ function intialize(commandHub: CommandHub) {
     canvas.app.stage.addChild(container);
     container.scale.set(WINDOW_SCALE);
 
+    canvas.onResize(() => {
+        if (container && !container.destroyed) {
+            container.x = canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20;
+        }
+        if (bankContainer && !bankContainer.destroyed) {
+            bankContainer.x = canvas.getWidth() - 20 - 90;
+        }
+    });
+
     // Window
     container.addChild(windows.getWindowSprite(WINDOW_WIDTH, WINDOW_HEIGHT));
 
