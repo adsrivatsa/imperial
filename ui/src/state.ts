@@ -520,6 +520,56 @@ export function highlightPlayers(boolmatrix?: boolean[]) {
     rerender();
 }
 
+const ANIME_MEEPLE_AVATARS = [
+    "luffy",
+    "zoro",
+    "shanks",
+    "law",
+    "kaido",
+    "blackbeard",
+    "naruto",
+    "sasuke",
+    "kakashi",
+    "minato",
+    "itachi",
+    "pain",
+    "madara",
+    "ichigo",
+    "rukia",
+    "kenpachi",
+    "ulquiorra",
+    "aizen",
+    "yhwach",
+    "gojo",
+    "yuji",
+    "toji",
+    "sukuna",
+    "geto",
+    "mahito",
+    "tanjiro",
+    "nezuko",
+    "zenitsu",
+    "inosuke",
+    "rengoku",
+    "muzan",
+    "asta",
+    "yuno",
+] as const;
+
+const AVATAR_COLOR_PALETTES: Record<
+    string,
+    { hex: number; light: number; dark: number }
+> = {
+    red: { hex: 0xe53935, light: 0xffcdd2, dark: 0x991b1b },
+    blue: { hex: 0x1e88e5, light: 0xbbdefb, dark: 0x0d47a1 },
+    green: { hex: 0x2e9e47, light: 0xc8e6c9, dark: 0x1b5e20 },
+    yellow: { hex: 0xf5c400, light: 0xfff5b8, dark: 0x8c6d00 },
+    plum: { hex: 0xc218c7, light: 0xf3c6f5, dark: 0x6b0f70 },
+    cyan: { hex: 0x00b8cc, light: 0xb2f0f7, dark: 0x005b6b },
+    white: { hex: 0xe2e8f0, light: 0xf8fafc, dark: 0x64748b },
+    black: { hex: 0x334155, light: 0xcbd5e1, dark: 0x0f172a },
+};
+
 /**
  * Get the avatar image for a player
  * @param order player order
@@ -530,28 +580,65 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
     const color = lastKnownStates ? lastKnownStates[order].Color : "black";
     const randInt = lastKnownStates ? lastKnownStates[order].RandInt : 10;
     const cstr = hexToUrlString(color);
+    const palette =
+        AVATAR_COLOR_PALETTES[cstr] ?? AVATAR_COLOR_PALETTES.black;
 
-    const variant = Math.ceil((randInt / 10000) * 5);
-    PIXI.Texture.fromURL(`/assets/avatars/${cstr}/${variant}.jpg`).then((t) => {
-        if (button.destroyed) return;
+    const idx =
+        Math.abs((randInt || 0) + order * 7) % ANIME_MEEPLE_AVATARS.length;
+    const character = ANIME_MEEPLE_AVATARS[idx];
 
-        // main avatar image
-        button.texture = t;
+    PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png`).then(
+        (t) => {
+            if (button.destroyed) return;
 
-        // black border
-        const border = new PIXI.Graphics();
-        border.lineStyle({ color: 0, width: 15 });
-        border.beginFill(0, 0);
-        border.drawRoundedRect(0, 0, 400, 600, 40);
-        border.endFill();
-        button.addChild(border);
+            // Composite tinted player-color card + meeple PNG + matching dark border
+            const card = new PIXI.Container();
+            const content = new PIXI.Container();
 
-        // set scale and flags
-        button.scale.set(0.1);
-        button.initialized = true;
-        canvas.app.markDirty();
-        rendered?.();
-    });
+            const mask = new PIXI.Graphics();
+            mask.beginFill(0xffffff);
+            mask.drawRoundedRect(0, 0, 400, 600, 36);
+            mask.endFill();
+            content.mask = mask;
+            card.addChild(mask);
+
+            const bg = new PIXI.Graphics();
+            bg.beginFill(palette.light, 1);
+            bg.drawRect(0, 0, 400, 600);
+            bg.endFill();
+            bg.beginFill(0xffffff, 0.58);
+            bg.drawCircle(200, 275, 160);
+            bg.endFill();
+            bg.beginFill(palette.hex, 0.22);
+            bg.moveTo(0, 490);
+            bg.quadraticCurveTo(200, 450, 400, 490);
+            bg.lineTo(400, 600);
+            bg.lineTo(0, 600);
+            bg.closePath();
+            bg.endFill();
+            content.addChild(bg);
+
+            const meeple = new PIXI.Sprite(t);
+            meeple.width = 400;
+            meeple.height = 600;
+            content.addChild(meeple);
+            card.addChild(content);
+
+            const border = new PIXI.Graphics();
+            border.lineStyle({ color: palette.dark, width: 18 });
+            border.drawRoundedRect(9, 9, 382, 582, 30);
+            card.addChild(border);
+
+            button.texture = canvas.app.generateRenderTexture(card);
+            card.destroy({ children: true });
+
+            // set scale and flags
+            button.scale.set(0.1);
+            button.initialized = true;
+            canvas.app.markDirty();
+            rendered?.();
+        },
+    );
     return button;
 }
 
