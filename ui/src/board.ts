@@ -376,8 +376,9 @@ export async function renderTile(tile: UITile) {
 
     const tex = PIXI.Assets.get(assets.tileTex[texType].src);
 
-    // 1. Scale slightly above 1.0 to crop any outer bevel baked into the tile PNGs so hexes sit cleanly flush
-    const targetHeight = HEX_DIAG * 2 * 1.07;
+    // 1. Crop past the baked 3D bevel on Colonist tile PNGs (1.20x) so only their rich interior fills remain
+    const cropScale = texType === assets.TILE_TEX.FOG ? 1.0 : 1.2;
+    const targetHeight = HEX_DIAG * 2 * cropScale;
     const scale = targetHeight / tex.height;
 
     // 2. Create a matrix to center and scale the texture
@@ -405,14 +406,46 @@ export async function renderTile(tile: UITile) {
         SIDE_HALF - HEX_DIAG,
     ];
 
+    const INNER_DIAG = HEX_DIAG * 0.936;
+    const innerHexPoly = [
+        SIDE_HALF,
+        SIDE_HALF - INNER_DIAG,
+        SIDE_HALF + INNER_DIAG * S3B2,
+        SIDE_HALF - INNER_DIAG / 2,
+        SIDE_HALF + INNER_DIAG * S3B2,
+        SIDE_HALF + INNER_DIAG / 2,
+        SIDE_HALF,
+        SIDE_HALF + INNER_DIAG,
+        SIDE_HALF - INNER_DIAG * S3B2,
+        SIDE_HALF + INNER_DIAG / 2,
+        SIDE_HALF - INNER_DIAG * S3B2,
+        SIDE_HALF - INNER_DIAG / 2,
+        SIDE_HALF,
+        SIDE_HALF - INNER_DIAG,
+    ];
+
+    // Soft sunlit inner rim + crisp dark outer seam (borderStyle = soft-tile-rim, borderWidth = 10.0)
     const hex = new PIXI.Graphics()
         .beginTextureFill({
             texture: tex,
             matrix: matrix,
         })
-        .lineStyle({ width: 3.5, color: 0x000000, alpha: 0.16 })
         .drawPolygon(hexPoly)
-        .endFill();
+        .endFill()
+        .lineStyle({
+            width: 18.8,
+            color: 0xffffff,
+            alpha: 0.28,
+            join: PIXI.LINE_JOIN.ROUND,
+        })
+        .drawPolygon(innerHexPoly)
+        .lineStyle({
+            width: 22.2,
+            color: 0x182a38,
+            alpha: 0.52,
+            join: PIXI.LINE_JOIN.ROUND,
+        })
+        .drawPolygon(hexPoly);
 
     const tileSprite = new PIXI.Sprite();
     tileSprite.texture = canvas.app.generateRenderTexture(hex, {

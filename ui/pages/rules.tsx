@@ -10,14 +10,14 @@ import tileTex3 from "../public/assets/tile-tex/3.png";
 import tileTex4 from "../public/assets/tile-tex/4.png";
 import tileTex5 from "../public/assets/tile-tex/5.png";
 import tileTex21 from "../public/assets/tile-tex/21.png";
-import tileTexFog from "../public/assets/tile-tex/fog.jpg";
+import tileTexFog from "../public/assets/tile-tex/fog.svg";
 
-import port1 from "../public/assets/ports/1.png";
-import port2 from "../public/assets/ports/2.png";
-import port3 from "../public/assets/ports/3.png";
-import port4 from "../public/assets/ports/4.png";
-import port5 from "../public/assets/ports/5.png";
-import port6 from "../public/assets/ports/6.png";
+import port1 from "../public/assets/ports/1.svg";
+import port2 from "../public/assets/ports/2.svg";
+import port3 from "../public/assets/ports/3.svg";
+import port4 from "../public/assets/ports/4.svg";
+import port5 from "../public/assets/ports/5.svg";
+import port6 from "../public/assets/ports/6.svg";
 
 import cards1 from "../public/assets/cards/1.svg";
 import cards2 from "../public/assets/cards/2.svg";
