@@ -61,6 +61,8 @@ const portSprites: { [key: string]: PIXI.Container } = {};
 /** Containers to destroy before re-init */
 const destroyBeforeReinit: PIXI.Container[] = [];
 
+/** Single subtle deep-ocean halo behind the island perimeter */
+let islandBorderGraphic: PIXI.Graphics | undefined;
 let backgroundSprite: PIXI.Sprite | undefined;
 
 // Board is initialized
@@ -98,6 +100,11 @@ export function initialize() {
     boardContainer = new PIXI.Container();
     boardContainer.sortableChildren = true;
     container.addChild(boardContainer);
+
+    islandBorderGraphic = new PIXI.Graphics();
+    islandBorderGraphic.zIndex = -10;
+    islandBorderGraphic.alpha = 0.4;
+    boardContainer.addChild(islandBorderGraphic);
 
     container
         .drag()
@@ -394,6 +401,28 @@ export async function renderTile(tile: UITile) {
     tileSprite.anchor.y = 0.5;
     tileSprite.x = fc.x;
     tileSprite.y = fc.y;
+
+    // Subtle deep-ocean outer halo (islandBorder = deep-ocean-blue, pad = 5, alpha = 0.40)
+    if (!curr && islandBorderGraphic && !islandBorderGraphic.destroyed) {
+        const R = 88;
+        islandBorderGraphic
+            .beginFill(0x115987)
+            .drawPolygon([
+                fc.x,
+                fc.y - R,
+                fc.x + R * S3B2,
+                fc.y - R / 2,
+                fc.x + R * S3B2,
+                fc.y + R / 2,
+                fc.x,
+                fc.y + R,
+                fc.x - R * S3B2,
+                fc.y + R / 2,
+                fc.x - R * S3B2,
+                fc.y - R / 2,
+            ])
+            .endFill();
+    }
 
     {
         // Number token (Parchment rounded square)
