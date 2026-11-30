@@ -51,12 +51,12 @@ export const AVATAR_EYES: Record<string, AvatarEyeSpec[]> = {
     ],
     zoro: [{ x: 174, y: 214, r: 14 }],
     shanks: [
-        { x: 176.5, y: 218, r: 13.2 },
-        { x: 222.5, y: 218.5, r: 13.5 },
+        { x: 176.5, y: 218, r: 13.4 },
+        { x: 222.5, y: 218, r: 13.4 },
     ],
     law: [
-        { x: 170.5, y: 226, r: 17.2 },
-        { x: 228.5, y: 223, r: 17.2 },
+        { x: 170.5, y: 224.5, r: 17.2 },
+        { x: 228.5, y: 224.5, r: 17.2 },
     ],
     kaido: [
         { x: 172, y: 202.5, r: 16.8 },
@@ -88,7 +88,7 @@ export const AVATAR_EYES: Record<string, AvatarEyeSpec[]> = {
         { x: 244, y: 214.5, r: 24.5 },
     ],
     madara: [
-        { x: 172.5, y: 220.5, r: 18, iris: 0xdc2626, style: "sharingan" },
+        { x: 172.5, y: 220.5, r: 17.8, iris: 0xdc2626, style: "sharingan" },
         { x: 227, y: 220.5, r: 17.8, iris: 0xdc2626, style: "sharingan" },
     ],
     ichigo: [
@@ -96,8 +96,8 @@ export const AVATAR_EYES: Record<string, AvatarEyeSpec[]> = {
         { x: 227.5, y: 196, r: 18.2 },
     ],
     rukia: [
-        { x: 170.5, y: 222.5, r: 14.5, iris: 0x8b5cf6 },
-        { x: 228.5, y: 221, r: 14.2, iris: 0x8b5cf6 },
+        { x: 170.5, y: 221.5, r: 14.3, iris: 0x8b5cf6 },
+        { x: 228.5, y: 221.5, r: 14.3, iris: 0x8b5cf6 },
     ],
     kenpachi: [{ x: 226.5, y: 224.5, r: 15.5 }],
     ulquiorra: [
@@ -124,12 +124,12 @@ export const AVATAR_EYES: Record<string, AvatarEyeSpec[]> = {
         { x: 31.5, y: 425, r: 9.8 },
     ],
     gojo: [
-        { x: 172, y: 213, r: 17.5, iris: 0x00d8ff },
-        { x: 227, y: 212.5, r: 17.8, iris: 0x00d8ff },
+        { x: 172, y: 213, r: 17.6, iris: 0x00d8ff },
+        { x: 227, y: 213, r: 17.6, iris: 0x00d8ff },
     ],
     yuji: [
-        { x: 172.5, y: 216, r: 18.2, iris: 0x78350f },
-        { x: 226.5, y: 216.5, r: 18, iris: 0x78350f },
+        { x: 172.5, y: 216, r: 18, iris: 0x78350f },
+        { x: 226.5, y: 216, r: 18, iris: 0x78350f },
     ],
     toji: [
         { x: 174.5, y: 203.5, r: 16.5, iris: 0x4d7c0f },
@@ -144,16 +144,16 @@ export const AVATAR_EYES: Record<string, AvatarEyeSpec[]> = {
         { x: 228, y: 219.5, r: 10.2, iris: 0xdc2626 },
     ],
     geto: [
-        { x: 175.5, y: 218, r: 12.8 },
-        { x: 223.5, y: 217, r: 12.8 },
+        { x: 175.5, y: 217.5, r: 12.8 },
+        { x: 223.5, y: 217.5, r: 12.8 },
     ],
     mahito: [
         { x: 169.5, y: 197, r: 17.2, iris: 0x94a3b8 },
         { x: 230.5, y: 197, r: 17.2, iris: 0x1e3a8a },
     ],
     tanjiro: [
-        { x: 169, y: 216.5, r: 19.8 },
-        { x: 230, y: 216, r: 19.5 },
+        { x: 169, y: 216, r: 19.6 },
+        { x: 230, y: 216, r: 19.6 },
     ],
     nezuko: [
         { x: 173.5, y: 211, r: 17.2, iris: 0xf472b6 },
@@ -172,8 +172,8 @@ export const AVATAR_EYES: Record<string, AvatarEyeSpec[]> = {
         { x: 228, y: 208.5, r: 15.8, iris: 0xf97316 },
     ],
     muzan: [
-        { x: 171, y: 210, r: 19.5, iris: 0xef4444, style: "slit" },
-        { x: 228, y: 204, r: 19.5, iris: 0xef4444, style: "slit" },
+        { x: 171, y: 207, r: 19.5, iris: 0xef4444, style: "slit" },
+        { x: 228, y: 207, r: 19.5, iris: 0xef4444, style: "slit" },
     ],
     asta: [
         { x: 170, y: 215.5, r: 16.8, iris: 0x22c55e },

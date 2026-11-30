@@ -644,14 +644,15 @@ function updateTrackedEyes() {
         const pos = item.avatar.getGlobalPosition();
         const scaleX = item.avatar.worldTransform.a || 0.1;
         const scaleY = item.avatar.worldTransform.d || 0.1;
-        const eyeGlobalX = pos.x + item.spec.x * scaleX;
-        const eyeGlobalY = pos.y + item.spec.y * scaleY;
+        // Compute gaze from the center of the meeple's head so both eyes track symmetrically in parallel
+        const headGlobalX = pos.x + 200 * scaleX;
+        const headGlobalY = pos.y + 215 * scaleY;
 
-        const dx = mx - eyeGlobalX;
-        const dy = my - eyeGlobalY;
+        const dx = mx - headGlobalX;
+        const dy = my - headGlobalY;
         const dist = Math.hypot(dx, dy);
         const angle = Math.atan2(dy, dx);
-        const pull = Math.min(1, dist / 28) * item.maxOffset;
+        const pull = Math.min(1, dist / 45) * item.maxOffset;
 
         const nextX = item.spec.x + Math.cos(angle) * pull;
         const nextY = item.spec.y + Math.sin(angle) * pull;
