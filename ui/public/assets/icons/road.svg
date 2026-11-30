@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <defs>
-    <mask id="m-road">
-      <rect width="256" height="256" fill="#FFFFFF"/>
-      <rect x="119" y="58" width="18" height="32" rx="6" fill="#000000"/>
-      <rect x="118" y="110" width="20" height="36" rx="6" fill="#000000"/>
-      <rect x="117" y="166" width="22" height="38" rx="6" fill="#000000"/>
-    </mask>
-  </defs>
-  <path d="M46 218 L92 38 L164 38 L210 218 Z" fill="#FFFFFF" mask="url(#m-road)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><mask id="m-road"><rect width="256" height="256" fill="#FFF"/><rect width="18" height="32" x="119" y="58" fill="#000" rx="6"/><rect width="20" height="36" x="118" y="110" fill="#000" rx="6"/><rect width="22" height="38" x="117" y="166" fill="#000" rx="6"/></mask></defs><path fill="#FFF" d="M46 218 L92 38 L164 38 L210 218 Z" mask="url(#m-road)"/></svg>
