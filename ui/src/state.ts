@@ -23,6 +23,11 @@ import {
 import { CardType } from "./entities";
 import CommandHub from "./commands";
 import { hexToUrlString } from "../utils";
+import {
+    ANIME_MEEPLE_AVATARS,
+    AVATAR_EYES,
+    AvatarEyeSpec,
+} from "./avatarEyes";
 
 type InitializableSprite = PIXI.Sprite & { initialized?: boolean };
 
@@ -520,6 +525,186 @@ export function highlightPlayers(boolmatrix?: boolean[]) {
     rerender();
 }
 
+const AVATAR_COLOR_PALETTES: Record<
+    string,
+    { hex: number; light: number; dark: number }
+> = {
+    red: { hex: 0xe53935, light: 0xffcdd2, dark: 0x991b1b },
+    blue: { hex: 0x1e88e5, light: 0xbbdefb, dark: 0x0d47a1 },
+    green: { hex: 0x2e9e47, light: 0xc8e6c9, dark: 0x1b5e20 },
+    yellow: { hex: 0xf5c400, light: 0xfff5b8, dark: 0x8c6d00 },
+    plum: { hex: 0xc218c7, light: 0xf3c6f5, dark: 0x6b0f70 },
+    cyan: { hex: 0x00b8cc, light: 0xb2f0f7, dark: 0x005b6b },
+    white: { hex: 0xe2e8f0, light: 0xf8fafc, dark: 0x64748b },
+    black: { hex: 0x334155, light: 0xcbd5e1, dark: 0x0f172a },
+};
+
+type TrackedEye = {
+    avatar: PIXI.Sprite;
+    pupil: PIXI.Graphics;
+    spec: AvatarEyeSpec;
+    maxOffset: number;
+};
+
+let trackedEyes: TrackedEye[] = [];
+let eyeTrackerAttached = false;
+let eyeTrackerRaf = 0;
+let lastPointerClientX = 0;
+let lastPointerClientY = 0;
+
+function buildPupilGraphic(spec: AvatarEyeSpec): PIXI.Graphics {
+    const g = new PIXI.Graphics();
+    const pr = Math.max(3.2, spec.r * 0.48);
+
+    if (spec.style === "sharingan") {
+        g.lineStyle({ color: 0x1e1b18, width: 2 });
+        g.beginFill(spec.iris ?? 0xdc2626);
+        g.drawCircle(0, 0, pr * 1.08);
+        g.endFill();
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawCircle(0, 0, pr * 0.36);
+        for (let i = 0; i < 3; i++) {
+            const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
+            g.drawCircle(
+                Math.cos(a) * pr * 0.65,
+                Math.sin(a) * pr * 0.65,
+                Math.max(1.4, pr * 0.17),
+            );
+        }
+        g.endFill();
+        return g;
+    }
+
+    if (spec.style === "rinnegan") {
+        g.lineStyle({ color: 0x4b3a62, width: 2 });
+        g.beginFill(spec.iris ?? 0xc4b5fd);
+        g.drawCircle(0, 0, pr * 1.15);
+        g.endFill();
+        g.drawCircle(0, 0, pr * 0.68);
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawCircle(0, 0, pr * 0.3);
+        g.endFill();
+        return g;
+    }
+
+    if (spec.style === "slit") {
+        g.lineStyle({ color: 0x1e1b18, width: 1.8 });
+        g.beginFill(spec.iris ?? 0xef4444);
+        g.drawCircle(0, 0, pr * 1.05);
+        g.endFill();
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawEllipse(0, 0, Math.max(1.8, pr * 0.24), pr * 0.78);
+        g.endFill();
+        return g;
+    }
+
+    if (spec.iris !== undefined) {
+        g.lineStyle({ color: 0x1e1b18, width: 1.8 });
+        g.beginFill(spec.iris);
+        g.drawCircle(0, 0, pr * 1.05);
+        g.endFill();
+        g.lineStyle(0);
+        g.beginFill(0x1e1b18);
+        g.drawCircle(0, 0, pr * 0.48);
+        g.endFill();
+        g.beginFill(0xffffff, 0.9);
+        g.drawCircle(-pr * 0.28, -pr * 0.28, Math.max(1.2, pr * 0.2));
+        g.endFill();
+        return g;
+    }
+
+    g.beginFill(0x1e1b18);
+    g.drawCircle(0, 0, pr * 0.88);
+    g.endFill();
+    return g;
+}
+
+function updateTrackedEyes() {
+    eyeTrackerRaf = 0;
+    const view = canvas.app?.view as HTMLCanvasElement | undefined;
+    if (!view?.getBoundingClientRect || trackedEyes.length === 0) return;
+
+    const rect = view.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const mx =
+        ((lastPointerClientX - rect.left) / rect.width) * canvas.getWidth();
+    const my =
+        ((lastPointerClientY - rect.top) / rect.height) * canvas.getHeight();
+
+    let changed = false;
+    trackedEyes = trackedEyes.filter(
+        (e) => !e.avatar.destroyed && !e.pupil.destroyed,
+    );
+
+    for (const item of trackedEyes) {
+        if (!item.avatar.worldVisible) continue;
+        const pos = item.avatar.getGlobalPosition();
+        const scaleX = item.avatar.worldTransform.a || 0.1;
+        const scaleY = item.avatar.worldTransform.d || 0.1;
+        // Compute gaze from the center of the meeple's head so both eyes track symmetrically in parallel
+        const headGlobalX = pos.x + 200 * scaleX;
+        const headGlobalY = pos.y + 215 * scaleY;
+
+        const dx = mx - headGlobalX;
+        const dy = my - headGlobalY;
+        const dist = Math.hypot(dx, dy);
+        const angle = Math.atan2(dy, dx);
+        const pull = Math.min(1, dist / 45) * item.maxOffset;
+
+        const nextX = item.spec.x + Math.cos(angle) * pull;
+        const nextY = item.spec.y + Math.sin(angle) * pull;
+        if (
+            Math.abs(item.pupil.x - nextX) > 0.25 ||
+            Math.abs(item.pupil.y - nextY) > 0.25
+        ) {
+            item.pupil.x = nextX;
+            item.pupil.y = nextY;
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        canvas.app.markDirty();
+    }
+}
+
+function ensureEyeTracker() {
+    if (eyeTrackerAttached || typeof window === "undefined") return;
+    eyeTrackerAttached = true;
+    window.addEventListener(
+        "pointermove",
+        (e) => {
+            lastPointerClientX = e.clientX;
+            lastPointerClientY = e.clientY;
+            if (!eyeTrackerRaf && trackedEyes.length > 0) {
+                eyeTrackerRaf = window.requestAnimationFrame(updateTrackedEyes);
+            }
+        },
+        { passive: true },
+    );
+}
+
+function getUniqueAvatarCharacter(order: number): string {
+    const total = ANIME_MEEPLE_AVATARS.length;
+    const used = new Set<number>();
+    let chosen = 0;
+
+    for (let i = 0; i <= order; i++) {
+        const randInt = lastKnownStates?.[i]?.RandInt ?? 10;
+        let idx = Math.abs(randInt + i * 7) % total;
+        while (used.has(idx)) {
+            idx = (idx + 1) % total;
+        }
+        used.add(idx);
+        chosen = idx;
+    }
+
+    return ANIME_MEEPLE_AVATARS[chosen];
+}
+
 /**
  * Get the avatar image for a player
  * @param order player order
@@ -528,30 +713,80 @@ export function highlightPlayers(boolmatrix?: boolean[]) {
 export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
     const button: InitializableSprite = new PIXI.Sprite();
     const color = lastKnownStates ? lastKnownStates[order].Color : "black";
-    const randInt = lastKnownStates ? lastKnownStates[order].RandInt : 10;
     const cstr = hexToUrlString(color);
+    const palette =
+        AVATAR_COLOR_PALETTES[cstr] ?? AVATAR_COLOR_PALETTES.black;
 
-    const variant = Math.ceil((randInt / 10000) * 5);
-    PIXI.Texture.fromURL(`/assets/avatars/${cstr}/${variant}.jpg`).then((t) => {
-        if (button.destroyed) return;
+    const character = getUniqueAvatarCharacter(order);
 
-        // main avatar image
-        button.texture = t;
+    PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png?v=3`).then(
+        (t) => {
+            if (button.destroyed) return;
 
-        // black border
-        const border = new PIXI.Graphics();
-        border.lineStyle({ color: 0, width: 15 });
-        border.beginFill(0, 0);
-        border.drawRoundedRect(0, 0, 400, 600, 40);
-        border.endFill();
-        button.addChild(border);
+            // Composite tinted player-color card + meeple PNG + matching dark border
+            const card = new PIXI.Container();
+            const content = new PIXI.Container();
 
-        // set scale and flags
-        button.scale.set(0.1);
-        button.initialized = true;
-        canvas.app.markDirty();
-        rendered?.();
-    });
+            const mask = new PIXI.Graphics();
+            mask.beginFill(0xffffff);
+            mask.drawRoundedRect(0, 0, 400, 600, 36);
+            mask.endFill();
+            content.mask = mask;
+            card.addChild(mask);
+
+            const bg = new PIXI.Graphics();
+            bg.beginFill(palette.light, 1);
+            bg.drawRect(0, 0, 400, 600);
+            bg.endFill();
+            bg.beginFill(0xffffff, 0.58);
+            bg.drawCircle(200, 275, 160);
+            bg.endFill();
+            bg.beginFill(palette.hex, 0.22);
+            bg.moveTo(0, 490);
+            bg.quadraticCurveTo(200, 450, 400, 490);
+            bg.lineTo(400, 600);
+            bg.lineTo(0, 600);
+            bg.closePath();
+            bg.endFill();
+            content.addChild(bg);
+
+            const meeple = new PIXI.Sprite(t);
+            meeple.width = 400;
+            meeple.height = 600;
+            content.addChild(meeple);
+            card.addChild(content);
+
+            const border = new PIXI.Graphics();
+            border.lineStyle({ color: palette.dark, width: 18 });
+            border.drawRoundedRect(9, 9, 382, 582, 30);
+            card.addChild(border);
+
+            button.texture = canvas.app.generateRenderTexture(card);
+            card.destroy({ children: true });
+
+            // Add live mouse-tracking googly pupils for every eye on this meeple
+            const specs = AVATAR_EYES[character] ?? [];
+            for (const spec of specs) {
+                const pupil = buildPupilGraphic(spec);
+                pupil.x = spec.x;
+                pupil.y = spec.y;
+                button.addChild(pupil);
+                trackedEyes.push({
+                    avatar: button,
+                    pupil,
+                    spec,
+                    maxOffset: Math.max(2, spec.r * 0.42),
+                });
+            }
+            ensureEyeTracker();
+
+            // set scale and flags
+            button.scale.set(0.1);
+            button.initialized = true;
+            canvas.app.markDirty();
+            rendered?.();
+        },
+    );
     return button;
 }
 
