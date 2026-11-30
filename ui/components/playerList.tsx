@@ -15,7 +15,7 @@ import {
     sendMessage,
     WsMessage,
 } from "../src/sock";
-import botImage from "../public/assets/bot.png";
+import botImage from "../public/assets/bot.svg";
 
 const AVATAR_BG: Record<string, string> = {
     red: "bg-[#E51B1B] text-white",

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <mask id="m-cards-back">
+      <rect width="256" height="256" fill="#FFFFFF"/>
+      <rect x="84" y="26" width="150" height="200" rx="26" fill="#000000"/>
+    </mask>
+  </defs>
+  <rect x="26" y="48" width="130" height="170" rx="20" transform="rotate(-12 91 133)" fill="#FFFFFF" opacity="0.72" mask="url(#m-cards-back)"/>
+  <rect x="92" y="34" width="134" height="184" rx="22" fill="#FFFFFF"/>
+</svg>

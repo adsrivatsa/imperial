@@ -328,16 +328,16 @@ export const wall: { [key: string]: StaticImageData } = {
 import robberS from "../public/assets/robber.svg";
 export const robber = robberS;
 
-import bankS from "../public/assets/bank.png";
+import bankS from "../public/assets/bank.svg";
 export const bank = bankS;
 
-import settingsS from "../public/assets/settings.png";
+import settingsS from "../public/assets/settings.svg";
 export const settings = settingsS;
 
-import botS from "../public/assets/bot.png";
+import botS from "../public/assets/bot.svg";
 export const bot = botS;
 
-import spectateS from "../public/assets/spectate.png";
+import spectateS from "../public/assets/spectate.svg";
 export const spectate = spectateS;
 
 import seaS from "../public/assets/sea.svg";
@@ -380,11 +380,11 @@ export const numberTokens: { [key: number]: StaticImageData } = {
 
 /************************* Icons **************************************/
 
-import iconCards from "../public/assets/icons/cards.png";
-import iconDcard from "../public/assets/icons/dcard.png";
-import iconKnight from "../public/assets/icons/knight.png";
-import iconRoad from "../public/assets/icons/road.png";
-import iconVp from "../public/assets/icons/vp.png";
+import iconCards from "../public/assets/icons/cards.svg";
+import iconDcard from "../public/assets/icons/dcard.svg";
+import iconKnight from "../public/assets/icons/knight.svg";
+import iconRoad from "../public/assets/icons/road.svg";
+import iconVp from "../public/assets/icons/vp.svg";
 
 export enum ICON {
     CARDS = "cards",
@@ -422,8 +422,8 @@ export const ports: { [key: number]: StaticImageData } = {
 
 /************************* Buttons ************************************/
 
-import btnYes from "../public/assets/buttons/yes.png";
-import btnNo from "../public/assets/buttons/no.png";
+import btnYes from "../public/assets/buttons/yes.svg";
+import btnNo from "../public/assets/buttons/no.svg";
 import btnSettlement from "../public/assets/buttons/settlement.svg";
 import btnCity from "../public/assets/buttons/city.svg";
 import btnRoad from "../public/assets/buttons/road.svg";
@@ -439,10 +439,10 @@ import btnCityImproveCloth from "../public/assets/buttons/improve_cloth.svg";
 import btnCityImproveCoin from "../public/assets/buttons/improve_coin.svg";
 import btnWall from "../public/assets/buttons/w.svg";
 import btnEndTurn from "../public/assets/buttons/endturn.svg";
-import btnSpecialBuild from "../public/assets/buttons/specialbuild.png";
-import btnEdit from "../public/assets/buttons/edit.png";
-import btnFullscreen from "../public/assets/buttons/fullscreen.png";
-import btnChat from "../public/assets/buttons/chat.png";
+import btnSpecialBuild from "../public/assets/buttons/specialbuild.svg";
+import btnEdit from "../public/assets/buttons/edit.svg";
+import btnFullscreen from "../public/assets/buttons/fullscreen.svg";
+import btnChat from "../public/assets/buttons/chat.svg";
 
 export const buttons: { [key in ButtonType]: StaticImageData } = {
     yes: btnYes,
