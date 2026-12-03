@@ -165,7 +165,7 @@ function showFullscreenHint() {
     const toast = document.createElement("div");
     toast.id = "ios-fullscreen-hint";
     toast.textContent =
-        "iPhone Safari: tap Share → Add to Home Screen (or aA → Hide Toolbar) for fullscreen";
+        "On iPhone Safari, tap 'aA' (page menu) → Hide Toolbar for fullscreen in-browser";
     Object.assign(toast.style, {
         position: "fixed",
         top: "14px",
