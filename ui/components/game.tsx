@@ -83,6 +83,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
     );
     const [copied, setCopied] = useState(false);
     const [chatInput, setChatInput] = useState("");
+    const [dismissPortraitNotice, setDismissPortraitNotice] = useState(false);
     const chatDivRef = useRef<HTMLDivElement | null>(null);
     const router = useRouter();
 
@@ -275,20 +276,37 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
         return (
             <>
                 <Pixi gameId={gameId} order={lobbyState.order} />
-                {/* We don't do portrait */}
-                <div className="fixed inset-0 z-50 hidden portrait:flex flex-col items-center justify-center bg-white p-6 text-center">
-                    <div>
-                        The game is best played in landscape mode on a mobile
-                        device.
+                {!dismissPortraitNotice && (
+                    <div className="fixed inset-0 z-50 hidden portrait:flex flex-col items-center justify-center bg-[#0F2342]/85 backdrop-blur-md p-6 text-center">
+                        <div className="max-w-xs w-full rounded-3xl bg-white/95 border border-white shadow-[0_18px_45px_rgba(15,45,92,0.3)] p-6 space-y-4">
+                            <h2 className="font-display font-bold text-xl text-[#0F2342]">
+                                Rotate for Best View
+                            </h2>
+                            <p className="text-sm text-[#475D7A] leading-relaxed">
+                                Imperials plays best in landscape mode on phones.
+                                Rotate your device, or continue in portrait.
+                            </p>
+                            <div className="flex flex-col gap-2.5 pt-1">
+                                <button
+                                    type="button"
+                                    className="w-full py-2.5 px-4 rounded-xl bg-[#E5612A] hover:bg-[#D5521D] text-white font-display font-bold text-sm border-b-4 border-[#B82D1A] active:translate-y-[1px] active:border-b-2 transition-all"
+                                    onClick={() =>
+                                        setDismissPortraitNotice(true)
+                                    }
+                                >
+                                    Play in Portrait Anyway
+                                </button>
+                                <button
+                                    type="button"
+                                    className="w-full py-2 px-4 rounded-xl bg-[#EEF4FA] hover:bg-[#E1ECFA] text-[#0F2342] font-semibold text-xs transition-colors"
+                                    onClick={toggleFullscreen}
+                                >
+                                    Toggle Fullscreen
+                                </button>
+                            </div>
+                        </div>
                     </div>
-
-                    <button
-                        className="flex items-center justify-center px-4 py-1 mt-2 rounded-md text-base font-medium text-white bg-indigo-700"
-                        onClick={toggleFullscreen}
-                    >
-                        Toggle Fullscreen
-                    </button>
-                </div>
+                )}
             </>
         );
     }
@@ -363,10 +381,10 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
     }
 
     return (
-        <div className="relative flex flex-col h-screen w-full overflow-hidden">
+        <div className="relative flex flex-col min-h-[100dvh] lg:h-screen w-full lg:overflow-hidden">
             <Header socket={socket} />
 
-            <div className="relative z-10 flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 pb-5 min-h-0">
+            <div className="relative z-10 flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 pb-6 lg:pb-5 lg:min-h-0">
                 {/* Room Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3">
@@ -411,9 +429,9 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                 </div>
 
                 {/* 3-Column Workspace */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:flex-1 lg:min-h-0 lg:overflow-hidden">
                     {/* Column 1: Game Settings */}
-                    <section className="lg:col-span-5 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-5 flex flex-col lg:min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="px-5 pt-4 pb-3 border-b border-[#0F2342]/5 flex items-center justify-between">
                             <h2 className="font-display font-bold text-lg text-[#0F2342]">
                                 Game Settings
@@ -690,7 +708,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                     </section>
 
                     {/* Column 2: Players */}
-                    <section className="lg:col-span-4 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-4 flex flex-col lg:min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="px-5 pt-4 pb-3 border-b border-[#0F2342]/5 flex items-center justify-between gap-2">
                             <h2 className="font-display font-bold text-lg text-[#0F2342]">
                                 Players
@@ -720,7 +738,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                     </section>
 
                     {/* Column 3: Chat */}
-                    <section className="lg:col-span-3 flex flex-col min-h-[260px] lg:min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-3 flex flex-col h-[320px] lg:h-auto lg:min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <div className="px-5 pt-4 pb-3 border-b border-[#0F2342]/5">
                             <h2 className="font-display font-bold text-lg text-[#0F2342]">
                                 Chat

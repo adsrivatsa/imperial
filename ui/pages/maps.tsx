@@ -540,19 +540,19 @@ const MapsPage: NextPage = () => {
     const portsValid = numPortsSelected() <= 15;
 
     return (
-        <div className="relative flex flex-col h-screen w-full overflow-hidden">
+        <div className="relative flex flex-col min-h-[100dvh] lg:h-screen w-full lg:overflow-hidden">
             <Header />
 
-            <div className="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-5 min-h-0">
+            <div className="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-6 lg:pb-5 lg:min-h-0">
                 {/* Top Header Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div>
                         <h1 className="font-display font-bold text-3xl text-[#0F2342] tracking-tight">
                             Map Editor
                         </h1>
-                        <p className="text-xs sm:text-sm font-medium text-[#475D7A]">
-                            Click a hex to cycle tiles. Right-click to toggle
-                            Random, Fog, or Sea. Click edge dots for ports.
+                        <p className="inline-block mt-1 px-2.5 py-1 rounded-xl bg-white/80 backdrop-blur-sm text-xs sm:text-sm font-medium text-[#0F2342]/80">
+                            Tap a hex to cycle tiles. Right-click to toggle
+                            Random, Fog, or Sea. Tap edge dots for ports.
                         </p>
                     </div>
 
@@ -569,9 +569,9 @@ const MapsPage: NextPage = () => {
                 </div>
 
                 {/* Main Workspace */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:flex-1 lg:min-h-0">
                     {/* Left: Hex Board Canvas */}
-                    <section className="lg:col-span-7 xl:col-span-8 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <section className="lg:col-span-7 xl:col-span-8 flex flex-col lg:min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         {/* Grid Size Toolbar */}
                         <div className="px-5 py-3 border-b border-[#0F2342]/5 flex flex-wrap items-center justify-between gap-3 bg-[#F7FAFE]/80">
                             <div className="flex items-center gap-2">
@@ -636,8 +636,8 @@ const MapsPage: NextPage = () => {
                         </div>
 
                         {/* Scrollable Hex Grid */}
-                        <div className="flex-1 overflow-auto p-6 pb-14">
-                            <div className="inline-block min-w-max mx-auto">
+                        <div className="flex-1 overflow-auto p-3 sm:p-6 pb-8 sm:pb-14 flex justify-center">
+                            <div className="inline-block min-w-max origin-top scale-[0.55] sm:scale-[0.82] lg:scale-100 -mb-[210px] sm:-mb-[80px] lg:mb-0">
                                 {map.map.map((row, y) => (
                                     <div
                                         key={y}

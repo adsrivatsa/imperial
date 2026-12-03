@@ -69,7 +69,7 @@ const GameTable: FunctionComponent<{
 
     if (!games || games.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center text-center py-14 px-6">
+            <div className="flex flex-col items-center justify-center text-center py-8 sm:py-14 px-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF4FA] text-[#1E529B] mb-3">
                     {isSpectate ? (
                         <EyeIcon className="h-6 w-6" />
@@ -277,10 +277,10 @@ const GameList: FunctionComponent = () => {
     const liveGames: LobbyGame[] = sData?.games ?? [];
 
     return (
-        <div className="relative flex flex-col h-screen w-full overflow-hidden">
+        <div className="relative flex flex-col min-h-[100dvh] lg:h-screen w-full lg:overflow-hidden">
             <Header />
 
-            <div className="relative z-10 flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-6 min-h-0">
+            <div className="relative z-10 flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-6 lg:min-h-0">
                 {/* Page Header Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3">
@@ -324,9 +324,9 @@ const GameList: FunctionComponent = () => {
                 </div>
 
                 {/* Main Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:flex-1 lg:min-h-0">
                     {/* Room List Card */}
-                    <div className="lg:col-span-9 flex flex-col min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
+                    <div className="lg:col-span-9 flex flex-col lg:min-h-0 rounded-3xl bg-white/90 backdrop-blur-md border border-white/90 shadow-[0_14px_40px_rgba(15,45,92,0.1)] overflow-hidden">
                         <Tab.Group>
                             <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-[#0F2342]/5 flex items-center justify-between gap-4">
                                 <Tab.List className="inline-flex p-1 rounded-xl bg-[#EEF4FA] gap-1">

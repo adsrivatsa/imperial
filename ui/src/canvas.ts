@@ -69,7 +69,7 @@ function getTargetLogicalSize() {
     }
     return {
         width: MIN_WIDTH,
-        height: Math.round(MIN_WIDTH / Math.max(0.5, aspect)),
+        height: Math.round(MIN_WIDTH / Math.max(0.35, aspect)),
     };
 }
 

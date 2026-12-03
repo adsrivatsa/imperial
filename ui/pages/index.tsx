@@ -12,10 +12,10 @@ import catanMap from "../public/assets/catan_map.png";
 
 const Index: NextPage = () => {
     return (
-        <div className="relative flex flex-col h-screen w-full overflow-hidden">
+        <div className="relative flex flex-col min-h-[100dvh] lg:h-screen w-full lg:overflow-hidden">
             <Header />
 
-            <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-4 overflow-y-auto">
+            <main className="relative z-10 flex-1 flex items-start lg:items-center justify-center px-4 sm:px-6 lg:px-8 py-6 lg:py-4 overflow-y-auto">
                 <div className="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     {/* Left Column: Title & Play Actions */}
                     <div className="lg:col-span-6 flex flex-col items-start text-left">
@@ -91,7 +91,7 @@ const Index: NextPage = () => {
 
                     {/* Right Column: Hero Island */}
                     <div className="lg:col-span-6 flex items-center justify-center">
-                        <div className="relative w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[530px] flex items-center justify-center">
+                        <div className="relative w-full max-w-[260px] sm:max-w-[400px] lg:max-w-[530px] flex items-center justify-center">
                             <div
                                 aria-hidden="true"
                                 className="absolute inset-8 rounded-full bg-white/55 blur-2xl"

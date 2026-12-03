@@ -30,6 +30,7 @@ const messages: Message[] = [];
 // ];
 
 const G_X = 250;
+const CHAT_RIGHT_MARGIN = 115;
 
 /**
  * Creates a new chat window.
@@ -44,7 +45,7 @@ export function initialize() {
     windowSprite = windows.getWindowSprite(WIDTH, HEIGHT);
     windowSprite.pivot.x = WIDTH;
     windowSprite.pivot.y = HEIGHT;
-    windowSprite.x = canvas.getWidth() - 20;
+    windowSprite.x = canvas.getWidth() - CHAT_RIGHT_MARGIN;
     windowSprite.y = canvas.getHeight() - G_X;
     windowSprite.interactive = true;
     windowSprite.zIndex = 2000;
@@ -65,7 +66,7 @@ export function initialize() {
         inputBox.style.height = `${25 * ratio}px`;
         inputBox.style.width = `${(WIDTH - 10) * ratio}px`;
         inputBox.style.bottom = `${(G_X + 6) * ratio}px`;
-        inputBox.style.right = `${25 * ratio}px`;
+        inputBox.style.right = `${(CHAT_RIGHT_MARGIN + 5) * ratio}px`;
         inputBox.style.fontSize = `${0.9 * ratio}em`;
         inputBox.style.padding = `0 ${4 * ratio}px`;
         inputBox.style.borderRadius = `${4 * ratio}px`;
@@ -148,7 +149,7 @@ export function initialize() {
 
         canvas.onResize(() => {
             if (windowSprite && !windowSprite.destroyed) {
-                windowSprite.x = canvas.getWidth() - 20;
+                windowSprite.x = canvas.getWidth() - CHAT_RIGHT_MARGIN;
                 windowSprite.y = canvas.getHeight() - G_X;
             }
             if (chatButton && !chatButton.destroyed) {
