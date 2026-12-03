@@ -103,7 +103,9 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
     (<any>window).imperialsApp = newApp;
 
     window.addEventListener("resize", resize);
+    window.visualViewport?.addEventListener("resize", resize);
     document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange);
 
     // Slow ticker
     app.slowTicker = new PIXI.Ticker();
@@ -249,7 +251,9 @@ export function cleanup(done?: () => void) {
 
     (wapp?.view as HTMLCanvasElement)?.remove();
     window.removeEventListener("resize", resize);
+    window.visualViewport?.removeEventListener("resize", resize);
     document.removeEventListener("fullscreenchange", onFullscreenChange);
+    document.removeEventListener("webkitfullscreenchange", onFullscreenChange);
     resizeListeners.clear();
     done?.();
 }
@@ -266,18 +270,18 @@ async function startup(done?: () => void) {
 }
 
 /**
- * Initialize the fullscreen button
+ * Initialize the fullscreen button (top-left next to Settings so Safari's bottom bar never hides it)
  */
 function addFullscreenButton() {
     fsbtn = buttons.getButtonSprite(
         buttons.ButtonType.Fullscreen,
-        30,
-        30,
+        36,
+        36,
     );
     fsbtn.setEnabled(true);
     fsbtn.onClick(toggleFullscreen);
-    fsbtn.x = getWidth() - 38;
-    fsbtn.y = getHeight() - 38;
+    fsbtn.x = 68;
+    fsbtn.y = 20;
     fsbtn.zIndex = 3000;
     app.stage.addChild(fsbtn);
 }
@@ -311,8 +315,8 @@ const resize = () => {
     canvas.style!.height = "100%";
 
     if (fsbtn && !fsbtn.destroyed) {
-        fsbtn.x = getWidth() - 38;
-        fsbtn.y = getHeight() - 38;
+        fsbtn.x = 68;
+        fsbtn.y = 20;
     }
     board.handleResize();
     resizeListeners.forEach((cb) => cb());

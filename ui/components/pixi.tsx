@@ -47,7 +47,7 @@ const Pixi: FunctionComponent<{ gameId: string; order: number }> = ({
     return (
         <div
             ref={containerRef}
-            className="fixed inset-0 w-screen h-screen overflow-hidden pixi flex items-center justify-center"
+            className="fixed inset-0 w-[100dvw] h-[100dvh] overflow-hidden pixi flex items-center justify-center"
         />
     );
 };
