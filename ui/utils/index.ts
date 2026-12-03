@@ -159,17 +159,61 @@ export function capitalizeFirstLetter(value: string): string {
     return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+function showFullscreenHint() {
+    if (typeof document === "undefined") return;
+    document.getElementById("ios-fullscreen-hint")?.remove();
+    const toast = document.createElement("div");
+    toast.id = "ios-fullscreen-hint";
+    toast.textContent =
+        "iPhone Safari: tap Share → Add to Home Screen (or aA → Hide Toolbar) for fullscreen";
+    Object.assign(toast.style, {
+        position: "fixed",
+        top: "14px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        zIndex: "9999",
+        maxWidth: "90vw",
+        padding: "10px 16px",
+        borderRadius: "12px",
+        background: "rgba(15, 35, 66, 0.94)",
+        color: "#ffffff",
+        fontSize: "13px",
+        fontWeight: "600",
+        textAlign: "center",
+        boxShadow: "0 10px 28px rgba(0,0,0,0.3)",
+        pointerEvents: "none",
+    });
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4200);
+}
+
 export async function toggleFullscreen() {
+    const doc = document as any;
+    const elem = (document.querySelector(".pixi") ||
+        document.documentElement) as any;
+    const isFs = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+
     try {
-        if (!document.fullscreenElement) {
-            const elem = document.querySelector(".pixi");
-            await elem?.requestFullscreen?.();
-            await (screen.orientation as any)?.lock?.("landscape");
+        if (!isFs) {
+            const req = elem?.requestFullscreen || elem?.webkitRequestFullscreen;
+            if (!req) {
+                window.scrollTo(0, 1);
+                showFullscreenHint();
+                return;
+            }
+            await req.call(elem);
+            try {
+                await (screen.orientation as any)?.lock?.("landscape");
+            } catch {
+                // Orientation lock optional
+            }
         } else {
-            await document.exitFullscreen?.();
-            await (screen.orientation as any)?.lock?.("landscape");
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+            if (exit) {
+                await exit.call(doc);
+            }
         }
     } catch {
-        console.warn("Orientation lock not supported");
+        showFullscreenHint();
     }
 }
