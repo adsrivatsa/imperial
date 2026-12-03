@@ -34,6 +34,7 @@ type AppType = PIXI.Application & {
 
 let app: AppType;
 let fsbtn: buttons.ButtonSprite | undefined;
+let resizeObserver: ResizeObserver | undefined;
 const resizeListeners = new Set<() => void>();
 PIXI.Application.prototype.render = () => undefined;
 
@@ -48,18 +49,27 @@ export function onResize(cb: () => void) {
     };
 }
 
-function getViewportSize() {
+function getViewportSize(fallbackParent?: HTMLElement | null) {
     if (typeof window === "undefined") {
         return { vw: MIN_WIDTH, vh: BASE_HEIGHT };
     }
-    const parent = (app?.view as HTMLCanvasElement | undefined)?.parentElement;
-    const vw = Math.max(1, parent?.clientWidth || window.innerWidth);
-    const vh = Math.max(1, parent?.clientHeight || window.innerHeight);
+    const parent =
+        (app?.view as HTMLCanvasElement | undefined)?.parentElement ??
+        fallbackParent;
+    const vv = window.visualViewport;
+    const vw = Math.max(
+        1,
+        Math.round(parent?.clientWidth || vv?.width || window.innerWidth),
+    );
+    const vh = Math.max(
+        1,
+        Math.round(parent?.clientHeight || vv?.height || window.innerHeight),
+    );
     return { vw, vh };
 }
 
-function getTargetLogicalSize() {
-    const { vw, vh } = getViewportSize();
+function getTargetLogicalSize(fallbackParent?: HTMLElement | null) {
+    const { vw, vh } = getViewportSize(fallbackParent);
     const aspect = vw / vh;
     if (aspect >= MIN_WIDTH / BASE_HEIGHT) {
         return {
@@ -83,7 +93,7 @@ export { app };
 export async function initialize(div: HTMLDivElement, done?: () => void) {
     const dpr =
         typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
-    const initialSize = getTargetLogicalSize();
+    const initialSize = getTargetLogicalSize(div);
     const newApp = new PIXI.Application({
         backgroundColor: 0x0077be,
         width: initialSize.width,
@@ -103,9 +113,15 @@ export async function initialize(div: HTMLDivElement, done?: () => void) {
     (<any>window).imperialsApp = newApp;
 
     window.addEventListener("resize", resize);
+    window.addEventListener("orientationchange", onOrientationChange);
     window.visualViewport?.addEventListener("resize", resize);
     document.addEventListener("fullscreenchange", onFullscreenChange);
     document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+    if (typeof ResizeObserver !== "undefined") {
+        resizeObserver?.disconnect();
+        resizeObserver = new ResizeObserver(() => resize());
+        resizeObserver.observe(div);
+    }
 
     // Slow ticker
     app.slowTicker = new PIXI.Ticker();
@@ -250,7 +266,10 @@ export function cleanup(done?: () => void) {
     }
 
     (wapp?.view as HTMLCanvasElement)?.remove();
+    resizeObserver?.disconnect();
+    resizeObserver = undefined;
     window.removeEventListener("resize", resize);
+    window.removeEventListener("orientationchange", onOrientationChange);
     window.visualViewport?.removeEventListener("resize", resize);
     document.removeEventListener("fullscreenchange", onFullscreenChange);
     document.removeEventListener("webkitfullscreenchange", onFullscreenChange);
@@ -297,10 +316,17 @@ export function getScaleRatio() {
 const onFullscreenChange = () => {
     resize();
     window.requestAnimationFrame(resize);
+    window.setTimeout(resize, 150);
+};
+
+const onOrientationChange = () => {
+    resize();
+    window.setTimeout(resize, 150);
+    window.setTimeout(resize, 400);
 };
 
 /**
- * Resize the canvas to fill the full browser viewport
+ * Resize the canvas to fill the full browser viewport without stretching
  */
 const resize = () => {
     if (!app?.view || !app.renderer) return;
@@ -313,6 +339,7 @@ const resize = () => {
     const canvas = app.view as HTMLCanvasElement;
     canvas.style!.width = "100%";
     canvas.style!.height = "100%";
+    canvas.style!.objectFit = "contain";
 
     if (fsbtn && !fsbtn.destroyed) {
         fsbtn.x = 68;
