@@ -532,7 +532,7 @@ const Rules: NextPage = () => {
                                                 <Image
                                                     src={port6}
                                                     alt="3:1 port"
-                                                    className="h-12 rounded-md pt-1 w-auto"
+                                                    className="h-12 mt-1 rounded-md w-auto"
                                                 />
                                             </div>
                                             <div className="p-4 rounded-2xl bg-[#F4F8FD] border border-[#0F2342]/10 space-y-2">
@@ -649,7 +649,7 @@ const Rules: NextPage = () => {
                                             Five types of action cards exist in
                                             Basic mode:
                                         </p>
-                                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 sm:gap-3">
                                             {BASIC_ACTION_CARDS.map(
                                                 (card, i) => (
                                                     <Image
@@ -767,7 +767,7 @@ const Rules: NextPage = () => {
                                                     <Image
                                                         src={item.img}
                                                         alt={item.title}
-                                                        className="w-full rounded-xl shadow-sm"
+                                                        className="w-full max-w-[140px] sm:max-w-none mx-auto rounded-xl shadow-sm"
                                                     />
                                                     <div className="font-display font-bold text-sm text-[#0F2342]">
                                                         {item.title}
@@ -800,7 +800,7 @@ const Rules: NextPage = () => {
                                             towns with a wonder are safe from
                                             the dragon.
                                         </p>
-                                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                                        <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2.5 sm:gap-3">
                                             {WONDER_CARDS.map((card, i) => (
                                                 <Image
                                                     key={i}
@@ -934,11 +934,11 @@ const Rules: NextPage = () => {
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <div className="md:col-span-3">
+                                            <div className="md:col-span-3 flex justify-center md:justify-start">
                                                 <Image
                                                     src={cards204}
                                                     alt="Dragonslayer"
-                                                    className="w-full max-w-[180px] rounded-2xl shadow-sm"
+                                                    className="w-full max-w-[120px] md:max-w-[180px] rounded-2xl shadow-sm"
                                                 />
                                             </div>
                                         </div>
@@ -958,7 +958,7 @@ const Rules: NextPage = () => {
                                             your turn, but you can hold at most
                                             4 between turns.
                                         </p>
-                                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 sm:gap-3">
                                             {WW_ACTION_CARDS.map((card, i) => (
                                                 <Image
                                                     key={i}

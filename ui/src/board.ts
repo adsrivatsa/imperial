@@ -67,6 +67,27 @@ let backgroundSprite: PIXI.Sprite | undefined;
 
 // Board is initialized
 let isInitComplete = false;
+let boardSpan: { x: number; y: number } | undefined;
+
+function fitBoardCamera() {
+    if (!container || container.destroyed || !boardSpan) return;
+    const vw = canvas.getWidth();
+    const vh = canvas.getHeight();
+    container.resize(vw, vh, boardSpan.x + 120, boardSpan.y + 120);
+    container.clamp({
+        left: -container.worldWidth * 0.5,
+        top: -container.worldHeight * 0.5,
+        right: container.worldWidth * 1.5,
+        bottom: container.worldHeight * 1.5,
+        underflow: "none",
+    });
+    const isPortrait = vh > vw;
+    container.setZoom(isPortrait ? 0.78 : 0.84, true);
+    container.moveCenter(
+        boardSpan.x / 2 + (isPortrait ? 0 : 95),
+        boardSpan.y / 2 + (isPortrait ? 0 : 55),
+    );
+}
 
 /** Resize background and viewport when canvas dimensions change */
 export function handleResize() {
@@ -75,7 +96,11 @@ export function handleResize() {
         backgroundSprite.height = canvas.getHeight();
     }
     if (container && !container.destroyed) {
-        container.resize(canvas.getWidth(), canvas.getHeight());
+        if (boardSpan) {
+            fitBoardCamera();
+        } else {
+            container.resize(canvas.getWidth(), canvas.getHeight());
+        }
     }
 }
 
@@ -91,6 +116,7 @@ export function initialize() {
     edgePlacements = {};
     vertexPlacements = {};
     DispCoordMap = {};
+    boardSpan = undefined;
 
     container = new Viewport({
         events: canvas.app.renderer.events,
@@ -857,26 +883,11 @@ function renderTileHighlightSprite(tile: UITile) {
  * Also renders edge decoration
  */
 export function renderClickHighlights() {
-    // Set viewport size
+    // Set viewport size and center camera (reused on resize / orientation change)
     const h = Math.max(...Object.values(DispCoordMap).map((c) => c.Y));
     const w = Math.max(...Object.values(DispCoordMap).map((c) => c.X));
-    const ss = canvas.getScaled({ X: w, Y: h });
-    const currentRes = canvas.app.renderer.resolution;
-    container.resize(
-        canvas.app.view.width / currentRes,
-        canvas.app.view.height / currentRes,
-        ss.x + 120,
-        ss.y + 120,
-    );
-    container.clamp({
-        left: -container.worldWidth * 0.5,
-        top: -container.worldHeight * 0.5,
-        right: container.worldWidth * 1.5,
-        bottom: container.worldHeight * 1.5,
-        underflow: "none",
-    });
-    container.setZoom(0.84, true);
-    container.moveCenter(ss.x / 2 + 145, ss.y / 2 + 75);
+    boardSpan = canvas.getScaled({ X: w, Y: h });
+    fitBoardCamera();
     canvas.app.markDirty();
 
     Object.values(board.vertices).forEach(renderVertexHighlightSprite);
