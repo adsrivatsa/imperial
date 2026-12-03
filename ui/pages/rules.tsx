@@ -190,10 +190,10 @@ const Rules: NextPage = () => {
     };
 
     return (
-        <div className="relative flex flex-col h-screen w-full overflow-hidden">
+        <div className="relative flex flex-col min-h-[100dvh] lg:h-screen w-full lg:overflow-hidden">
             <Header />
 
-            <div className="relative z-10 flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 pb-5 min-h-0">
+            <div className="relative z-10 flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4 pb-6 lg:pb-5 lg:min-h-0">
                 {/* Page Header + Mode Switch */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#0F2342] tracking-tight">

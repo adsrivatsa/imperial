@@ -151,7 +151,7 @@ const UserProfile: FunctionComponent = () => {
     const gamesCount = data?.games?.length ?? 0;
 
     return (
-        <div className="relative flex flex-col h-screen w-full overflow-hidden">
+        <div className="relative flex flex-col min-h-[100dvh] lg:h-screen w-full lg:overflow-hidden">
             <Header />
 
             <div className="relative z-10 flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6 pt-5 pb-6 min-h-0">
