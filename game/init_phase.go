@@ -44,9 +44,13 @@ func (g *Game) startInitPhase() {
 			return
 		}
 
+		promptMsg := "Choose location for settlement"
+		if built >= len(g.Players) && g.Mode == entities.CitiesAndKnights {
+			promptMsg = "Choose location for town"
+		}
 		exp, err := g.BlockForAction(p, g.TimerVals.InitVert, &entities.PlayerAction{
 			Type:    entities.PlayerActionTypeChooseVertex,
-			Message: "Choose location for settlement",
+			Message: promptMsg,
 			Data: &entities.PlayerActionChooseVertex{
 				Allowed: AllowedVertices,
 			},
