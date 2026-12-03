@@ -109,7 +109,7 @@ function intialize(commandHub: CommandHub) {
                 85,
                 Math.round((canvas.getWidth() - rightHudW - 450) / 2),
             );
-            pendingActionContainer.y = 18;
+            pendingActionContainer.y = 6;
         }
     };
 
@@ -134,21 +134,21 @@ function intialize(commandHub: CommandHub) {
 
     pendingActionText = new PIXI.Text("", {
         fontFamily: FONT_DISPLAY,
-        fontSize: 19,
+        fontSize: 17,
         fontWeight: "600",
         fill: 0x0f2342,
         align: "left",
     });
-    pendingActionText.x = 10;
-    pendingActionText.y = 20;
+    pendingActionText.x = 12;
+    pendingActionText.y = 17;
     pendingActionText.anchor.y = 0.5;
 
-    pendingActionContainer.addChild(windows.getWindowSprite(450, 40));
+    pendingActionContainer.addChild(windows.getWindowSprite(450, 34));
     pendingActionContainer.addChild(pendingActionText);
     canvas.app.stage.addChild(pendingActionContainer);
 
-    pendingActionCancel = buttons.getButtonSprite(buttons.ButtonType.No, 38);
-    pendingActionCancel.x = pendingActionContainer.width - 40;
+    pendingActionCancel = buttons.getButtonSprite(buttons.ButtonType.No, 32);
+    pendingActionCancel.x = pendingActionContainer.width - 34;
     pendingActionCancel.y = 1;
     pendingActionCancel.anchor.x = 0;
     pendingActionCancel.interactive = true;
@@ -174,6 +174,9 @@ function intialize(commandHub: CommandHub) {
     bankContainer.x = canvas.getWidth() - 20 - 90;
     bankContainer.y = WINDOW_HEIGHT * WINDOW_SCALE + container.y + 20;
     bankContainer.zIndex = 900;
+    bankContainer.interactive = true;
+    bankContainer.cursor = "pointer";
+    bankContainer.on("pointerdown", () => trade.toggleTradeWindow());
     bankContainer.addChild(bankSprite);
     canvas.app.stage.addChild(bankContainer);
 

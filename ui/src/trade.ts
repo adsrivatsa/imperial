@@ -42,12 +42,32 @@ export let handlingSelectCardsAction:
     | (tsg.PlayerActionSelectCards & { updateCount?: () => void })
     | undefined;
 
+let manualTradeOpen = false;
+
 /**
  * Enable or disable actively trading from the hand window
  * @param val Whether to allow trading
  */
 export function setTradeAllowed(val: boolean) {
     tradeAllowed = val;
+    if (!val) {
+        manualTradeOpen = false;
+    }
+    render();
+}
+
+/**
+ * Toggle the trade/bank editor window directly (e.g. from the Market Tent button)
+ */
+export function toggleTradeWindow() {
+    if (!canAddToCurrentOffer() || handlingSelectCardsAction) {
+        return;
+    }
+    if (manualTradeOpen || hasOffer() || countering) {
+        clearOfferEditor();
+        return;
+    }
+    manualTradeOpen = true;
     render();
 }
 
@@ -60,6 +80,7 @@ export function clearOfferEditor() {
         askWindow.cards[i] = 0;
     }
     countering = false;
+    manualTradeOpen = false;
     offerWindow.render();
     askWindow.render();
     render();
@@ -321,7 +342,7 @@ function render() {
         return;
     }
 
-    if (!hasOffer() && !countering) {
+    if (!hasOffer() && !countering && !manualTradeOpen) {
         offerWindow.container.visible = false;
         askWindow.container.visible = false;
         possibleAskWindow.container.visible = false;
@@ -333,7 +354,8 @@ function render() {
     askWindow.container.visible = true;
     possibleAskWindow.container.visible = true;
     offerYesNoWindow.container.visible = true;
-    offerYesNoWindow.yesEnabled = askWindow.cardCount() > 0;
+    offerYesNoWindow.yesEnabled =
+        askWindow.cardCount() > 0 && offerWindow.cardCount() > 0;
 }
 
 /**

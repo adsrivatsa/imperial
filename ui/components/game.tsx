@@ -715,11 +715,17 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                             </h2>
                             <button
                                 type="button"
-                                disabled={!isHost}
+                                disabled={
+                                    !isHost ||
+                                    lobbyState.players.length >=
+                                        lobbyState.settings.MaxPlayers
+                                }
                                 onClick={botAdd}
                                 className={classNames(
                                     "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all",
-                                    isHost
+                                    isHost &&
+                                        lobbyState.players.length <
+                                            lobbyState.settings.MaxPlayers
                                         ? "bg-[#1E529B] hover:bg-[#174484] text-white border-b-2 border-[#0F2D5C] active:translate-y-[1px]"
                                         : "bg-[#0F2342]/10 text-[#475D7A]/60 cursor-not-allowed",
                                 )}
