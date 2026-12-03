@@ -79,7 +79,12 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
 
                 <meta
                     name="viewport"
-                    content="initial-scale=1.0, user-scalable=no, width=device-width"
+                    content="initial-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover"
+                />
+                <meta name="apple-mobile-web-app-capable" content="yes" />
+                <meta
+                    name="apple-mobile-web-app-status-bar-style"
+                    content="black-translucent"
                 />
 
                 <link rel="manifest" href="manifest.json" />
