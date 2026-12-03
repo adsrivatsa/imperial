@@ -11,8 +11,10 @@ body {
         ui-sans-serif,
         system-ui,
         sans-serif;
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     color: #0f2342;
 }
 
