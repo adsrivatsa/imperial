@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <defs>
-    <mask id="m-knight">
-      <rect width="256" height="256" fill="#FFFFFF"/>
-      <rect x="68" y="114" width="120" height="24" rx="10" fill="#000000"/>
-      <rect x="116" y="128" width="24" height="72" rx="10" fill="#000000"/>
-    </mask>
-  </defs>
-  <path d="M128 24 C74 24 44 66 44 124 L44 198 C44 214 58 228 76 228 L180 228 C198 228 212 214 212 198 L212 124 C212 66 182 24 128 24 Z" fill="#FFFFFF" mask="url(#m-knight)"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><mask id="m-knight"><rect width="256" height="256" fill="#FFF"/><rect width="120" height="24" x="68" y="114" fill="#000" rx="10"/><rect width="24" height="72" x="116" y="128" fill="#000" rx="10"/></mask></defs><path fill="#FFF" d="M128 24 C74 24 44 66 44 124 L44 198 C44 214 58 228 76 228 L180 228 C198 228 212 214 212 198 L212 124 C212 66 182 24 128 24 Z" mask="url(#m-knight)"/></svg>
