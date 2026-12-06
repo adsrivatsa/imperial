@@ -589,12 +589,20 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
     }
 
     // Anchor right edge cleanly 18px left of the top-right Player List HUD
-    const OFFER_SCALE = 0.8;
+    const isCompact = canvas.getScaleRatio() < 0.72;
+    const availOfferW = Math.max(
+        300,
+        canvas.getWidth() - getRightHudWidth() - 90,
+    );
+    const OFFER_SCALE = Math.min(
+        isCompact ? 1.02 : 0.8,
+        availOfferW / Math.max(1, rightmostLocalX + 70),
+    );
     const rightEdge = rightmostLocalX * OFFER_SCALE;
     offerObject.rightEdge = rightEdge;
     offerContainer.scale.set(OFFER_SCALE);
     offerContainer.x = Math.max(
-        70,
+        Math.round(70 * OFFER_SCALE + 12),
         canvas.getWidth() - getRightHudWidth() - 18 - rightEdge,
     );
     offerContainer.y = getY(index);

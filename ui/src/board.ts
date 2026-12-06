@@ -121,6 +121,7 @@ export function initialize() {
     container = new Viewport({
         events: canvas.app.renderer.events,
         ticker: canvas.app.ticker,
+        threshold: 14,
     });
 
     boardContainer = new PIXI.Container();
