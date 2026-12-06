@@ -738,6 +738,8 @@ function getUniqueAvatarCharacter(order: number): string {
     return ANIME_MEEPLE_AVATARS[chosen];
 }
 
+const avatarTextureCache: { [key: string]: PIXI.RenderTexture } = {};
+
 /**
  * Get the avatar image for a player
  * @param order player order
@@ -751,76 +753,94 @@ export function getPlayerAvatarSprite(order: number, rendered?: () => void) {
         AVATAR_COLOR_PALETTES[cstr] ?? AVATAR_COLOR_PALETTES.black;
 
     const character = getUniqueAvatarCharacter(order);
+    const cacheKey = `${character}_${cstr}`;
+
+    const attachEyesAndFinalize = (tex: PIXI.RenderTexture) => {
+        if (button.destroyed) return;
+        button.texture = tex;
+
+        // Add live mouse-tracking googly pupils for every eye on this meeple
+        const specs = AVATAR_EYES[character] ?? [];
+        for (const spec of specs) {
+            const pupil = buildPupilGraphic(spec);
+            pupil.x = spec.x;
+            pupil.y = spec.y + MEEPLE_OFFSET_Y;
+            button.addChild(pupil);
+            trackedEyes.push({
+                avatar: button,
+                pupil,
+                spec,
+                maxOffset: Math.max(2, spec.r * 0.42),
+            });
+        }
+        ensureEyeTracker();
+
+        // set scale and flags
+        button.scale.set(0.1);
+        button.initialized = true;
+        canvas.app.markDirty();
+        rendered?.();
+    };
+
+    const cached = avatarTextureCache[cacheKey];
+    if (cached && cached.valid && !cached.baseTexture?.destroyed) {
+        attachEyesAndFinalize(cached);
+        return button;
+    }
 
     PIXI.Texture.fromURL(`/assets/avatars/meeples/${character}.png?v=4`).then(
         (t) => {
             if (button.destroyed) return;
             t.baseTexture.mipmap = PIXI.MIPMAP_MODES.ON;
 
-            // Composite tinted player-color card + meeple PNG + matching dark border
-            const card = new PIXI.Container();
-            const content = new PIXI.Container();
+            let tex = avatarTextureCache[cacheKey];
+            if (!tex || !tex.valid || tex.baseTexture?.destroyed) {
+                // Composite tinted player-color card + meeple PNG + matching dark border
+                const card = new PIXI.Container();
+                const content = new PIXI.Container();
 
-            const mask = new PIXI.Graphics();
-            mask.beginFill(0xffffff);
-            mask.drawRoundedRect(0, 0, 400, 600, 36);
-            mask.endFill();
-            content.mask = mask;
-            card.addChild(mask);
+                const mask = new PIXI.Graphics();
+                mask.beginFill(0xffffff);
+                mask.drawRoundedRect(0, 0, 400, 600, 36);
+                mask.endFill();
+                content.mask = mask;
+                card.addChild(mask);
 
-            const bg = new PIXI.Graphics();
-            bg.beginFill(palette.light, 1);
-            bg.drawRect(0, 0, 400, 600);
-            bg.endFill();
-            bg.beginFill(0xffffff, 0.58);
-            bg.drawCircle(200, 275, 160);
-            bg.endFill();
-            bg.beginFill(palette.hex, 0.22);
-            bg.moveTo(0, 490);
-            bg.quadraticCurveTo(200, 450, 400, 490);
-            bg.lineTo(400, 600);
-            bg.lineTo(0, 600);
-            bg.closePath();
-            bg.endFill();
-            content.addChild(bg);
+                const bg = new PIXI.Graphics();
+                bg.beginFill(palette.light, 1);
+                bg.drawRect(0, 0, 400, 600);
+                bg.endFill();
+                bg.beginFill(0xffffff, 0.58);
+                bg.drawCircle(200, 275, 160);
+                bg.endFill();
+                bg.beginFill(palette.hex, 0.22);
+                bg.moveTo(0, 490);
+                bg.quadraticCurveTo(200, 450, 400, 490);
+                bg.lineTo(400, 600);
+                bg.lineTo(0, 600);
+                bg.closePath();
+                bg.endFill();
+                content.addChild(bg);
 
-            const meeple = new PIXI.Sprite(t);
-            meeple.width = 400;
-            meeple.height = 600;
-            meeple.y = MEEPLE_OFFSET_Y;
-            content.addChild(meeple);
-            card.addChild(content);
+                const meeple = new PIXI.Sprite(t);
+                meeple.width = 400;
+                meeple.height = 600;
+                meeple.y = MEEPLE_OFFSET_Y;
+                content.addChild(meeple);
+                card.addChild(content);
 
-            const border = new PIXI.Graphics();
-            border.lineStyle({ color: palette.dark, width: 18 });
-            border.drawRoundedRect(9, 9, 382, 582, 30);
-            card.addChild(border);
+                const border = new PIXI.Graphics();
+                border.lineStyle({ color: palette.dark, width: 18 });
+                border.drawRoundedRect(9, 9, 382, 582, 30);
+                card.addChild(border);
 
-            button.texture = canvas.app.generateRenderTexture(card);
-            button.texture.baseTexture.mipmap = PIXI.MIPMAP_MODES.ON;
-            card.destroy({ children: true });
-
-            // Add live mouse-tracking googly pupils for every eye on this meeple
-            const specs = AVATAR_EYES[character] ?? [];
-            for (const spec of specs) {
-                const pupil = buildPupilGraphic(spec);
-                pupil.x = spec.x;
-                pupil.y = spec.y + MEEPLE_OFFSET_Y;
-                button.addChild(pupil);
-                trackedEyes.push({
-                    avatar: button,
-                    pupil,
-                    spec,
-                    maxOffset: Math.max(2, spec.r * 0.42),
-                });
+                tex = canvas.app.generateRenderTexture(card);
+                tex.baseTexture.mipmap = PIXI.MIPMAP_MODES.ON;
+                card.destroy({ children: true });
+                avatarTextureCache[cacheKey] = tex;
             }
-            ensureEyeTracker();
 
-            // set scale and flags
-            button.scale.set(0.1);
-            button.initialized = true;
-            canvas.app.markDirty();
-            rendered?.();
+            attachEyesAndFinalize(tex);
         },
     );
     return button;

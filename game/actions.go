@@ -1238,16 +1238,10 @@ func (g *Game) DestroyOffer(offer *entities.TradeOffer) {
 		return
 	}
 
-	newOffers := make([]*entities.TradeOffer, len(g.CurrentOffers)-1)
-	i := 0
+	newOffers := make([]*entities.TradeOffer, 0, len(g.CurrentOffers))
 	for _, o := range g.CurrentOffers {
-		if o.Id != offer.Id {
-			if i < len(newOffers) {
-				newOffers[i] = o
-				i++
-			} else {
-				newOffers = append(newOffers, o)
-			}
+		if o != nil && o.Id != offer.Id {
+			newOffers = append(newOffers, o)
 		}
 	}
 	g.CurrentOffers = newOffers

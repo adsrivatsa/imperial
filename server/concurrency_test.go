@@ -211,3 +211,36 @@ func TestDisconnectByIDAndBufferedChannel(t *testing.T) {
 		t.Fatal("expected buffered Disconnect signal to be delivered")
 	}
 }
+
+// DestroyOffer must not panic when CurrentOffers is already empty or when rejecting all offers.
+func TestDestroyOfferEmptySliceNoPanic(t *testing.T) {
+	hub, p := newTestHub(t)
+	offer := &entities.TradeOffer{
+		Id:            42,
+		CreatedBy:     p.Order,
+		CurrentPlayer: p.Order,
+		Acceptances:   []int{0},
+	}
+
+	// Previously make([]*entities.TradeOffer, len(g.CurrentOffers)-1) panicked when CurrentOffers was empty.
+	hub.Game.CurrentOffers = make([]*entities.TradeOffer, 0)
+	hub.Game.DestroyOffer(offer)
+	if !offer.Destroyed {
+		t.Fatal("expected offer.Destroyed to be true")
+	}
+
+	// Rejecting an active offer owned by current player should remove it cleanly.
+	offer2 := &entities.TradeOffer{
+		Id:            43,
+		CreatedBy:     p.Order,
+		CurrentPlayer: p.Order,
+		Acceptances:   []int{0},
+	}
+	hub.Game.CurrentOffers = []*entities.TradeOffer{offer2}
+	if _, err := hub.Game.RejectOffer(offer2.Id, p); err != nil {
+		t.Fatalf("RejectOffer: %v", err)
+	}
+	if len(hub.Game.CurrentOffers) != 0 || !offer2.Destroyed {
+		t.Fatalf("expected CurrentOffers empty and offer2 destroyed, got len=%d destroyed=%v", len(hub.Game.CurrentOffers), offer2.Destroyed)
+	}
+}

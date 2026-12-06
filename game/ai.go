@@ -629,7 +629,15 @@ func (ai *AI) tickPlayer(p *entities.Player) bool {
 					}
 				}
 			}
-			ai.g.BroadcastMessage(&entities.Message{Type: entities.MessageTypeTradeCloseOffers})
+			if len(ai.g.CurrentOffers) > 0 {
+				for _, o := range ai.g.CurrentOffers {
+					if o != nil {
+						o.Destroyed = true
+					}
+				}
+				ai.g.CurrentOffers = make([]*entities.TradeOffer, 0)
+				ai.g.BroadcastMessage(&entities.Message{Type: entities.MessageTypeTradeCloseOffers})
+			}
 		} else {
 			return true
 		}
