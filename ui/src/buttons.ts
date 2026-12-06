@@ -240,6 +240,17 @@ export function getButtonSprite(
     const h =
         height || (isCardButton ? width : (width / simg.width) * simg.height);
 
+    // Give small buttons (Yes/No, Close, Edit, Chat, Fullscreen) a forgiving touch hit target
+    if (width <= 44 || h <= 44) {
+        const pad = 10;
+        outer.hitArea = new PIXI.Rectangle(
+            -pad,
+            -pad,
+            width + pad * 2,
+            h + pad * 2,
+        );
+    }
+
     if (isCardButton && bgColor) {
         const cText = hexToUrlString(bgColor);
         const iconAsset = pieceAssetMap
