@@ -57,16 +57,22 @@ export async function render(
 
     if (!diceContainer || diceContainer.destroyed) {
         diceContainer = new PIXI.Container();
-        diceContainer.x = canvas.getWidth() - 108;
-        diceContainer.y = canvas.getHeight() - 174;
         diceContainer.zIndex = 1100;
         canvas.app.stage.addChild(diceContainer);
-        canvas.onResize(() => {
-            if (diceContainer && !diceContainer.destroyed) {
-                diceContainer.x = canvas.getWidth() - 108;
-                diceContainer.y = canvas.getHeight() - 174;
-            }
-        });
+
+        const layoutDice = () => {
+            if (!diceContainer || diceContainer.destroyed) return;
+            const barScale = canvas.getBottomBarScale();
+            const ds = canvas.getHudScale(1.28);
+            const bottomPad = barScale > 1.05 ? 20 : 30;
+            diceContainer.scale.set(ds);
+            diceContainer.x = Math.round(canvas.getWidth() - 20 - 84 * ds);
+            diceContainer.y = Math.round(
+                canvas.getHeight() - (90 * barScale + bottomPad) - 18 - 32 * ds,
+            );
+        };
+        layoutDice();
+        canvas.onResize(layoutDice);
 
         redDiceSprite = new PIXI.Sprite();
         redDiceInner = new PIXI.Sprite();

@@ -22,19 +22,36 @@ export function initialize(s: GameSettings) {
     settingsSprite.anchor.y = 0.5;
     settingsSprite.x = 25;
     settingsSprite.y = 25;
-    settingsContainer.x = 10;
-    settingsContainer.y = 10;
+    settingsContainer.x = 12;
+    settingsContainer.y = 12;
     settingsContainer.zIndex = 900;
+    settingsContainer.hitArea = new PIXI.Rectangle(0, 0, 50, 50);
     settingsContainer.addChild(settingsSprite);
     settingsContainer.interactive = true;
     settingsContainer.cursor = "pointer";
 
     settingDetailsContainer = new PIXI.Container();
     settingDetailsContainer.addChild(windows.getWindowSprite(170, 240));
-    settingDetailsContainer.x = 15;
-    settingDetailsContainer.y = 65;
+    settingDetailsContainer.x = 14;
+    settingDetailsContainer.y = 68;
     settingDetailsContainer.zIndex = 20000;
     settingDetailsContainer.visible = false;
+
+    const layoutSettings = () => {
+        const iconScale = canvas.getHudScale(1.45);
+        if (settingsContainer && !settingsContainer.destroyed) {
+            settingsContainer.scale.set(iconScale);
+            settingsContainer.x = 12;
+            settingsContainer.y = 12;
+        }
+        if (settingDetailsContainer && !settingDetailsContainer.destroyed) {
+            settingDetailsContainer.scale.set(canvas.getHudScale(1.3));
+            settingDetailsContainer.x = 14;
+            settingDetailsContainer.y = Math.round(14 + 54 * iconScale);
+        }
+    };
+    layoutSettings();
+    canvas.onResize(layoutSettings);
 
     const addSettingsText = (text: string, idx: number) => {
         const t = new PIXI.Text(text, {

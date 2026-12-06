@@ -440,37 +440,61 @@ export function render(commandHub: CommandHub) {
         callback();
     };
 
-    container.addChild(
-        windows.getWindowSprite(
-            BUTTON_Y * 2 + BUTTON_X_DELTA * 4 + BUTTON_WIDTH,
-            C_HEIGHT,
-        ),
-    );
-    container.x = canvas.getWidth() - (BUTTON_Y + BUTTON_X_DELTA * 5) - 30;
-    container.y = canvas.getHeight() - 120;
-    canvas.onResize(() => {
+    const MAIN_BAR_WIDTH = BUTTON_Y * 2 + BUTTON_X_DELTA * 4 + BUTTON_WIDTH;
+    container.addChild(windows.getWindowSprite(MAIN_BAR_WIDTH, C_HEIGHT));
+
+    const layoutButtons = () => {
+        const s = canvas.getBottomBarScale();
+        const bottomPad = s > 1.05 ? 20 : 30;
         if (container && !container.destroyed) {
-            container.x =
-                canvas.getWidth() - (BUTTON_Y + BUTTON_X_DELTA * 5) - 30;
-            container.y = canvas.getHeight() - 120;
+            container.scale.set(s);
+            container.x = Math.round(
+                canvas.getWidth() - MAIN_BAR_WIDTH * s - 20,
+            );
+            container.y = Math.round(
+                canvas.getHeight() - C_HEIGHT * s - bottomPad,
+            );
         }
         if (container1 && !container1.destroyed) {
-            container1.x = container.x + BUTTON_X_DELTA * 1 - 18;
-            container1.y = container.y - C_HEIGHT - 10;
+            container1.scale.set(s);
+            container1.x = Math.round(
+                container.x + (BUTTON_X_DELTA * 1 - 18) * s,
+            );
+            container1.y = Math.round(container.y - (C_HEIGHT + 10) * s);
         }
-        if (buttons.knightBox?.container && !buttons.knightBox.container.destroyed) {
+        if (
+            buttons.knightBox?.container &&
+            !buttons.knightBox.container.destroyed
+        ) {
+            buttons.knightBox.container.scale.set(s);
             buttons.knightBox.container.x = container.x;
-            buttons.knightBox.container.y = container1.y - C_HEIGHT - 10;
+            buttons.knightBox.container.y = Math.round(
+                container1.y - (C_HEIGHT + 10) * s,
+            );
         }
-        if (buttons.improveBox?.container && !buttons.improveBox.container.destroyed) {
+        if (
+            buttons.improveBox?.container &&
+            !buttons.improveBox.container.destroyed
+        ) {
+            buttons.improveBox.container.scale.set(s);
             buttons.improveBox.container.x = container.x;
-            buttons.improveBox.container.y = container1.y - C_HEIGHT - 10;
+            buttons.improveBox.container.y = Math.round(
+                container1.y - (C_HEIGHT + 10) * s,
+            );
         }
         if (buttons.specialBuild && !buttons.specialBuild.destroyed) {
-            buttons.specialBuild.x = canvas.getWidth() - 40 - 100;
-            buttons.specialBuild.y = canvas.getHeight() - 260;
+            const sbScale = canvas.getHudScale(1.35);
+            buttons.specialBuild.scale.set(sbScale);
+            buttons.specialBuild.x = Math.round(
+                canvas.getWidth() - 20 - (128 / 3) * sbScale - 90 * s,
+            );
+            buttons.specialBuild.y = Math.round(
+                container.y - 125 * s,
+            );
         }
-    });
+    };
+    layoutButtons();
+    canvas.onResize(layoutButtons);
 
     // Build settlement
     {
@@ -950,6 +974,8 @@ export function render(commandHub: CommandHub) {
             "Request a special build phase",
         );
     }
+
+    layoutButtons();
 }
 
 /**
