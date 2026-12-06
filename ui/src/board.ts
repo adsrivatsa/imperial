@@ -562,6 +562,7 @@ export function renderVertexPlacement(vp: IVertexPlacement, removed = false) {
 
         case VertexPlacementType.City: {
             const cityAsset = assets.city[urlColor];
+            const unit = cityAsset.width / 128;
             sprite.scale.set(50 / cityAsset.width);
 
             if (vp.Wall) {
@@ -573,8 +574,8 @@ export function renderVertexPlacement(vp: IVertexPlacement, removed = false) {
                 wallSprite.anchor.x = sprite.anchor.x;
                 wallSprite.anchor.y = sprite.anchor.y;
                 wallSprite.x = 0;
-                wallSprite.y = 45;
-                wallSprite.scale.set(1.1);
+                wallSprite.y = 32 * unit;
+                wallSprite.scale.set(1.12);
                 sprite.addChild(wallSprite);
             }
 
@@ -592,8 +593,9 @@ export function renderVertexPlacement(vp: IVertexPlacement, removed = false) {
                 );
                 metroSprite.anchor.x = sprite.anchor.x;
                 metroSprite.anchor.y = sprite.anchor.y;
-                metroSprite.x = 37;
+                metroSprite.x = 37 * unit;
                 metroSprite.y = 0;
+                metroSprite.scale.set(unit);
                 sprite.addChild(metroSprite);
             }
 
