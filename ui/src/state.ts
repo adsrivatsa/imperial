@@ -93,15 +93,32 @@ function intialize(commandHub: CommandHub) {
 
     const numPlayers = lastKnownStates?.length || 4;
     players = new Array(Math.max(8, numPlayers));
-    if (numPlayers > 6) {
-        WINDOW_SCALE = 0.68;
-    } else if (numPlayers > 4) {
-        WINDOW_SCALE = 1;
-    } else {
-        WINDOW_SCALE = 1.08;
-    }
-    const bankScale = numPlayers > 6 ? 0.78 : 1;
-    const bankGap = numPlayers > 6 ? 8 : 20;
+    const baseWindowScale =
+        numPlayers > 6 ? 0.68 : numPlayers > 4 ? 1 : 1.08;
+    const baseBankScale = numPlayers > 6 ? 0.78 : 1;
+    const bankGap = numPlayers > 6 ? 8 : 16;
+
+    const getEffectiveHudScales = () => {
+        const hudBoost = canvas.getHudScale(1.22);
+        const barScale = canvas.getBottomBarScale();
+        const bottomPad = barScale > 1.05 ? 20 : 30;
+        const bottomReserved = 90 * barScale + bottomPad + 115 * canvas.getHudScale(1.25);
+        const maxPanelAndBankH = Math.max(260, canvas.getHeight() - 20 - bottomReserved);
+        const desiredPanelScale = baseWindowScale * hudBoost;
+        const desiredBankScale = baseBankScale * Math.min(1.25, hudBoost);
+        const totalNeeded =
+            WINDOW_HEIGHT * desiredPanelScale + bankGap + 90 * desiredBankScale;
+        const fitFactor =
+            totalNeeded > maxPanelAndBankH ? maxPanelAndBankH / totalNeeded : 1;
+        return {
+            panelScale: desiredPanelScale * fitFactor,
+            bankScale: desiredBankScale * fitFactor,
+        };
+    };
+
+    const initialScales = getEffectiveHudScales();
+    WINDOW_SCALE = initialScales.panelScale;
+    let bankScale = initialScales.bankScale;
 
     container = new PIXI.Container();
     container.x = canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20;
@@ -112,23 +129,45 @@ function intialize(commandHub: CommandHub) {
     const layoutPendingAction = () => {
         if (pendingActionContainer && !pendingActionContainer.destroyed) {
             const rightHudW = WINDOW_WIDTH * WINDOW_SCALE + 20;
+            const iconScale = canvas.getHudScale(1.45);
+            const leftSafeX = Math.round(24 + 98 * iconScale);
+            const availW = Math.max(
+                240,
+                canvas.getWidth() - rightHudW - leftSafeX - 16,
+            );
+            const ps = Math.min(canvas.getHudScale(1.2), availW / 450);
+            pendingActionContainer.scale.set(ps);
             pendingActionContainer.x = Math.max(
-                85,
-                Math.round((canvas.getWidth() - rightHudW - 450) / 2),
+                leftSafeX,
+                Math.round(
+                    leftSafeX + (availW - 450 * ps) / 2,
+                ),
             );
             pendingActionContainer.y = 6;
         }
     };
 
-    canvas.onResize(() => {
+    const layoutStateHud = () => {
+        const scales = getEffectiveHudScales();
+        WINDOW_SCALE = scales.panelScale;
+        bankScale = scales.bankScale;
         if (container && !container.destroyed) {
-            container.x = canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20;
+            container.scale.set(WINDOW_SCALE);
+            container.x = Math.round(
+                canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20,
+            );
         }
         if (bankContainer && !bankContainer.destroyed) {
-            bankContainer.x = canvas.getWidth() - 20 - 90 * bankScale;
+            bankContainer.scale.set(bankScale);
+            bankContainer.x = Math.round(canvas.getWidth() - 20 - 90 * bankScale);
+            bankContainer.y = Math.round(
+                WINDOW_HEIGHT * WINDOW_SCALE + container.y + bankGap,
+            );
         }
         layoutPendingAction();
-    });
+    };
+
+    canvas.onResize(layoutStateHud);
 
     // Window
     container.addChild(windows.getWindowSprite(WINDOW_WIDTH, WINDOW_HEIGHT));

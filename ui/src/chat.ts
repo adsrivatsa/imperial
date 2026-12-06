@@ -64,14 +64,35 @@ export function initialize() {
 
     const resize = () => {
         const ratio = canvas.getScaleRatio();
-        inputBox.style.height = `${25 * ratio}px`;
-        inputBox.style.width = `${(WIDTH - 10) * ratio}px`;
-        inputBox.style.bottom = `${(G_X + 6) * ratio}px`;
-        inputBox.style.right = `${(CHAT_RIGHT_MARGIN + 5) * ratio}px`;
-        inputBox.style.fontSize = `${0.9 * ratio}em`;
-        inputBox.style.padding = `0 ${4 * ratio}px`;
-        inputBox.style.borderRadius = `${4 * ratio}px`;
-        inputBox.style.border = `${2 * ratio}px solid grey`;
+        const chatScale = canvas.getHudScale(1.25);
+        const view = canvas.app?.view as HTMLCanvasElement | undefined;
+        const rect = view?.getBoundingClientRect();
+        const parentRect = view?.parentElement?.getBoundingClientRect();
+        const renderedW = canvas.getWidth() * ratio;
+        const renderedH = canvas.getHeight() * ratio;
+        const offsetRight =
+            rect && parentRect
+                ? Math.max(0, (parentRect.width - renderedW) / 2)
+                : 0;
+        const offsetBottom =
+            rect && parentRect
+                ? Math.max(0, (parentRect.height - renderedH) / 2)
+                : 0;
+
+        const boxH = Math.max(30, Math.round(25 * chatScale * ratio));
+        const boxW = Math.round((WIDTH - 10) * chatScale * ratio);
+        const fontPx = canvas.isCompactViewport()
+            ? 16
+            : Math.max(13, Math.round(14 * chatScale * ratio));
+
+        inputBox.style.height = `${boxH}px`;
+        inputBox.style.width = `${boxW}px`;
+        inputBox.style.bottom = `${Math.round(offsetBottom + (G_X + 6) * ratio)}px`;
+        inputBox.style.right = `${Math.round(offsetRight + (CHAT_RIGHT_MARGIN + 5) * ratio)}px`;
+        inputBox.style.fontSize = `${fontPx}px`;
+        inputBox.style.padding = `0 ${Math.max(6, Math.round(4 * ratio))}px`;
+        inputBox.style.borderRadius = `${Math.max(4, Math.round(4 * ratio))}px`;
+        inputBox.style.border = `${Math.max(1, Math.round(2 * ratio))}px solid grey`;
     };
     resize();
     window.addEventListener("resize", resize);
@@ -144,26 +165,32 @@ export function initialize() {
                 ? canvas.getHeight() - 232
                 : canvas.getHeight() - 285;
 
-        chatButton.setEnabled(true);
-        chatButton.pivot.x = 40;
-        chatButton.pivot.y = 20;
-        chatButton.x = canvas.getWidth() - 20;
-        chatButton.y = getChatButtonY();
-        chatButton.zIndex = 1000;
-        chatButton.onClick(() => setVisible(true));
-        canvas.app.stage.addChild(chatButton);
-
-        canvas.onResize(() => {
+        const layoutChat = () => {
+            const winScale = canvas.getHudScale(1.25);
+            const btnScale = canvas.getHudScale(1.4);
             if (windowSprite && !windowSprite.destroyed) {
+                windowSprite.scale.set(winScale);
                 windowSprite.x = canvas.getWidth() - CHAT_RIGHT_MARGIN;
                 windowSprite.y = canvas.getHeight() - G_X;
             }
             if (chatButton && !chatButton.destroyed) {
+                chatButton.scale.set(btnScale);
                 chatButton.x = canvas.getWidth() - 20;
                 chatButton.y = getChatButtonY();
             }
             resize();
-        });
+        };
+
+        chatButton.setEnabled(true);
+        chatButton.pivot.x = 40;
+        chatButton.pivot.y = 20;
+        chatButton.hitArea = new PIXI.Circle(20, 20, 30);
+        chatButton.zIndex = 1000;
+        chatButton.onClick(() => setVisible(true));
+        canvas.app.stage.addChild(chatButton);
+
+        layoutChat();
+        canvas.onResize(layoutChat);
     }
 }
 

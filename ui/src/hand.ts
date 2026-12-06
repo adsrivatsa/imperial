@@ -491,16 +491,39 @@ export function renderPlayerHand(secret: tsg.PlayerSecretState) {
             WINDOW_WIDTH,
             WINDOW_HEIGHT,
         );
-        handWindow.container.x = 20;
-        handWindow.container.y = canvas.getHeight() - WINDOW_HEIGHT - 30;
         handWindow.clickCallback = cardClick;
         handWindow.container.visible = !isSpectator();
-        canvas.onResize(() => {
+
+        const layoutHand = () => {
+            const s = canvas.getBottomBarScale();
+            const bottomPad = s > 1.05 ? 20 : 30;
             if (handWindow && !handWindow.container.destroyed) {
-                handWindow.container.y =
-                    canvas.getHeight() - WINDOW_HEIGHT - 30;
+                handWindow.container.scale.set(s);
+                handWindow.container.x = 20;
+                handWindow.container.y = Math.round(
+                    canvas.getHeight() - WINDOW_HEIGHT * s - bottomPad,
+                );
             }
-        });
+            if (
+                devConfirmationWindow &&
+                !devConfirmationWindow.destroyed &&
+                devConfirmationWindow.visible
+            ) {
+                const ds = canvas.getHudScale(1.25);
+                devConfirmationWindow.scale.set(ds);
+                const handTopY = handWindow
+                    ? handWindow.container.y
+                    : canvas.getHeight() - 120;
+                const toastH = devConfirmationToast?.height ?? 180;
+                devConfirmationWindow.x = 20;
+                devConfirmationWindow.y = Math.max(
+                    48,
+                    Math.round(handTopY - toastH * ds - 14),
+                );
+            }
+        };
+        layoutHand();
+        canvas.onResize(layoutHand);
     }
 
     // Store actual cards
@@ -594,11 +617,16 @@ function cardClick(cardType: number) {
     devConfirmationWindow.addChild(devConfirmationToast);
 
     // Anchor cleanly above the hand tray with Yes/No centered to the right
+    const ds = canvas.getHudScale(1.25);
+    devConfirmationWindow.scale.set(ds);
     const handTopY = handWindow
         ? handWindow.container.y
         : canvas.getHeight() - 120;
     devConfirmationWindow.x = 20;
-    devConfirmationWindow.y = Math.max(20, handTopY - toast.height - 14);
+    devConfirmationWindow.y = Math.max(
+        48,
+        Math.round(handTopY - toast.height * ds - 14),
+    );
     devConfirmationYesNoWindow.container.x = toast.width + 10;
     devConfirmationYesNoWindow.container.y = Math.round(
         (toast.height - 80) / 2,

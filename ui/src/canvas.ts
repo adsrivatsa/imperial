@@ -299,10 +299,18 @@ function addFullscreenButton() {
     );
     fsbtn.setEnabled(true);
     fsbtn.onClick(toggleFullscreen);
-    fsbtn.x = 68;
-    fsbtn.y = 20;
+    fsbtn.hitArea = new PIXI.Rectangle(-8, -8, 52, 52);
     fsbtn.zIndex = 3000;
+    layoutFullscreenButton();
     app.stage.addChild(fsbtn);
+}
+
+function layoutFullscreenButton() {
+    if (!fsbtn || fsbtn.destroyed) return;
+    const s = getHudScale(1.45);
+    fsbtn.scale.set(s);
+    fsbtn.x = Math.round(14 + 54 * s);
+    fsbtn.y = Math.round(12 + 7 * s);
 }
 
 /**
@@ -311,6 +319,31 @@ function addFullscreenButton() {
 export function getScaleRatio() {
     const { vw, vh } = getViewportSize();
     return Math.min(vw / getWidth(), vh / getHeight());
+}
+
+/** True when the logical canvas is scaled down on a phone / small viewport */
+export function isCompactViewport() {
+    return getScaleRatio() < 0.72;
+}
+
+/**
+ * Responsive HUD scale multiplier so icons, buttons, and panels stay
+ * comfortably sized and tappable on phones while staying 1x on desktop.
+ */
+export function getHudScale(maxScale = 1.4) {
+    const ratio = getScaleRatio();
+    if (ratio >= 0.75) return 1;
+    return Math.min(maxScale, Math.max(1, 0.75 / Math.max(0.32, ratio)));
+}
+
+/**
+ * Shared scale for the bottom-left hand tray and bottom-right action bar
+ * so both grow on mobile landscape without ever colliding on narrow screens.
+ */
+export function getBottomBarScale() {
+    const desired = getHudScale(1.32);
+    const maxByWidth = Math.max(0.85, (getWidth() - 56) / (750 + 386));
+    return Math.min(desired, maxByWidth);
 }
 
 const onFullscreenChange = () => {
@@ -341,10 +374,7 @@ const resize = () => {
     canvas.style!.height = "100%";
     canvas.style!.objectFit = "contain";
 
-    if (fsbtn && !fsbtn.destroyed) {
-        fsbtn.x = 68;
-        fsbtn.y = 20;
-    }
+    layoutFullscreenButton();
     board.handleResize();
     resizeListeners.forEach((cb) => cb());
     app.markDirty();
