@@ -1092,7 +1092,7 @@ function confirmPlacement(target: PIXI.Container, callback: () => void) {
     const screenTarget = container.toScreen(target.x, target.y);
     const screenRightLimit = canvas.getWidth() - 310;
     const placeLeft = screenTarget.x + (30 + winW) * zoom > screenRightLimit;
-    let wx = placeLeft ? target.x - 30 - winW : target.x + 30;
+    const wx = placeLeft ? target.x - 30 - winW : target.x + 30;
     let wy = target.y - winH / 2;
 
     // Keep vertically within the visible canvas area
