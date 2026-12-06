@@ -8,6 +8,7 @@ import { getThisPlayerOrder } from "./ws";
 import { PlayerState } from "../tsg";
 
 let gameOverWindow: PIXI.Sprite;
+let unregisterGameOverResize: (() => void) | undefined;
 
 type GameOverMessage = {
     Players: PlayerState[];
@@ -46,6 +47,8 @@ function positionToMessage(pos: number) {
  * @param msg Game over message
  */
 export function handleGameOver(msg: GameOverMessage) {
+    unregisterGameOverResize?.();
+    unregisterGameOverResize = undefined;
     if (gameOverWindow && !gameOverWindow.destroyed) {
         gameOverWindow?.destroy({ children: true });
     }
@@ -57,14 +60,21 @@ export function handleGameOver(msg: GameOverMessage) {
         EXTRA_HEIGHT + msg.Players.length * PLAYER_HEIGHT + PLAYER_HEIGHT - 15;
 
     gameOverWindow = windows.getWindowSprite(width, height);
-    const maxH = canvas.getHeight() - 40;
-    const scale = height > maxH ? maxH / height : 1;
-    gameOverWindow.scale.set(scale);
     gameOverWindow.pivot.x = width / 2;
     gameOverWindow.pivot.y = height / 2;
-    gameOverWindow.x = canvas.getWidth() / 2;
-    gameOverWindow.y = canvas.getHeight() / 2;
     gameOverWindow.zIndex = 2500;
+
+    const layoutGameOver = () => {
+        if (!gameOverWindow || gameOverWindow.destroyed) return;
+        const maxW = canvas.getWidth() - 40;
+        const maxH = canvas.getHeight() - 40;
+        const scale = Math.min(1, maxW / width, maxH / height);
+        gameOverWindow.scale.set(scale);
+        gameOverWindow.x = canvas.getWidth() / 2;
+        gameOverWindow.y = canvas.getHeight() / 2;
+    };
+    layoutGameOver();
+    unregisterGameOverResize = canvas.onResize(layoutGameOver);
     canvas.app.stage.addChild(gameOverWindow);
     canvas.app.markDirty();
 

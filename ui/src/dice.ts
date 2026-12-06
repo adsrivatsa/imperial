@@ -137,7 +137,14 @@ let flashing = false;
  * @param flash True to flash the dice, false to stop flashing
  */
 export function setFlashing(flash: boolean) {
-    redDiceInner.interactive = flash;
+    if (redDiceInner && !redDiceInner.destroyed) {
+        redDiceInner.interactive = flash;
+        redDiceInner.cursor = flash ? "pointer" : "default";
+    }
+    if (whiteDiceInner && !whiteDiceInner.destroyed) {
+        whiteDiceInner.interactive = flash;
+        whiteDiceInner.cursor = flash ? "pointer" : "default";
+    }
 
     if (stopFlashTimer) {
         window.clearTimeout(stopFlashTimer);
