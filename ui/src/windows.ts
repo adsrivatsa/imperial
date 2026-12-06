@@ -170,8 +170,16 @@ export function showErrorWindow(titleMessage: string, message: string) {
     const errorWindow = getWindowSprite(300, 300);
     errorWindow.pivot.x = 300 / 2;
     errorWindow.pivot.y = 300 / 2;
-    errorWindow.x = 1200 / 2;
-    errorWindow.y = window.innerHeight / 2 - 20;
+    const compactScale = canvas.getScaleRatio() < 0.72 ? 1.2 : 1;
+    const fitScale = Math.min(
+        compactScale,
+        (canvas.getWidth() - 40) / 300,
+        (canvas.getHeight() - 40) / 300,
+    );
+    errorWindow.scale.set(fitScale);
+    errorWindow.x = canvas.getWidth() / 2;
+    errorWindow.y = canvas.getHeight() / 2;
+    errorWindow.zIndex = 3500;
     canvas.app.stage.addChild(errorWindow);
     canvas.app.markDirty();
     currentErrorWindow = errorWindow;

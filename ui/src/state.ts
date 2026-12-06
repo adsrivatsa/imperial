@@ -328,7 +328,8 @@ export function renderGameState(gs: GameState, commandHub: CommandHub) {
                 return { img, text };
             };
 
-            // User name
+            // User name (clamped so long names never overflow past the card edge)
+            const maxNameWidth = WINDOW_WIDTH - 96;
             spriteset.name = new PIXI.Text(state.Username, {
                 fontFamily: FONT_DISPLAY,
                 fontSize: 13.5,
@@ -336,6 +337,16 @@ export function renderGameState(gs: GameState, commandHub: CommandHub) {
                 align: "left",
                 fontWeight: "600",
             });
+            if (spriteset.name.width > maxNameWidth) {
+                let trimmed = state.Username;
+                while (
+                    trimmed.length > 3 &&
+                    spriteset.name.width > maxNameWidth
+                ) {
+                    trimmed = trimmed.slice(0, -1);
+                    spriteset.name.text = `${trimmed}…`;
+                }
+            }
             spriteset.name.x = 72;
             spriteset.name.y = 12 + offset;
             container.addChild(spriteset.name);
@@ -1176,9 +1187,9 @@ export function renderSpectators(list: string[]) {
 
         container.addChild(spectators.icon);
         container.addChild(spectators.text);
-        container.x = 60;
+        container.x = 118;
         container.y = 20;
-        container.zIndex = 1;
+        container.zIndex = 900;
         container.interactive = true;
         canvas.app.stage.addChild(container);
     }

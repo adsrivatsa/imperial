@@ -22,6 +22,7 @@ export enum PlayerActionType {
 }
 
 let chooseDiceWindow: PIXI.Container | undefined;
+let unregisterChooseDiceResize: (() => void) | undefined;
 
 /**
  * Handle a player action
@@ -241,8 +242,19 @@ export function chooseDice() {
     });
 
     w.zIndex = 1500;
-    w.x = 20;
-    w.y = canvas.getHeight() - 140 - HEIGHT;
+    const layoutChooseDice = () => {
+        if (!chooseDiceWindow || chooseDiceWindow.destroyed) return;
+        const totalW = WIDTH + 52;
+        const fitScale = Math.min(1, (canvas.getWidth() - 40) / totalW);
+        chooseDiceWindow.scale.set(fitScale);
+        chooseDiceWindow.x = 20;
+        chooseDiceWindow.y = Math.max(
+            48,
+            canvas.getHeight() - 140 - HEIGHT * fitScale,
+        );
+    };
+    layoutChooseDice();
+    unregisterChooseDiceResize = canvas.onResize(layoutChooseDice);
     canvas.app.stage.addChild(w);
 }
 
@@ -250,6 +262,8 @@ export function chooseDice() {
  * Clear the choose dice window
  */
 export function clearChooseDice() {
+    unregisterChooseDiceResize?.();
+    unregisterChooseDiceResize = undefined;
     if (chooseDiceWindow && !chooseDiceWindow.destroyed) {
         chooseDiceWindow.destroy({ children: true });
     }

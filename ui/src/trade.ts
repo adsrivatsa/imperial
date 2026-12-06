@@ -128,27 +128,37 @@ export function initialize() {
     const layoutTradeWindows = () => {
         const h = canvas.getHeight();
         const w = canvas.getWidth();
-        const topRowY = h - 110 - WINDOW_HEIGHT - 20;
-        const bottomRowY = h - 20 - WINDOW_HEIGHT - 10;
+        const rightHudW = getRightHudWidth();
+        const editorTotalW = WINDOW_WIDTH + 16 + Math.max(askWidth, possibleAskWidth) + 8 + 42;
+        const availEditorW = Math.max(360, w - 40);
+        const editorScale = Math.min(1, availEditorW / editorTotalW);
+        const scaledAskX = Math.round(20 + (WINDOW_WIDTH + 16) * editorScale);
+        const bottomRowY = Math.round(h - 20 - WINDOW_HEIGHT * editorScale - 10);
+        const topRowY = Math.round(bottomRowY - WINDOW_HEIGHT * editorScale - 16);
 
         if (offerWindow && !offerWindow.container.destroyed) {
+            offerWindow.container.scale.set(editorScale);
             offerWindow.container.x = 20;
             offerWindow.container.y = topRowY;
         }
         if (askWindow && !askWindow.container.destroyed) {
-            askWindow.container.x = askX;
+            askWindow.container.scale.set(editorScale);
+            askWindow.container.x = scaledAskX;
             askWindow.container.y = topRowY;
         }
         if (possibleAskWindow && !possibleAskWindow.container.destroyed) {
-            possibleAskWindow.container.x = askX;
+            possibleAskWindow.container.scale.set(editorScale);
+            possibleAskWindow.container.x = scaledAskX;
             possibleAskWindow.container.y = bottomRowY;
         }
         if (offerYesNoWindow && !offerYesNoWindow.container.destroyed) {
-            offerYesNoWindow.container.x = askX + askWidth + 8;
+            offerYesNoWindow.container.scale.set(editorScale);
+            offerYesNoWindow.container.x = Math.round(
+                scaledAskX + (askWidth + 8) * editorScale,
+            );
             offerYesNoWindow.container.y = topRowY;
         }
 
-        const rightHudW = getRightHudWidth();
         for (const c of currentOffers) {
             if (c.container && !c.container.destroyed && c.rightEdge) {
                 c.container.x = Math.max(
