@@ -20,7 +20,11 @@ export async function getTexture(s: StaticImageData) {
         return cached;
     }
 
-    return await PIXI.Texture.fromURL(s.src);
+    const tex = await PIXI.Texture.fromURL(s.src);
+    if (s.src.endsWith(".png")) {
+        tex.baseTexture.mipmap = PIXI.MIPMAP_MODES.ON;
+    }
+    return tex;
 }
 
 export function assignTexture(
@@ -147,14 +151,14 @@ export const road: { [key: string]: StaticImageData } = {
 
 /******************** House *******************************************/
 
-import houseRed from "../public/assets/house/house-red.svg";
-import houseBlue from "../public/assets/house/house-blue.svg";
-import houseGreen from "../public/assets/house/house-green.svg";
-import houseYellow from "../public/assets/house/house-yellow.svg";
-import housePlum from "../public/assets/house/house-plum.svg";
-import houseCyan from "../public/assets/house/house-cyan.svg";
-import houseWhite from "../public/assets/house/house-white.svg";
-import houseBlack from "../public/assets/house/house-black.svg";
+import houseRed from "../public/assets/house/house-red.png";
+import houseBlue from "../public/assets/house/house-blue.png";
+import houseGreen from "../public/assets/house/house-green.png";
+import houseYellow from "../public/assets/house/house-yellow.png";
+import housePlum from "../public/assets/house/house-plum.png";
+import houseCyan from "../public/assets/house/house-cyan.png";
+import houseWhite from "../public/assets/house/house-white.png";
+import houseBlack from "../public/assets/house/house-black.png";
 
 export const house: { [key: string]: StaticImageData } = {
     red: houseRed,
@@ -169,14 +173,14 @@ export const house: { [key: string]: StaticImageData } = {
 
 /******************** City *******************************************/
 
-import cityRed from "../public/assets/city/city-red.svg";
-import cityBlue from "../public/assets/city/city-blue.svg";
-import cityGreen from "../public/assets/city/city-green.svg";
-import cityYellow from "../public/assets/city/city-yellow.svg";
-import cityPlum from "../public/assets/city/city-plum.svg";
-import cityCyan from "../public/assets/city/city-cyan.svg";
-import cityWhite from "../public/assets/city/city-white.svg";
-import cityBlack from "../public/assets/city/city-black.svg";
+import cityRed from "../public/assets/city/city-red.png";
+import cityBlue from "../public/assets/city/city-blue.png";
+import cityGreen from "../public/assets/city/city-green.png";
+import cityYellow from "../public/assets/city/city-yellow.png";
+import cityPlum from "../public/assets/city/city-plum.png";
+import cityCyan from "../public/assets/city/city-cyan.png";
+import cityWhite from "../public/assets/city/city-white.png";
+import cityBlack from "../public/assets/city/city-black.png";
 
 export const city: { [key: string]: StaticImageData } = {
     red: cityRed,
@@ -289,14 +293,14 @@ export const metropolis: { [key: number]: StaticImageData } = {
 
 /******************************* City Walls ***************************/
 
-import wallRed from "../public/assets/city/wall-red.svg";
-import wallBlue from "../public/assets/city/wall-blue.svg";
-import wallGreen from "../public/assets/city/wall-green.svg";
-import wallYellow from "../public/assets/city/wall-yellow.svg";
-import wallPlum from "../public/assets/city/wall-plum.svg";
-import wallCyan from "../public/assets/city/wall-cyan.svg";
-import wallWhite from "../public/assets/city/wall-white.svg";
-import wallBlack from "../public/assets/city/wall-black.svg";
+import wallRed from "../public/assets/city/wall-red.png";
+import wallBlue from "../public/assets/city/wall-blue.png";
+import wallGreen from "../public/assets/city/wall-green.png";
+import wallYellow from "../public/assets/city/wall-yellow.png";
+import wallPlum from "../public/assets/city/wall-plum.png";
+import wallCyan from "../public/assets/city/wall-cyan.png";
+import wallWhite from "../public/assets/city/wall-white.png";
+import wallBlack from "../public/assets/city/wall-black.png";
 
 export const wall: { [key: string]: StaticImageData } = {
     red: wallRed,
