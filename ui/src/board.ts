@@ -87,32 +87,34 @@ function fitBoardCamera() {
     const centerX = (boardBounds.minX + boardBounds.maxX) / 2;
     const centerY = (boardBounds.minY + boardBounds.maxY) / 2;
 
-    container.resize(vw, vh, boardBounds.maxX + 120, boardBounds.maxY + 120);
-    container.clamp({
-        left: -container.worldWidth * 0.5,
-        top: -container.worldHeight * 0.5,
-        right: container.worldWidth * 1.5,
-        bottom: container.worldHeight * 1.5,
-        underflow: "none",
-    });
-
     const isPortrait = vh > vw;
     const isCompact = canvas.getScaleRatio() < 0.72;
 
-    const leftInset = isPortrait ? 16 : isCompact ? 18 : 32;
-    const rightInset = isPortrait ? 16 : isCompact ? 315 : 300;
-    const topInset = isPortrait ? 60 : isCompact ? 32 : 42;
-    const bottomInset = isPortrait ? 140 : isCompact ? 112 : 120;
+    const leftInset = isPortrait ? 16 : isCompact ? 14 : 32;
+    const rightInset = isPortrait ? 16 : isCompact ? 320 : 300;
+    const topInset = isPortrait ? 60 : isCompact ? 28 : 42;
+    const bottomInset = isPortrait ? 140 : isCompact ? 116 : 120;
 
     const availW = Math.max(200, vw - leftInset - rightInset);
     const availH = Math.max(200, vh - topInset - bottomInset);
 
     const rawZoom = Math.min(availW / islandWidth, availH / islandHeight);
-    const maxFitZoom = isPortrait ? 1.1 : isCompact ? 1.18 : 1.02;
+    const maxFitZoom = isPortrait ? 1.1 : isCompact ? 1.28 : 1.02;
     const zoom = Math.max(0.5, Math.min(maxFitZoom, rawZoom));
 
+    const padX = Math.max(islandWidth, vw / zoom);
+    const padY = Math.max(islandHeight, vh / zoom);
+    container.resize(vw, vh, boardBounds.maxX + 120, boardBounds.maxY + 120);
+    container.clamp({
+        left: boardBounds.minX - padX,
+        top: boardBounds.minY - padY,
+        right: boardBounds.maxX + padX,
+        bottom: boardBounds.maxY + padY,
+        underflow: "none",
+    });
+
     const targetScreenX =
-        leftInset + availW * (isPortrait ? 0.5 : isCompact ? 0.44 : 0.48);
+        leftInset + availW * (isPortrait ? 0.5 : isCompact ? 0.38 : 0.46);
     const targetScreenY = topInset + availH * 0.5;
 
     container.setZoom(zoom, true);
