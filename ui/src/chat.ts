@@ -160,14 +160,35 @@ export function initialize() {
             "circle",
         );
 
-        const getChatButtonY = () =>
-            (state.lastKnownStates?.length || 0) > 6
-                ? canvas.getHeight() - 232
-                : canvas.getHeight() - 285;
+        const getChatButtonPos = () => {
+            const hudBoost = canvas.getHudScale(1.22);
+            const barScale = canvas.getBottomBarScale();
+            const bottomPad = barScale > 1.05 ? 20 : 30;
+            const aboveDiceY = Math.round(
+                canvas.getHeight() -
+                    (90 * barScale + bottomPad) -
+                    105 * canvas.getHudScale(1.28),
+            );
+            if (canvas.isCompactViewport()) {
+                // Place cleanly to the left of the Bank button so it never overlaps Bank or Dice
+                return {
+                    x: Math.round(canvas.getWidth() - 20 - 105 * hudBoost),
+                    y: aboveDiceY,
+                };
+            }
+            return {
+                x: canvas.getWidth() - 20,
+                y:
+                    (state.lastKnownStates?.length || 0) > 6
+                        ? canvas.getHeight() - 232
+                        : canvas.getHeight() - 285,
+            };
+        };
 
         const layoutChat = () => {
             const winScale = canvas.getHudScale(1.25);
             const btnScale = canvas.getHudScale(1.4);
+            const pos = getChatButtonPos();
             if (windowSprite && !windowSprite.destroyed) {
                 windowSprite.scale.set(winScale);
                 windowSprite.x = canvas.getWidth() - CHAT_RIGHT_MARGIN;
@@ -175,8 +196,8 @@ export function initialize() {
             }
             if (chatButton && !chatButton.destroyed) {
                 chatButton.scale.set(btnScale);
-                chatButton.x = canvas.getWidth() - 20;
-                chatButton.y = getChatButtonY();
+                chatButton.x = pos.x;
+                chatButton.y = pos.y;
             }
             resize();
         };
