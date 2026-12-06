@@ -198,7 +198,7 @@ func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
 	playerNumber := hub.DisconnectOtherClientsByIDOrUsername(id, username, "You have connected from another device or browser tab.")
 	if !hub.Game.Initialized &&
 		(playerNumber < 0 ||
-			playerNumber >= 6 ||
+			playerNumber >= len(entities.PlayerColors) ||
 			playerNumber >= hub.Game.Settings.MaxPlayers) {
 		RejectWs(w, r, 403, "E746: Game is full")
 		return

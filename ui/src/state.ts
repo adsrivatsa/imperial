@@ -91,10 +91,17 @@ function intialize(commandHub: CommandHub) {
     // State window
     const WINDOW_HEIGHT = lastKnownStates!.length * 80 + 15;
 
-    players = new Array(6);
-    if ((lastKnownStates?.length || 4) > 4) {
+    const numPlayers = lastKnownStates?.length || 4;
+    players = new Array(Math.max(8, numPlayers));
+    if (numPlayers > 6) {
+        WINDOW_SCALE = 0.68;
+    } else if (numPlayers > 4) {
         WINDOW_SCALE = 1;
+    } else {
+        WINDOW_SCALE = 1.08;
     }
+    const bankScale = numPlayers > 6 ? 0.78 : 1;
+    const bankGap = numPlayers > 6 ? 8 : 20;
 
     container = new PIXI.Container();
     container.x = canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20;
@@ -118,7 +125,7 @@ function intialize(commandHub: CommandHub) {
             container.x = canvas.getWidth() - WINDOW_WIDTH * WINDOW_SCALE - 20;
         }
         if (bankContainer && !bankContainer.destroyed) {
-            bankContainer.x = canvas.getWidth() - 20 - 90;
+            bankContainer.x = canvas.getWidth() - 20 - 90 * bankScale;
         }
         layoutPendingAction();
     });
@@ -171,8 +178,9 @@ function intialize(commandHub: CommandHub) {
     bankSprite.anchor.y = 0.5;
     bankSprite.x = 45;
     bankSprite.y = 45;
-    bankContainer.x = canvas.getWidth() - 20 - 90;
-    bankContainer.y = WINDOW_HEIGHT * WINDOW_SCALE + container.y + 20;
+    bankContainer.scale.set(bankScale);
+    bankContainer.x = canvas.getWidth() - 20 - 90 * bankScale;
+    bankContainer.y = WINDOW_HEIGHT * WINDOW_SCALE + container.y + bankGap;
     bankContainer.zIndex = 900;
     bankContainer.interactive = true;
     bankContainer.cursor = "pointer";

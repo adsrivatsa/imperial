@@ -49,7 +49,7 @@ const MODE_OPTIONS = [
     { value: GAME_MODE.CitiesAndKnights, label: "Wonders & Warriors" },
 ];
 
-const MAX_PLAYERS_OPTIONS = [2, 3, 4, 5, 6].map((n) => ({
+const MAX_PLAYERS_OPTIONS = [2, 3, 4, 5, 6, 7, 8].map((n) => ({
     value: n,
     label: `${n} Players`,
 }));
