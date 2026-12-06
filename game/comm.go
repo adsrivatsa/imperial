@@ -119,10 +119,12 @@ func (g *Game) BlockForAction(
 		g.TickerPause = false
 	}
 
-	p.ClearPendingAction()
-	g.SendPlayerSecret(p)
-	g.SendPlayerSecret(g.CurrentPlayer)
-	g.BroadcastState()
+	if p.PendingAction == action {
+		p.ClearPendingAction()
+		g.SendPlayerSecret(p)
+		g.SendPlayerSecret(g.CurrentPlayer)
+		g.BroadcastState()
+	}
 	return exp, nil
 }
 

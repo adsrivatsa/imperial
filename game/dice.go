@@ -504,10 +504,20 @@ func (g *Game) MoveRobberInteractive() error {
 		return err
 	}
 
-	var resp entities.Coordinate
-	mapstructure.Decode(exp, &resp)
-
-	selTile := g.Graph.Tiles[resp]
+	var selTile *entities.Tile
+	if exp != nil {
+		var resp entities.Coordinate
+		if err := mapstructure.Decode(exp, &resp); err == nil {
+			if candidate := g.Graph.Tiles[resp]; candidate != nil {
+				for _, allowed := range robberAction.Allowed {
+					if allowed == candidate {
+						selTile = candidate
+						break
+					}
+				}
+			}
+		}
+	}
 	if selTile == nil {
 		selTile = g.ai.GetRobberTile(g.CurrentPlayer, robberAction.Allowed)
 	}

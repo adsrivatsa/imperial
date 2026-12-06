@@ -796,7 +796,11 @@ let highlightCircle: PIXI.RenderTexture;
  */
 function createHighlightSprite(C: ICoordinate) {
     // Vertex and edge hover highlight circle
-    if (!highlightCircle || highlightCircle.destroyed) {
+    if (
+        !highlightCircle ||
+        !highlightCircle.valid ||
+        highlightCircle.baseTexture?.destroyed
+    ) {
         const g = new PIXI.Graphics()
             .beginFill(0xffffff)
             .lineStyle(10, 0xffffff, 0.4)
@@ -818,6 +822,7 @@ function createHighlightSprite(C: ICoordinate) {
     highlightSprite.visible = false;
     highlightSprite.cursor = "pointer";
     highlightSprite.scale.set(0.25);
+    highlightSprite.hitArea = new PIXI.Circle(0, 0, 110);
     destroyBeforeReinit.push(highlightSprite);
     return highlightSprite;
 }
@@ -869,7 +874,8 @@ function renderTileHighlightSprite(tile: UITile) {
     const highlightSprite = createHighlightSprite(
         getDispCoord(tile.Center.X, tile.Center.Y),
     );
-    highlightSprite.scale.set(0.4);
+    highlightSprite.scale.set(0.52);
+    highlightSprite.hitArea = new PIXI.Circle(0, 0, 120);
     highlightSprite.on("pointerdown", (event) => {
         event.stopPropagation();
         confirmPlacement(highlightSprite, () => tileClickEvent?.(event, tile));
@@ -908,7 +914,8 @@ export function highlightVertices(vertices: UIVertex[]) {
     for (const v of vertices) {
         const vertex = board.vertices[coordStr(v.C)];
         if (!vertex?.highlightSprite) {
-            return console.error(v, "not found");
+            console.error(v, "not found");
+            continue;
         }
         vertex.highlightSprite.visible = true;
     }
@@ -923,7 +930,8 @@ export function resetVertexHighlights() {
     setVertexClickEvent(null);
     for (const vertex of Object.values(board.vertices)) {
         if (!vertex?.highlightSprite) {
-            return console.error(vertex, "not found");
+            console.error(vertex, "not found");
+            continue;
         }
         vertex.highlightSprite.visible = false;
     }
@@ -940,7 +948,8 @@ export function highlightEdges(edges: UIEdge[]) {
     for (const e of edges) {
         const edge = board.edges[edgeCoordStr(e.C)];
         if (!edge?.highlightSprite) {
-            return console.error(e, "not found");
+            console.error(e, "not found");
+            continue;
         }
         edge.highlightSprite.visible = true;
     }
@@ -1070,16 +1079,38 @@ export async function setMerchantTile(m: Merchant) {
 function confirmPlacement(target: PIXI.Container, callback: () => void) {
     clearPlacementConfirmation();
 
-    placementConfirmationWindow = new windows.YesNoWindow(
-        target.x + 30,
-        target.y - 40,
-    );
+    const ratio = canvas.getScaleRatio();
+    const zoom = Math.max(0.45, container?.scale?.x || 1);
+    const confirmScale =
+        ratio < 0.72
+            ? Math.min(1.85, Math.max(1.3, (0.72 / Math.max(0.32, ratio)) * (0.9 / zoom)))
+            : 1;
+    const winW = 42 * confirmScale;
+    const winH = 80 * confirmScale;
+
+    // Position beside the target, flipping left if near the right HUD edge
+    const screenTarget = container.toScreen(target.x, target.y);
+    const screenRightLimit = canvas.getWidth() - 310;
+    const placeLeft = screenTarget.x + (30 + winW) * zoom > screenRightLimit;
+    const wx = placeLeft ? target.x - 30 - winW : target.x + 30;
+    let wy = target.y - winH / 2;
+
+    // Keep vertically within the visible canvas area
+    const topScreen = container.toScreen(wx, wy);
+    if (topScreen.y < 52) {
+        wy += (52 - topScreen.y) / zoom;
+    } else if (topScreen.y + winH * zoom > canvas.getHeight() - 135) {
+        wy -= (topScreen.y + winH * zoom - (canvas.getHeight() - 135)) / zoom;
+    }
+
+    placementConfirmationWindow = new windows.YesNoWindow(wx, wy);
     placementConfirmationWindow.onNo(clearPlacementConfirmation);
     placementConfirmationWindow.onYes(() => {
         clearPlacementConfirmation();
         callback();
     });
     placementConfirmationWindow.render();
+    placementConfirmationWindow.container.scale.set(confirmScale);
     placementConfirmationWindow.container.zIndex = 1200;
     container.addChild(placementConfirmationWindow.container);
     canvas.app.markDirty();

@@ -56,15 +56,22 @@ export function showDevCardUse(info: tsg.DevCardUseInfo) {
         devCardToast = toast.container;
         devCardToast.info = info;
         devCardToast.cardSprite = toast.cardSprite;
+        devCardToast.interactive = false;
+        devCardToast.interactiveChildren = false;
 
-        // Place top-right, just left of the player list HUD
+        // Place top-right below the pending-action prompt banner, left of the player list HUD
         const rightHudWidth =
             (state.lastKnownStates?.length || 4) > 4 ? 270 : 290;
+        const compactScale = canvas.getScaleRatio() < 0.72 ? 0.72 : 1;
+        devCardToast.scale.set(compactScale);
         devCardToast.x = Math.max(
             20,
-            canvas.getWidth() - rightHudWidth - 18 - toast.width,
+            canvas.getWidth() -
+                rightHudWidth -
+                18 -
+                toast.width * compactScale,
         );
-        devCardToast.y = 20;
+        devCardToast.y = 48;
         devCardToast.zIndex = 2000;
 
         canvas.app.stage.addChild(devCardToast);

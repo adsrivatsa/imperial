@@ -211,3 +211,72 @@ func TestDisconnectByIDAndBufferedChannel(t *testing.T) {
 		t.Fatal("expected buffered Disconnect signal to be delivered")
 	}
 }
+
+// Superseded BlockForAction must not clear the newer PendingAction (e.g. Knight robber ChooseTile).
+func TestBlockForActionSupersededDoesNotClearNewPendingAction(t *testing.T) {
+	hub, p := newTestHub(t)
+
+	oldDone := make(chan struct{})
+	go func() {
+		defer close(oldDone)
+		if !hub.Game.Lock() {
+			hub.Game.Unlock()
+			return
+		}
+		defer hub.Game.Unlock()
+		_, _ = hub.Game.BlockForAction(p, 0, &entities.PlayerAction{
+			Type:      entities.PlayerActionTypeChooseEdge,
+			Message:   "Choose location for road",
+			CanCancel: true,
+		})
+	}()
+
+	time.Sleep(30 * time.Millisecond)
+
+	robberAction := &entities.PlayerAction{
+		Type:    entities.PlayerActionTypeChooseTile,
+		Message: "Choose a position for the robber",
+	}
+	newDone := make(chan interface{}, 1)
+	go func() {
+		if !hub.Game.Lock() {
+			hub.Game.Unlock()
+			return
+		}
+		defer hub.Game.Unlock()
+		exp, _ := hub.Game.BlockForAction(p, 15, robberAction)
+		newDone <- exp
+	}()
+
+	select {
+	case <-oldDone:
+	case <-time.After(2 * time.Second):
+		t.Fatal("superseded BlockForAction did not unblock")
+	}
+
+	// Give the superseded goroutine a moment to finish its cleanup path
+	time.Sleep(30 * time.Millisecond)
+
+	if !hub.Game.Lock() {
+		t.Fatal("failed to lock game")
+	}
+	pending := p.PendingAction
+	hub.Game.Unlock()
+
+	if pending != robberAction {
+		t.Fatalf("expected PendingAction to remain robber ChooseTile, got %+v", pending)
+	}
+
+	// Now respond to the robber ChooseTile action and verify it succeeds
+	want := map[string]interface{}{"x": 2, "y": 4}
+	p.SendExpect(want)
+
+	select {
+	case got := <-newDone:
+		if got == nil {
+			t.Fatal("expected robber action response, got nil")
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("robber BlockForAction did not complete after response")
+	}
+}
