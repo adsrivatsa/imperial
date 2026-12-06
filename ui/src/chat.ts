@@ -237,7 +237,8 @@ function renderMessages() {
         }
     });
 
-    const windowHeight = windowSprite.getBounds().height;
+    // Use local unscaled height (160) so messages stay inside the window when scaled on mobile
+    const windowHeight = 160;
 
     let cheight = 0;
     const renderInner = () => {
