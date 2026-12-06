@@ -429,7 +429,7 @@ export class HandWindow {
             if (ratios[i] !== this.ratios[i]) {
                 this.ratios[i] = ratios[i];
 
-                this.cardSprites[i].forEach((s, si) => {
+                this.cardSprites[i]?.forEach((s, si) => {
                     s.ratioOverlay?.destroy({ children: true });
 
                     if (

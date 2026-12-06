@@ -390,15 +390,25 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
     const getY = (i: number) => 20 + i * 70;
 
     // Refresh container
-    offerContainer.destroy({ children: true });
+    if (offerContainer && !offerContainer.destroyed) {
+        offerContainer.destroy({ children: true });
+    }
 
     // Check if the offer is destroyed
     if (offer.Destroyed) {
-        currentOffers.splice(index, 1);
-        for (let i = 0; i < currentOffers.length; i++) {
-            currentOffers[i].container.targetY = getY(i);
+        if (index >= 0) {
+            currentOffers.splice(index, 1);
         }
-        anim.requestTranslationAnimation(currentOffers.map((c) => c.container));
+        for (let i = 0; i < currentOffers.length; i++) {
+            if (currentOffers[i]?.container && !currentOffers[i].container.destroyed) {
+                currentOffers[i].container.targetY = getY(i);
+            }
+        }
+        anim.requestTranslationAnimation(
+            currentOffers
+                .map((c) => c.container)
+                .filter((c) => c && !c.destroyed),
+        );
         return;
     }
 
@@ -514,10 +524,11 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
     respondWindow.container.visible = !isSpectator();
 
     const haveEnoughCardsToAccept = () =>
+        Boolean(hand.handWindow) &&
         offer.Details.Ask.every(
             (q, ct) =>
-                hand.handWindow!.cards[ct] +
-                    (askWindow.container.visible ? askWindow.cards[ct] : 0) >=
+                (hand.handWindow!.cards[ct] ?? 0) +
+                    (askWindow?.container?.visible ? askWindow.cards[ct] ?? 0 : 0) >=
                 q,
         );
 
@@ -529,6 +540,9 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
         respondWindow.onYes(() => getCommandHub().acceptTradeOffer(offer.Id));
     }
     respondWindow.render();
+    if (respondWindow._noButton) {
+        respondWindow._noButton.reactDisable = true;
+    }
 
     offerContainer.addChild(respondWindow.container);
 
@@ -638,7 +652,11 @@ export function closeTradeOffer() {
         countering = false;
     }
 
-    currentOffers.forEach((c) => c.container.destroy({ children: true }));
+    currentOffers.forEach((c) => {
+        if (c.container && !c.container.destroyed) {
+            c.container.destroy({ children: true });
+        }
+    });
     currentOffers = [];
     clearOfferEditor();
 }
