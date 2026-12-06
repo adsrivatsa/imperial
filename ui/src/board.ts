@@ -67,13 +67,27 @@ let backgroundSprite: PIXI.Sprite | undefined;
 
 // Board is initialized
 let isInitComplete = false;
-let boardSpan: { x: number; y: number } | undefined;
+let boardBounds:
+    | { minX: number; minY: number; maxX: number; maxY: number }
+    | undefined;
 
 function fitBoardCamera() {
-    if (!container || container.destroyed || !boardSpan) return;
+    if (!container || container.destroyed || !boardBounds) return;
     const vw = canvas.getWidth();
     const vh = canvas.getHeight();
-    container.resize(vw, vh, boardSpan.x + 120, boardSpan.y + 120);
+    const PORT_PAD = 90;
+    const islandWidth = Math.max(
+        1,
+        boardBounds.maxX - boardBounds.minX + PORT_PAD * 2,
+    );
+    const islandHeight = Math.max(
+        1,
+        boardBounds.maxY - boardBounds.minY + PORT_PAD * 2,
+    );
+    const centerX = (boardBounds.minX + boardBounds.maxX) / 2;
+    const centerY = (boardBounds.minY + boardBounds.maxY) / 2;
+
+    container.resize(vw, vh, boardBounds.maxX + 120, boardBounds.maxY + 120);
     container.clamp({
         left: -container.worldWidth * 0.5,
         top: -container.worldHeight * 0.5,
@@ -81,11 +95,30 @@ function fitBoardCamera() {
         bottom: container.worldHeight * 1.5,
         underflow: "none",
     });
+
     const isPortrait = vh > vw;
-    container.setZoom(isPortrait ? 0.78 : 0.84, true);
+    const isCompact = canvas.getScaleRatio() < 0.72;
+
+    const leftInset = isPortrait ? 16 : isCompact ? 18 : 32;
+    const rightInset = isPortrait ? 16 : isCompact ? 315 : 300;
+    const topInset = isPortrait ? 60 : isCompact ? 32 : 42;
+    const bottomInset = isPortrait ? 140 : isCompact ? 112 : 120;
+
+    const availW = Math.max(200, vw - leftInset - rightInset);
+    const availH = Math.max(200, vh - topInset - bottomInset);
+
+    const rawZoom = Math.min(availW / islandWidth, availH / islandHeight);
+    const maxFitZoom = isPortrait ? 1.1 : isCompact ? 1.18 : 1.02;
+    const zoom = Math.max(0.5, Math.min(maxFitZoom, rawZoom));
+
+    const targetScreenX =
+        leftInset + availW * (isPortrait ? 0.5 : isCompact ? 0.44 : 0.48);
+    const targetScreenY = topInset + availH * 0.5;
+
+    container.setZoom(zoom, true);
     container.moveCenter(
-        boardSpan.x / 2 + (isPortrait ? 0 : 95),
-        boardSpan.y / 2 + (isPortrait ? 0 : 55),
+        centerX + (vw / 2 - targetScreenX) / zoom,
+        centerY + (vh / 2 - targetScreenY) / zoom,
     );
 }
 
@@ -96,7 +129,7 @@ export function handleResize() {
         backgroundSprite.height = canvas.getHeight();
     }
     if (container && !container.destroyed) {
-        if (boardSpan) {
+        if (boardBounds) {
             fitBoardCamera();
         } else {
             container.resize(canvas.getWidth(), canvas.getHeight());
@@ -116,7 +149,7 @@ export function initialize() {
     edgePlacements = {};
     vertexPlacements = {};
     DispCoordMap = {};
-    boardSpan = undefined;
+    boardBounds = undefined;
 
     container = new Viewport({
         events: canvas.app.renderer.events,
@@ -142,8 +175,8 @@ export function initialize() {
             friction: 0.7,
         })
         .clampZoom({
-            minScale: 0.6,
-            maxScale: 2,
+            minScale: 0.45,
+            maxScale: 2.2,
         });
 
     container.sortableChildren = true;
@@ -884,9 +917,19 @@ function renderTileHighlightSprite(tile: UITile) {
  */
 export function renderClickHighlights() {
     // Set viewport size and center camera (reused on resize / orientation change)
-    const h = Math.max(...Object.values(DispCoordMap).map((c) => c.Y));
-    const w = Math.max(...Object.values(DispCoordMap).map((c) => c.X));
-    boardSpan = canvas.getScaled({ X: w, Y: h });
+    const coords = Object.values(DispCoordMap);
+    const minX = Math.min(...coords.map((c) => c.X));
+    const maxX = Math.max(...coords.map((c) => c.X));
+    const minY = Math.min(...coords.map((c) => c.Y));
+    const maxY = Math.max(...coords.map((c) => c.Y));
+    const minScaled = canvas.getScaled({ X: minX, Y: minY });
+    const maxScaled = canvas.getScaled({ X: maxX, Y: maxY });
+    boardBounds = {
+        minX: minScaled.x,
+        minY: minScaled.y,
+        maxX: maxScaled.x,
+        maxY: maxScaled.y,
+    };
     fitBoardCamera();
     canvas.app.markDirty();
 
